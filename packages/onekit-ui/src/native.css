@@ -1,0 +1,52 @@
+/* React Native theme for Uniwind: OneKit colours under the names the native components use. */
+@layer theme {
+  :root {
+    @variant light {
+      --color-background: oklch(0.945 0.019 83);
+      --color-surface: oklch(0.977 0.013 87);
+      --color-foreground: oklch(0.204 0.014 72);
+      --color-muted: oklch(0.454 0.026 81);
+      --color-border: oklch(0.861 0.033 83);
+      --color-border-strong: oklch(0.584 0.032 83);
+      --color-primary: oklch(0.255 0.059 267);
+      --color-on-primary: oklch(0.977 0.013 87);
+      --color-accent: oklch(0.546 0.183 33);
+      --color-on-accent: oklch(0.977 0.013 87);
+      --color-destructive: oklch(0.455 0.171 14);
+      --color-on-destructive: oklch(0.977 0.013 87);
+      --color-success: oklch(0.469 0.108 151);
+      --color-on-success: oklch(0.977 0.013 87);
+      --color-info: oklch(0.449 0.079 233);
+      --color-warning: oklch(0.817 0.15 83);
+    }
+    @variant dark {
+      --color-background: oklch(0.098 0.004 286);
+      --color-surface: oklch(0.183 0.01 276);
+      --color-foreground: oklch(0.953 0.016 86);
+      --color-muted: oklch(0.725 0.012 90);
+      --color-border: oklch(0.3 0.016 280);
+      --color-border-strong: oklch(0.549 0.025 280);
+      --color-primary: oklch(0.953 0.016 86);
+      --color-on-primary: oklch(0.141 0.006 71);
+      --color-accent: oklch(0.715 0.175 43);
+      --color-on-accent: oklch(0.18 0.028 54);
+      --color-destructive: oklch(0.761 0.142 21);
+      --color-on-destructive: oklch(0.141 0.006 71);
+      --color-success: oklch(0.768 0.128 152);
+      --color-on-success: oklch(0.141 0.006 71);
+      --color-info: oklch(0.783 0.082 225);
+      --color-warning: oklch(0.843 0.141 86);
+    }
+  }
+
+  /* Tailwind's monospace stack is not a font React Native can load. */
+  :root {
+    @variant ios {
+      --font-mono: Menlo;
+    }
+
+    @variant android {
+      --font-mono: monospace;
+    }
+  }
+}

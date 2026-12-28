@@ -1,0 +1,10 @@
+{
+  "expo": {
+    "name": "OneKit",
+    "slug": "onekit-showcase",
+    "userInterfaceStyle": "automatic",
+    "platforms": ["ios", "android", "web"],
+    "web": { "bundler": "metro", "output": "single" },
+    "experiments": { "baseUrl": "/native" }
+  }
+}

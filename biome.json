@@ -1,0 +1,174 @@
+{
+  "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+  "extends": ["./packages/config/biome.json"],
+  "overrides": [
+    {
+      "includes": ["**"],
+      "linter": {
+        "rules": {
+          "correctness": {
+            "noReactNativeRawText": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["**/antigravity.*", "**/strands.jsx"],
+      "linter": {
+        "enabled": false
+      },
+      "formatter": {
+        "enabled": false
+      },
+      "assist": {
+        "enabled": false
+      }
+    },
+    {
+      "includes": ["registry/native/**"],
+      "linter": {
+        "rules": {
+          "correctness": {
+            "useExhaustiveDependencies": "off",
+            "noComponentHookFactories": "off"
+          },
+          "suspicious": {
+            "noArrayIndexKey": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["apps/native/demos/**"],
+      "linter": {
+        "rules": {
+          "correctness": {
+            "noComponentHookFactories": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["registry/ui/liquid-glass/**"],
+      "linter": {
+        "rules": {
+          "a11y": {
+            "noAriaHiddenOnFocusable": "off",
+            "noSvgWithoutTitle": "off",
+            "useAriaPropsSupportedByRole": "off",
+            "useSemanticElements": "off"
+          },
+          "correctness": {
+            "useExhaustiveDependencies": "off",
+            "useHookAtTopLevel": "off"
+          },
+          "suspicious": {
+            "noArrayIndexKey": "off",
+            "noAssignInExpressions": "off",
+            "useIterableCallbackReturn": "off"
+          },
+          "style": {
+            "noNonNullAssertion": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": [
+        "apps/native/demos/motion/**",
+        "registry/native/components/animated-input-bar/index.tsx",
+        "registry/native/components/animated-masked-text/AnimatedMaskedText.tsx",
+        "registry/native/components/apple-intelligence/conf.ts",
+        "registry/native/components/aura-lift/index.tsx",
+        "registry/native/components/aurora/index.tsx",
+        "registry/native/components/bar-chart/helper.ts",
+        "registry/native/components/bar-chart/index.tsx",
+        "registry/native/components/chroma-ring/index.tsx",
+        "registry/native/components/cinematic-carousel/index.tsx",
+        "registry/native/components/circular-list/index.tsx",
+        "registry/native/components/circular-status-bar-iphone-duo/index.tsx",
+        "registry/native/components/circular-text/index.tsx",
+        "registry/native/components/curved-marquee/index.tsx",
+        "registry/native/components/dialog/index.tsx",
+        "registry/native/components/disclosure-group/index.tsx",
+        "registry/native/components/dust-text/index.tsx",
+        "registry/native/components/empty-gift/index.tsx",
+        "registry/native/components/fade-component/index.tsx",
+        "registry/native/components/flexi-button/index.tsx",
+        "registry/native/components/gooey-popover/hooks.ts",
+        "registry/native/components/gooey-text/index.tsx",
+        "registry/native/components/gooey-text/types.ts",
+        "registry/native/components/grainy-gradient/index.tsx",
+        "registry/native/components/letter-swarm/helpers.ts",
+        "registry/native/components/letter-swarm/index.tsx",
+        "registry/native/components/letter-swarm/svg.ts",
+        "registry/native/components/liquid-metal/helper.ts",
+        "registry/native/components/liquid-metal/index.tsx",
+        "registry/native/components/media-list/MediaList.tsx",
+        "registry/native/components/media-list/children/MediaListSubtitle.tsx",
+        "registry/native/components/media-list/children/MediaListTitle.tsx",
+        "registry/native/components/metal/index.tsx",
+        "registry/native/components/pagination/Pagination.tsx",
+        "registry/native/components/parallax-header/ParallaxHeader.props.ts",
+        "registry/native/components/parallax-header/components/AnimatedScrollView.tsx",
+        "registry/native/components/parallax-header/helpers/header/HeaderNavBar.tsx",
+        "registry/native/components/parallax-header/helpers/wrapper/HeaderComponentWrapper.tsx",
+        "registry/native/components/parallax-header/types/index.ts",
+        "registry/native/components/pie-chart/helper.ts",
+        "registry/native/components/pressable/index.tsx",
+        "registry/native/components/profile-settings-3/index.tsx",
+        "registry/native/components/profile-settings-4/index.tsx",
+        "registry/native/components/progress/index.tsx",
+        "registry/native/components/radar-chart/helper.ts",
+        "registry/native/components/radar-chart/index.tsx",
+        "registry/native/components/radial-chart/helper.ts",
+        "registry/native/components/radial-intro/index.tsx",
+        "registry/native/components/scale-carousel/index.tsx",
+        "registry/native/components/search-bar/SearchBar.tsx",
+        "registry/native/components/shockwave/conf.ts",
+        "registry/native/components/siri-ios-27/index.tsx",
+        "registry/native/components/spectral-wave/conf.ts",
+        "registry/native/components/spin-button/index.tsx",
+        "registry/native/components/split-view/index.tsx",
+        "registry/native/components/squiggly-slider/index.tsx",
+        "registry/native/components/theme-switch/helpers.ts",
+        "registry/native/components/toggle/index.tsx",
+        "registry/native/components/vertical-flow-carousel/index.tsx",
+        "registry/native/components/vertical-page-carousel/index.tsx",
+        "registry/native/components/vertical-page-carousel/types.ts",
+        "registry/native/components/welcome-2/index.tsx",
+        "registry/native/components/welcome/index.tsx",
+        "registry/native/primitives/compound.ts"
+      ],
+      "linter": {
+        "rules": {
+          "correctness": {
+            "noUnusedVariables": "off",
+            "noUnusedFunctionParameters": "off",
+            "noVoidTypeReturn": "off",
+            "useExhaustiveDependencies": "off",
+            "noConstantCondition": "off"
+          },
+          "style": {
+            "noNonNullAssertion": "off",
+            "useTemplate": "off"
+          },
+          "suspicious": {
+            "noExplicitAny": "off",
+            "noAssignInExpressions": "off",
+            "noConfusingLabels": "off",
+            "noArrayIndexKey": "off",
+            "noGlobalIsFinite": "off",
+            "noConfusingVoidType": "off",
+            "useIterableCallbackReturn": "off"
+          },
+          "complexity": {
+            "noBannedTypes": "off",
+            "noUselessLoneBlockStatements": "off",
+            "noUselessSwitchCase": "off"
+          }
+        }
+      }
+    }
+  ]
+}

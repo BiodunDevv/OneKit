@@ -1,0 +1,28 @@
+'use client';
+
+import { cn } from '@/lib/utils';
+import { MorphPopover } from '@/registry/ui/popover-morph';
+import { DateRangePickerCalendar } from './calendar';
+import { DateRangePickerContext } from './context';
+import type { DateRangePickerProps } from './types';
+import { useDateRangePickerController } from './use-date-range-picker';
+
+export function DateRangePicker({ children, className, ...props }: DateRangePickerProps) {
+  const ctx = useDateRangePickerController(props);
+  return (
+    <DateRangePickerContext.Provider value={ctx}>
+      <MorphPopover
+        open={ctx.open}
+        onOpenChange={ctx.setOpen}
+        className={cn('max-w-full', children !== undefined && className)}
+      >
+        {children === undefined ? <DateRangePickerCalendar className={className} /> : children}
+        {ctx.single && (
+          <span role="status" className="sr-only">
+            {ctx.announcement}
+          </span>
+        )}
+      </MorphPopover>
+    </DateRangePickerContext.Provider>
+  );
+}
