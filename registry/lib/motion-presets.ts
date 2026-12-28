@@ -9,8 +9,8 @@
 
 import { type RefObject, useEffect, useState } from 'react';
 
-export type { SpringTier } from '@/registry/lib/spring-tiers';
-export { exitFallbackMs, spring } from '@/registry/lib/spring-tiers';
+export type { SpringTier } from './spring-tiers';
+export { exitFallbackMs, spring } from './spring-tiers';
 
 export const SPRING_DEFAULT = {
   bounce: 0.1,

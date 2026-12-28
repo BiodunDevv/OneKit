@@ -8,7 +8,7 @@ import { EASE_OUT, SPRING_LAYOUT } from '@/registry/lib/ease';
 import { useMessages } from '@/registry/lib/i18n';
 import { Checkbox } from '@/registry/ui/checkbox';
 import { Input } from '@/registry/ui/input';
-import { StatefulButton } from '@/registry/ui/motion-button';
+import { StatefulButton } from '@/registry/ui/motion-button/index';
 
 export type SignUpStatus = 'idle' | 'loading' | 'success' | 'error';
 

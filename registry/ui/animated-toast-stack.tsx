@@ -26,8 +26,8 @@ import {
   ToastBody,
   toastShape,
   toastSurface,
-} from '@/registry/ui/animated-toast-stack/toast-body';
-import { toastStore } from '@/registry/ui/animated-toast-stack/toast-store';
+} from './animated-toast-stack/toast-body';
+import { toastStore } from './animated-toast-stack/toast-store';
 import type {
   AnimatedToast,
   ToastClassNames,
@@ -35,10 +35,10 @@ import type {
   ToastPosition,
   ToastStatus,
   ToastSwipeDirection,
-} from '@/registry/ui/animated-toast-stack/types';
-import { useToastTimers } from '@/registry/ui/animated-toast-stack/use-toast-timers';
+} from './animated-toast-stack/types';
+import { useToastTimers } from './animated-toast-stack/use-toast-timers';
 
-export { toast } from '@/registry/ui/animated-toast-stack/toast-store';
+export { toast } from './animated-toast-stack/toast-store';
 export type {
   AnimatedToast,
   AnimatedToastAction,
@@ -52,8 +52,8 @@ export type {
   ToastStatus,
   ToastSwipeDirection,
   UseAnimatedToastStackOptions,
-} from '@/registry/ui/animated-toast-stack/types';
-export { useAnimatedToastStack } from '@/registry/ui/animated-toast-stack/use-animated-toast-stack';
+} from './animated-toast-stack/types';
+export { useAnimatedToastStack } from './animated-toast-stack/use-animated-toast-stack';
 
 export const animatedToastStackMessages = {
   dismiss: 'Dismiss toast',

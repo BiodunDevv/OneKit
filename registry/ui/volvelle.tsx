@@ -6,11 +6,11 @@ import { cn } from '@/lib/utils';
 import { useMessages } from '@/registry/lib/i18n';
 import { useDismiss } from '@/registry/lib/use-dismiss';
 import { useHoverCapable } from '@/registry/lib/use-hover-capable';
-import type { Icon } from '@/registry/ui/volvelle/icons';
-import { styles } from '@/registry/ui/volvelle/styles';
-import { Wheel } from '@/registry/ui/volvelle/wheel';
+import type { Icon } from './volvelle/icons';
+import { styles } from './volvelle/styles';
+import { Wheel } from './volvelle/wheel';
 
-export { ICONS as volvelleIcons } from '@/registry/ui/volvelle/icons';
+export { ICONS as volvelleIcons } from './volvelle/icons';
 
 export const volvelleMessages = {
   trigger: '{name}. Open the wheel',

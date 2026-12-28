@@ -5,7 +5,7 @@ import { useState } from 'react';
 import { cn } from '@/lib/utils';
 import { useMessages } from '@/registry/lib/i18n';
 import { ActionSwapText } from '@/registry/ui/action-swap';
-import { Button } from '@/registry/ui/motion-button';
+import { Button } from '@/registry/ui/motion-button/index';
 import { AccountSwitcher } from './account-switcher';
 import { WalletActions } from './actions';
 import { BalanceDelta } from './balance-delta';

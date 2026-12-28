@@ -1,0 +1,319 @@
+/* Page styles. Colours come from the tokens; these add each style's shape and depth. */
+
+/* Paper: fibre in every sheet, a second sheet showing underneath, a ruled page. */
+html[data-surface="paper"] {
+  --radius: 0.375rem;
+  --radius-xl: 0.5rem;
+  --radius-2xl: 0.625rem;
+  --radius-3xl: 0.75rem;
+  --fibre: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55 .9' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .4 0 0 0 0 .28 0 0 0 .1 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23f)'/%3E%3C/svg%3E");
+  --lift: oklch(0.35 0.04 70 / 0.22);
+  --rule: oklch(0.45 0.06 250 / 0.07);
+}
+
+html.dark[data-surface="paper"] {
+  --lift: oklch(0 0 0 / 0.55);
+  --rule: oklch(1 0 0 / 0.035);
+}
+
+html[data-surface="paper"] body {
+  background-image:
+    var(--fibre), repeating-linear-gradient(transparent 0 31px, var(--rule) 31px 32px);
+}
+
+html[data-surface="paper"] :is([data-slot="card"], .bg-card, .bg-popover) {
+  background-image: var(--fibre);
+  border-color: color-mix(in oklab, var(--foreground) 14%, transparent);
+  box-shadow:
+    0 1px 1px var(--lift),
+    0 4px 0 -2px var(--card),
+    0 4px 1px -1px var(--lift),
+    0 18px 30px -22px var(--lift);
+}
+
+html[data-surface="paper"] .bg-primary {
+  box-shadow:
+    0 2px 0 color-mix(in oklab, var(--foreground) 35%, transparent),
+    0 8px 14px -10px var(--lift);
+}
+
+html[data-surface="neumorph"] {
+  --shade: oklch(0.45 0.04 260 / 0.34);
+  --shine: oklch(1 0 0 / 1);
+  --rim: oklch(0.45 0.04 260 / 0.1);
+}
+
+html.dark[data-surface="neumorph"] {
+  --shade: oklch(0 0 0 / 0.65);
+  --shine: oklch(1 0 0 / 0.08);
+  --rim: oklch(1 0 0 / 0.07);
+}
+
+html[data-surface="neumorph"] :is([data-slot="card"], .bg-card, .bg-popover) {
+  border-color: var(--rim);
+  box-shadow:
+    5px 5px 12px var(--shade),
+    -5px -5px 12px var(--shine);
+}
+
+/* Fields are pressed in, the rest is raised. */
+html[data-surface="neumorph"] :is(label.bg-card, input.bg-card, textarea.bg-card, .bg-muted) {
+  box-shadow:
+    inset 2px 2px 5px var(--shade),
+    inset -2px -2px 5px var(--shine);
+}
+
+html[data-surface="neumorph"] .bg-primary {
+  box-shadow:
+    3px 3px 8px var(--shade),
+    -3px -3px 8px var(--shine);
+}
+
+/* Glass: frosted panes over a quiet grid, lit from above. No colour washes. */
+html[data-surface="glass"] {
+  --pane: oklch(1 0 0 / 0.5);
+  --edge: oklch(1 0 0 / 0.9);
+  --line: oklch(0.3 0.02 260 / 0.055);
+  --rim: oklch(0.3 0.03 260 / 0.1);
+  --glow: oklch(1 0 0 / 0.75);
+  --depth: oklch(0.3 0.03 260 / 0.2);
+  --radius: 1.1rem;
+  --radius-xl: 1.4rem;
+  --radius-2xl: 1.8rem;
+  --radius-3xl: 2.2rem;
+}
+
+html.dark[data-surface="glass"] {
+  --pane: oklch(1 0 0 / 0.05);
+  --edge: oklch(1 0 0 / 0.16);
+  --line: oklch(1 0 0 / 0.035);
+  --rim: oklch(1 0 0 / 0.09);
+  --glow: oklch(1 0 0 / 0.05);
+  --depth: oklch(0 0 0 / 0.5);
+}
+
+/* A quiet grid under one soft light, so the panes have an edge to bend. */
+html[data-surface="glass"] body {
+  background-image:
+    radial-gradient(70rem 36rem at 50% -8rem, var(--glow), transparent 70%),
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size:
+    100% 100%,
+    32px 32px,
+    32px 32px;
+  background-attachment: fixed;
+}
+
+/* A clear pane: light caught along the top and one corner, a soft shadow under it. */
+html[data-surface="glass"] :is([data-slot="card"], .bg-card, .bg-popover, .bg-muted) {
+  background-color: var(--pane);
+  border-color: transparent;
+  backdrop-filter: blur(22px) saturate(1.6);
+}
+
+/* Menus sit over text, so they stay nearly solid. */
+html[data-surface="glass"] .bg-popover,
+html[data-surface="glass"] [role="menu"].bg-card {
+  background-color: color-mix(in oklab, var(--card) 88%, transparent);
+  backdrop-filter: blur(30px) saturate(1.6);
+}
+
+html[data-surface="glass"] :is([data-slot="card"], .bg-card, .bg-popover, .bg-muted) {
+  box-shadow:
+    inset 1px 1px 0 var(--edge),
+    inset -1px -1px 0 color-mix(in oklab, var(--edge) 40%, transparent),
+    0 0 0 1px var(--rim),
+    0 16px 32px -18px var(--depth);
+}
+
+html[data-surface="glass"] :is(.bg-primary, .bg-ember-via) {
+  box-shadow:
+    inset 1px 1px 0 oklch(1 0 0 / 0.35),
+    inset -1px -1px 0 oklch(1 0 0 / 0.14),
+    0 10px 20px -12px var(--depth);
+}
+
+/* Clay: clean cool surfaces that stand up from the page. */
+html[data-surface="clay"] {
+  --background: oklch(0.945 0.008 255);
+  --card: oklch(0.988 0.004 255);
+  --popover: oklch(0.988 0.004 255);
+  --muted: oklch(0.915 0.012 255);
+  --secondary: oklch(0.915 0.012 255);
+  --accent: oklch(0.915 0.012 255);
+  --border: oklch(0.89 0.014 255);
+  --input: oklch(0.62 0.022 260);
+  --muted-foreground: oklch(0.45 0.022 262);
+  --radius: 1rem;
+  --radius-xl: 1.25rem;
+  --radius-2xl: 1.6rem;
+  --radius-3xl: 2.25rem;
+  --puff: oklch(0.45 0.05 265 / 0.2);
+  --shine: oklch(1 0 0 / 0.95);
+}
+
+html.dark[data-surface="clay"] {
+  --background: oklch(0.19 0.012 265);
+  --card: oklch(0.252 0.015 265);
+  --popover: oklch(0.252 0.015 265);
+  --muted: oklch(0.305 0.018 265);
+  --secondary: oklch(0.305 0.018 265);
+  --accent: oklch(0.305 0.018 265);
+  --border: oklch(0.34 0.018 265);
+  --input: oklch(0.56 0.022 265);
+  --muted-foreground: oklch(0.745 0.015 265);
+  --puff: oklch(0.06 0.02 265 / 0.6);
+  --shine: oklch(1 0 0 / 0.1);
+}
+
+html[data-surface="clay"] :is([data-slot="card"], .bg-card, .bg-popover, .bg-primary) {
+  border-color: color-mix(in oklab, var(--foreground) 7%, transparent);
+  box-shadow:
+    0 14px 24px -8px var(--puff),
+    inset 0 -6px 10px var(--puff),
+    inset 0 5px 8px var(--shine);
+}
+
+html[data-surface="clay"] .bg-primary {
+  box-shadow:
+    0 8px 16px -6px var(--puff),
+    inset 0 -4px 7px oklch(0 0 0 / 0.25),
+    inset 0 3px 5px oklch(1 0 0 / 0.28);
+}
+
+html[data-surface="brutal"] {
+  --radius: 0.25rem;
+  --radius-xl: 0.3rem;
+  --radius-2xl: 0.4rem;
+  --radius-3xl: 0.5rem;
+}
+
+/* Cards take their own colour here, so they stand off the page. */
+html[data-surface="clay"] [data-slot="card"] {
+  background-color: var(--card);
+}
+
+html[data-surface="brutal"] :is([data-slot="card"], .bg-card, .bg-popover, .bg-primary) {
+  border: 2px solid var(--foreground);
+  box-shadow: 4px 4px 0 var(--foreground);
+}
+
+html[data-surface="brutal"] :is(button, a).rounded-full {
+  border-radius: 0.3rem;
+}
+
+html[data-surface="brutal"] :is(button, a):is(.bg-card, .bg-primary):active {
+  box-shadow: 1px 1px 0 var(--foreground);
+  translate: 3px 3px;
+}
+
+html[data-surface="skeuo"] {
+  --shine: oklch(1 0 0 / 0.9);
+  --drop: oklch(0.3 0.02 70 / 0.28);
+}
+
+html.dark[data-surface="skeuo"] {
+  --shine: oklch(1 0 0 / 0.1);
+  --drop: oklch(0 0 0 / 0.55);
+}
+
+html[data-surface="skeuo"] :is([data-slot="card"], .bg-card, .bg-popover, .bg-primary) {
+  background-image: linear-gradient(to bottom, var(--shine), transparent 42%, oklch(0 0 0 / 0.05));
+  box-shadow:
+    inset 0 1px 0 var(--shine),
+    0 1px 2px var(--drop),
+    0 8px 18px -10px var(--drop);
+}
+
+html[data-surface="skeuo"] .bg-primary {
+  background-image: linear-gradient(
+    to bottom,
+    oklch(1 0 0 / 0.22),
+    transparent 48%,
+    oklch(0 0 0 / 0.14)
+  );
+}
+
+html[data-surface="skeuo"] .bg-muted {
+  box-shadow: inset 0 2px 5px var(--drop);
+}
+
+html[data-surface="flat"] :is([data-slot="card"], .bg-card, .bg-popover) {
+  border-color: transparent;
+  box-shadow: none;
+}
+
+html[data-surface="material"] {
+  --lift: oklch(0.25 0.03 275 / 0.16);
+}
+
+html.dark[data-surface="material"] {
+  --lift: oklch(0 0 0 / 0.5);
+}
+
+html[data-surface="material"] :is([data-slot="card"], .bg-card, .bg-popover) {
+  border-color: transparent;
+  box-shadow:
+    0 1px 2px var(--lift),
+    0 2px 8px var(--lift);
+}
+
+html[data-surface="material"] :is(a, button).bg-card:hover {
+  box-shadow:
+    0 2px 4px var(--lift),
+    0 10px 22px var(--lift);
+}
+
+html[data-surface="material"] .bg-primary {
+  box-shadow: 0 2px 6px var(--lift);
+}
+
+html[data-surface="outline"] {
+  --radius: 0.375rem;
+  --radius-xl: 0.5rem;
+  --radius-2xl: 0.625rem;
+  --radius-3xl: 0.75rem;
+}
+
+html[data-surface="outline"] :is([data-slot="card"], .bg-card, .bg-popover) {
+  box-shadow: none;
+  border: 1px solid color-mix(in oklab, var(--foreground) 34%, transparent);
+}
+
+html[data-surface="retro"] {
+  --radius: 0px;
+  --radius-xl: 0px;
+  --radius-2xl: 0px;
+  --radius-3xl: 0px;
+  --hi: oklch(1 0 0 / 0.95);
+  --lo: oklch(0.25 0.01 100 / 0.6);
+}
+
+html.dark[data-surface="retro"] {
+  --hi: oklch(1 0 0 / 0.22);
+  --lo: oklch(0 0 0 / 0.75);
+}
+
+html[data-surface="retro"] :is([data-slot="card"], .bg-card, .bg-popover, .bg-primary) {
+  border-color: transparent;
+  box-shadow:
+    inset 2px 2px 0 var(--hi),
+    inset -2px -2px 0 var(--lo);
+}
+
+html[data-surface="retro"] :is(label.bg-card, input.bg-card, .bg-muted),
+html[data-surface="retro"] :is(button, a):is(.bg-card, .bg-primary):active {
+  box-shadow:
+    inset 2px 2px 0 var(--lo),
+    inset -2px -2px 0 var(--hi);
+}
+
+html[data-surface="retro"] :is(button, a).rounded-full {
+  border-radius: 0;
+}
+
+/* Paper grain. Light mode only. */
+html[data-surface="paper"]:not(.dark) body {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .45 0 0 0 0 .3 0 0 0 .12 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23p)'/%3E%3C/svg%3E");
+}

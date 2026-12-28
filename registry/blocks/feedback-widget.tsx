@@ -7,7 +7,7 @@ import { cn } from '@/lib/utils';
 import { EASE_OUT, SPRING_PRESS } from '@/registry/lib/ease';
 import { useMessages } from '@/registry/lib/i18n';
 import { useDismiss } from '@/registry/lib/use-dismiss';
-import { Button, StatefulButton } from '@/registry/ui/motion-button';
+import { Button, StatefulButton } from '@/registry/ui/motion-button/index';
 
 type Status = 'idle' | 'open' | 'sending' | 'sent' | 'error';
 

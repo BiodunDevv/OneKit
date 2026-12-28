@@ -41,7 +41,7 @@ export const StackedLogos = ({
     // biome-ignore lint/a11y/noStaticElementInteractions: Pointer decoration only; nothing is lost without it.
     <div
       ref={containerRef}
-      className={cn('stacked-logos relative w-auto', className)}
+      className={cn('stacked-logos relative w-auto max-w-full overflow-x-clip', className)}
       style={
         {
           '--duration': duration,

@@ -73,7 +73,9 @@ to get `.jsx` and `.js` files.
 ### `init`
 
 Sets a project up once. It creates `components.json` if there is none, saves
-the OneKit address in it and adds the theme. The theme replaces colour
+the OneKit address in it and adds the theme. Your project needs Tailwind CSS 4
+and the `@/*` path alias first. If you write your own `components.json`, use
+the `new-york` style. The theme replaces colour
 variables of the same name that your project already has.
 
 ```bash

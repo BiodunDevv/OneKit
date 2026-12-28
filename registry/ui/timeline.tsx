@@ -583,7 +583,7 @@ export function Timeline({
       onPointerCancel={onPointerUp}
       className={cn(
         '[mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)]',
-        'relative w-full cursor-grab touch-pan-y overscroll-x-contain [clip-path:inset(0)] active:cursor-grabbing',
+        'relative w-full cursor-grab touch-pan-y overscroll-x-contain overflow-x-clip [clip-path:inset(0)] active:cursor-grabbing',
         TOUCH_GESTURE_CLASS,
         className,
       )}

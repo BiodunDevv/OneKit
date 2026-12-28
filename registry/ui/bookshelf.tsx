@@ -320,7 +320,7 @@ export function Bookshelf({
         e.stopPropagation();
       }}
       className={cn(
-        'relative w-full touch-pan-y [clip-path:inset(0)]',
+        'relative w-full touch-pan-y overflow-x-clip [clip-path:inset(0)]',
         TOUCH_GESTURE_CLASS,
         canOverflow &&
           '[mask-image:linear-gradient(90deg,transparent,#000_28px,#000_calc(100%-28px),transparent)]',

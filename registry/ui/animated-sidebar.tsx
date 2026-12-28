@@ -16,6 +16,7 @@ import {
 import { cn } from '@/lib/utils';
 import { SPRING_LAYOUT } from '@/registry/lib/ease';
 import { useMessages } from '@/registry/lib/i18n';
+import { SharedLayoutBg } from '@/registry/ui/shared-layout-bg';
 import {
   AnimatedSidebarContext,
   type AnimatedSidebarMessages,
@@ -26,31 +27,30 @@ import {
   type SidebarVariant,
   useAnimatedSidebar,
   useAnimatedSidebarPanel,
-} from '@/registry/ui/animated-sidebar/context';
-import { MobileSidebar } from '@/registry/ui/animated-sidebar/mobile-sidebar';
+} from './animated-sidebar/context';
+import { MobileSidebar } from './animated-sidebar/mobile-sidebar';
 import {
   PANEL_TRANSITION,
   REDUCED_TRANSITION,
   SIDEBAR_MORPH_TRANSITION,
   SUBMENU_ITEM_VARIANTS,
   SUBMENU_VARIANTS,
-} from '@/registry/ui/animated-sidebar/motion';
-import { useIsMobile } from '@/registry/ui/animated-sidebar/use-is-mobile';
-import { SharedLayoutBg } from '@/registry/ui/shared-layout-bg';
+} from './animated-sidebar/motion';
+import { useIsMobile } from './animated-sidebar/use-is-mobile';
 
 export {
   type AnimatedSidebarMessages,
   animatedSidebarMessages,
   useAnimatedSidebar,
-} from '@/registry/ui/animated-sidebar/context';
+} from './animated-sidebar/context';
 export {
   AnimatedSidebarMenuButton,
   type AnimatedSidebarMenuButtonProps,
-} from '@/registry/ui/animated-sidebar/menu-button';
+} from './animated-sidebar/menu-button';
 export {
   AnimatedSidebarMenuSubButton,
   type AnimatedSidebarMenuSubButtonProps,
-} from '@/registry/ui/animated-sidebar/menu-sub-button';
+} from './animated-sidebar/menu-sub-button';
 
 const SIDEBAR_KEYBOARD_SHORTCUT = 'b';
 

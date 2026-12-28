@@ -4,19 +4,19 @@ import { Settings } from 'lucide-react';
 import { useReducedMotion } from 'motion/react';
 import { useEffect, useMemo, useState } from 'react';
 import { cn } from '@/lib/utils';
-import { ActionButton, DestinationRow, FlipButton } from '@/registry/blocks/swap/controls';
-import { CHAINS, TOKENS } from '@/registry/blocks/swap/data';
-import { Field } from '@/registry/blocks/swap/field';
-import { type SwapMessages, swapMessages } from '@/registry/blocks/swap/messages';
-import { QuoteRow } from '@/registry/blocks/swap/quote-row';
-import { TokenPicker } from '@/registry/blocks/swap/token-picker';
-import type { Chain, Token, TokenSide } from '@/registry/blocks/swap/types';
-import { formatAmount } from '@/registry/blocks/swap/utils';
 import { useMessages } from '@/registry/lib/i18n';
+import { ActionButton, DestinationRow, FlipButton } from './swap/controls';
+import { CHAINS, TOKENS } from './swap/data';
+import { Field } from './swap/field';
+import { type SwapMessages, swapMessages } from './swap/messages';
+import { QuoteRow } from './swap/quote-row';
+import { TokenPicker } from './swap/token-picker';
+import type { Chain, Token, TokenSide } from './swap/types';
+import { formatAmount } from './swap/utils';
 
-export { SWAP_DRAWER_EASE } from '@/registry/blocks/swap/constants';
-export { type SwapMessages, swapMessages } from '@/registry/blocks/swap/messages';
-export type { Chain, Token } from '@/registry/blocks/swap/types';
+export { SWAP_DRAWER_EASE } from './swap/constants';
+export { type SwapMessages, swapMessages } from './swap/messages';
+export type { Chain, Token } from './swap/types';
 
 export interface MultiChainSwapProps {
   /** Networks the token picker groups tokens by. Default: a built-in demo list. */

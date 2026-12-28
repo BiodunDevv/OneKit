@@ -12,9 +12,7 @@ export type Options = {
   cwd?: string;
 };
 
-export const help: string = `OneKit. Everything you build with, in one kit.
-
-Usage
+export const help: string = `Usage
   npx onekit-ui init                 Set up your project with OneKit
   npx onekit-ui add <name...>        Copy components into your project
   npx onekit-ui list [word]          Show what you can add
@@ -100,16 +98,61 @@ export function installer(manager: Manager): [string, ...string[]] {
 
 export const itemUrl = (base: string, name: string): string => `${base}/r/${name}.json`;
 
-export function addArgs(base: string, options: Options): string[] {
+/**
+ * One set of arguments for each name. Added together, files that share a name
+ * can be wired to each other.
+ */
+export function addArgs(base: string, options: Options): string[][] {
   const urls = options.names.map((name) => itemUrl(base, name));
   if (options.look) urls.push(`${base}/r/look/${options.look}.json`);
-  return [
+  return urls.map((url) => [
     'add',
-    ...urls,
+    url,
     ...(options.yes ? ['--yes'] : []),
     ...(options.overwrite ? ['--overwrite'] : []),
     ...(options.dryRun ? ['--dry-run'] : []),
-  ];
+  ]);
+}
+
+const stylesheets = [
+  'app/globals.css',
+  'src/app/globals.css',
+  'src/index.css',
+  'src/styles.css',
+  'src/style.css',
+  'styles/globals.css',
+  'app/app.css',
+  'src/global.css',
+];
+
+/** The config file for a web project, or the reason one cannot be written. */
+export function webConfig(
+  has: (path: string) => boolean,
+  read: (path: string) => string,
+): Record<string, unknown> {
+  const css = stylesheets.find((path) => has(path) && /tailwindcss/.test(read(path)));
+  if (!css) {
+    throw new Error('Set up Tailwind CSS 4 first: no stylesheet here imports "tailwindcss".');
+  }
+  const settings = ['tsconfig.json', 'tsconfig.app.json', 'jsconfig.json'].filter(has);
+  if (!settings.some((path) => read(path).includes('"@/*"'))) {
+    throw new Error('Add the "@/*" path alias to tsconfig.json or jsconfig.json, then run again.');
+  }
+  return {
+    $schema: 'https://ui.shadcn.com/schema.json',
+    style: 'new-york',
+    rsc: /"next"\s*:/.test(read('package.json')),
+    tsx: has('tsconfig.json'),
+    tailwind: { config: '', css, baseColor: 'neutral', cssVariables: true },
+    iconLibrary: 'lucide',
+    aliases: {
+      components: '@/components',
+      utils: '@/lib/utils',
+      ui: '@/components/ui',
+      lib: '@/lib',
+      hooks: '@/hooks',
+    },
+  };
 }
 
 export type Item = { name: string; description?: string };

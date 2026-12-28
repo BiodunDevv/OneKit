@@ -15,7 +15,9 @@ const CENTER = DONUT_SIZE / 2;
 
 const point = (radius: number, degrees: number) => {
   const radians = (degrees * Math.PI) / 180;
-  return [CENTER + radius * Math.sin(radians), CENTER - radius * Math.cos(radians)];
+  // Rounded, so the server and the browser draw the same path.
+  const round = (value: number) => Math.round(value * 1000) / 1000;
+  return [round(CENTER + radius * Math.sin(radians)), round(CENTER - radius * Math.cos(radians))];
 };
 
 export function buildDonut(

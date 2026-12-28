@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 import { spawnSync } from 'node:child_process';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
+import { banner, ink } from './cli-banner.ts';
 import {
   addArgs,
   help,
@@ -12,9 +13,23 @@ import {
   parse,
   similar,
   site,
+  webConfig,
 } from './cli-core.ts';
 
 const base = new URL(process.env.ONEKIT_REGISTRY ?? site).origin;
+
+const colour = Boolean(process.stdout.isTTY) && !process.env.NO_COLOR;
+const paint = ink(colour);
+const step = (text: string) => console.log(`  ${paint.amber('›')} ${text}`);
+const done = (text: string) => console.log(`\n  ${paint.green('✔')} ${paint.bold(text)}`);
+
+function version(): string {
+  return JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')).version;
+}
+
+function welcome(): void {
+  console.log(banner(version(), process.stdout.columns ?? 80, colour));
+}
 
 async function catalogue(): Promise<Item[]> {
   const response = await fetch(`${base}/r/registry.json`).catch(() => undefined);
@@ -28,6 +43,8 @@ function run(folder: string, args: string[]): void {
   const result = spawnSync(command, [...first, ...args], {
     cwd: folder,
     stdio: 'inherit',
+    // Keeps npm's own notices out of the way.
+    env: { ...process.env, npm_config_loglevel: 'warn' },
     // Windows starts these tools through a script file, which needs a shell.
     shell: process.platform === 'win32',
   });
@@ -47,7 +64,15 @@ async function add(folder: string, options: Options): Promise<void> {
       }`,
     );
   }
-  run(folder, addArgs(base, options));
+  step(`Adding ${options.names.join(', ')}\n`);
+  const config = join(folder, 'components.json');
+  if (existsSync(config) && /"style"\s*:\s*"base-/.test(readFileSync(config, 'utf8'))) {
+    console.log('  Note: OneKit is made for the "new-york" style in components.json.\n');
+  }
+  for (const args of addArgs(base, options)) run(folder, args);
+  if (options.dryRun) return;
+  done(`Added ${options.names.join(', ')}. The code is yours.`);
+  console.log(`  ${paint.dim(`Docs: ${base}/docs`)}\n`);
 }
 
 function isNative(folder: string): boolean {
@@ -55,6 +80,19 @@ function isNative(folder: string): boolean {
   if (!existsSync(file)) return false;
   const { dependencies = {} } = JSON.parse(readFileSync(file, 'utf8'));
   return 'expo' in dependencies || 'react-native' in dependencies;
+}
+
+/** Writes components.json, or adds the OneKit address to the one there is. */
+function configure(folder: string): void {
+  const file = join(folder, 'components.json');
+  const config = existsSync(file)
+    ? JSON.parse(readFileSync(file, 'utf8'))
+    : webConfig(
+        (path) => existsSync(join(folder, path)),
+        (path) => readFileSync(join(folder, path), 'utf8'),
+      );
+  config.registries = { ...config.registries, '@onekit': `${base}/r/{name}.json` };
+  writeFileSync(file, `${JSON.stringify(config, null, 2)}\n`);
 }
 
 function init(folder: string, options: Options): void {
@@ -68,16 +106,18 @@ function init(folder: string, options: Options): void {
   }
   const theme = native ? 'native-theme' : 'theme';
   if (options.dryRun) {
-    console.log('This would:');
+    step('This would:');
     if (!configured) console.log('  - create components.json');
     console.log(`  - add the OneKit address and the ${theme} item`);
     console.log('Nothing was changed.');
     return;
   }
-  if (!configured) run(folder, ['init', ...(options.yes ? ['--yes', '--defaults'] : [])]);
-  run(folder, ['registry', 'add', `@onekit=${base}/r/{name}.json`]);
-  run(folder, addArgs(base, { ...options, names: [theme] }));
-  console.log('\nOneKit is ready. Try: npx onekit-ui add button');
+  step('Setting up your project\n');
+  configure(folder);
+  for (const args of addArgs(base, { ...options, names: [theme] })) run(folder, args);
+  done('OneKit is ready.');
+  console.log('\n  Next, add your first component:');
+  console.log(`  ${paint.bold('npx onekit-ui add button')}\n`);
 }
 
 async function list(word = ''): Promise<void> {
@@ -96,13 +136,17 @@ async function main(): Promise<void> {
   const folder = resolve(options.cwd ?? '.');
   if (!existsSync(folder)) throw new Error(`There is no folder at ${folder}.`);
 
+  if (options.command === 'version') {
+    console.log(version());
+    return;
+  }
+  // The list is left bare, so it can be piped into other tools.
+  if (options.command !== 'list') welcome();
+
   if (options.command === 'add') await add(folder, options);
   else if (options.command === 'init') init(folder, options);
   else if (options.command === 'list') await list(options.names[0]);
-  else if (options.command === 'version') {
-    const own = new URL('../package.json', import.meta.url);
-    console.log(JSON.parse(readFileSync(own, 'utf8')).version);
-  } else console.log(help);
+  else console.log(help);
 }
 
 main().catch((error: Error) => {

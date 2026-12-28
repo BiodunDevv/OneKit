@@ -25,7 +25,10 @@ export function Orbit({ items, duration = 28, children, className, ...props }: O
   ];
 
   return (
-    <div className={cn('relative mx-auto aspect-square w-full max-w-72', className)} {...props}>
+    <div
+      className={cn('relative mx-auto aspect-square w-full max-w-72 overflow-x-clip', className)}
+      {...props}
+    >
       {rings.map((ring) => (
         <motion.ul
           key={ring.inset}

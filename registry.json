@@ -5768,7 +5768,8 @@
       "files": [
         {
           "path": "registry/blocks/not-found/shared.tsx",
-          "type": "registry:ui"
+          "type": "registry:block",
+          "target": "components/blocks/not-found/shared.tsx"
         }
       ]
     },

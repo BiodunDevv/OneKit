@@ -1,65 +1,65 @@
 'use client';
 
-import { useDateRangePickerContext } from '@/registry/ui/date-range-picker/context';
+import { useDateRangePickerContext } from './date-range-picker/context';
 
 export {
   DateRangePickerCalendar,
   type DateRangePickerCalendarProps,
-} from '@/registry/ui/date-range-picker/calendar';
+} from './date-range-picker/calendar';
 export {
   DateRangePickerClear,
   type DateRangePickerClearProps,
-} from '@/registry/ui/date-range-picker/clear';
+} from './date-range-picker/clear';
 export {
   DateRangePickerContent,
   type DateRangePickerContentProps,
-} from '@/registry/ui/date-range-picker/content';
+} from './date-range-picker/content';
 export {
   DateRangePickerDropdown,
   type DateRangePickerDropdownProps,
-} from '@/registry/ui/date-range-picker/dropdown';
+} from './date-range-picker/dropdown';
 export {
   DateRangePickerFooter,
   type DateRangePickerFooterProps,
-} from '@/registry/ui/date-range-picker/footer';
+} from './date-range-picker/footer';
 export {
   DateRangePickerGrid,
   type DateRangePickerGridProps,
-} from '@/registry/ui/date-range-picker/grid';
+} from './date-range-picker/grid';
 export {
   DateRangePickerHeader,
   type DateRangePickerHeaderProps,
-} from '@/registry/ui/date-range-picker/header';
+} from './date-range-picker/header';
 export {
   type DateRangePickerMessages,
   dateRangePickerMessages,
-} from '@/registry/ui/date-range-picker/messages';
+} from './date-range-picker/messages';
 export {
   DateRangePickerPreset,
   type DateRangePickerPresetProps,
-} from '@/registry/ui/date-range-picker/preset';
+} from './date-range-picker/preset';
 export {
   DateRangePickerPresets,
   type DateRangePickerPresetsProps,
-} from '@/registry/ui/date-range-picker/presets';
-export { DateRangePicker } from '@/registry/ui/date-range-picker/root';
+} from './date-range-picker/presets';
+export { DateRangePicker } from './date-range-picker/root';
 export {
   DateRangePickerSelection,
   type DateRangePickerSelectionProps,
-} from '@/registry/ui/date-range-picker/selection';
+} from './date-range-picker/selection';
 export {
   DateRangePickerSummary,
   type DateRangePickerSummaryProps,
-} from '@/registry/ui/date-range-picker/summary';
+} from './date-range-picker/summary';
 export {
   DateRangePickerTrigger,
   type DateRangePickerTriggerProps,
-} from '@/registry/ui/date-range-picker/trigger';
+} from './date-range-picker/trigger';
 export type {
   DateRange,
   DateRangePickerProps,
   DateRangePreset,
-} from '@/registry/ui/date-range-picker/types';
+} from './date-range-picker/types';
 
 export function useDateRangePicker() {
   const ctx = useDateRangePickerContext('useDateRangePicker');

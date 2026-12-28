@@ -358,7 +358,7 @@ export function CylinderCarousel({
         hoverRef.current = false;
       }}
       className={cn(
-        'relative w-full touch-none outline-none [clip-path:inset(0)]',
+        'relative w-full touch-none overflow-x-clip outline-none [clip-path:inset(0)]',
         TOUCH_GESTURE_CLASS,
         'cursor-grab active:cursor-grabbing',
         'focus-visible:ring-2 focus-visible:ring-foreground/20',
