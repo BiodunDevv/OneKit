@@ -59,7 +59,8 @@ SOFTWARE.
 
 ## Icons8 illustrations
 
-`apps/www/public/art/*.png` belongs to Icons8 and is not covered by this
+`apps/www/public/art/*.png` and `apps/www/public/kit/*.webp` belong to Icons8
+and are not covered by this
 repository's MIT licence. It is used on Icons8's free terms, which require a
 link to https://icons8.com. The site footer carries that link.
 Terms: https://icons8.com/license

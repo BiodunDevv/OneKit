@@ -35,7 +35,7 @@ export function LightRays({
       <div
         ref={rays}
         aria-hidden="true"
-        className="absolute inset-0 opacity-70 blur-[10px]"
+        className="absolute -inset-5 opacity-70 blur-[10px]"
         style={{
           backgroundImage: layers,
           backgroundSize: '300%, 200%',

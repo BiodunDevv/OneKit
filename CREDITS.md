@@ -14,6 +14,11 @@ The 3D art in `apps/www/public/art/` is from the Metallic style on
 The two React Native page pictures in `apps/www/public/art/native/` are from the
 3D Casual Life style. It is site artwork, not part of any component.
 
+The three pictures in `apps/www/public/kit/` (browser window, phone screen and
+servers) are from the Bouncy style on
+[Icons8 Illustrations](https://icons8.com/illustrations), resized for the
+installation page.
+
 The sample photos in `apps/native/public/art/` were generated with Figma AI for
 this project.
 
