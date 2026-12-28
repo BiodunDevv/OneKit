@@ -9,16 +9,20 @@ Website and docs: https://oneekit.vercel.app
 
 ## Add a component
 
-In a project set up for shadcn:
+```bash
+npx onekit-ui init
+```
 
 ```bash
-npx shadcn@latest add https://oneekit.vercel.app/r/button.json
+npx onekit-ui add button
 ```
+
+`npx onekit-ui list` shows everything you can add.
 
 ## What is here
 
 - `registry/`: the component source.
-- `packages/onekit-ui/`: the colour and shape tokens.
+- `packages/onekit-ui/`: the `onekit-ui` command and the colour tokens.
 - `apps/native/`: the React Native showcase.
 
 ## Work on the kit

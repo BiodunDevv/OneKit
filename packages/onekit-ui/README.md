@@ -1,38 +1,253 @@
 # onekit-ui
 
-The colour tokens and styles behind [OneKit](https://oneekit.vercel.app).
+Everything you build with, in one kit.
+
+React components, blocks and React Native UI that are copied into your
+project, so the code is yours to read and change. This package is the command
+that copies them, plus the colour tokens they use.
+
+[Website](https://oneekit.vercel.app) ·
+[Docs](https://oneekit.vercel.app/docs) ·
+[Components](https://oneekit.vercel.app/docs/components) ·
+[Source](https://github.com/BiodunDevv/OneKit)
+
+![OneKit](https://oneekit.vercel.app/opengraph-image)
+
+## Contents
+
+- [Quick start](#quick-start)
+- [What you need](#what-you-need)
+- [Commands](#commands)
+- [What gets added](#what-gets-added)
+- [React Native](#react-native)
+- [Colours and themes](#colours-and-themes)
+- [Using the package in code](#using-the-package-in-code)
+- [Accessibility](#accessibility)
+- [Troubleshooting](#troubleshooting)
+- [Licence](#licence)
+
+## Quick start
+
+In your project's folder:
+
+```bash
+npx onekit-ui init
+```
+
+```bash
+npx onekit-ui add button
+```
+
+Then use it like any file you wrote:
+
+```tsx
+import { Button } from '@/components/ui/button';
+
+export function Save() {
+  return <Button>Save changes</Button>;
+}
+```
+
+You do not need to install `onekit-ui` to run these commands. With other
+package managers:
+
+| Package manager | Command                         |
+| --------------- | ------------------------------- |
+| npm             | `npx onekit-ui add button`      |
+| pnpm            | `pnpm dlx onekit-ui add button` |
+| Yarn 2 or later | `yarn dlx onekit-ui add button` |
+| Bun             | `bunx onekit-ui add button`     |
+
+## What you need
+
+- Node.js 20 or later, to run the command.
+- For the web: React 19 and Tailwind CSS 4.
+- For mobile: Expo with Uniwind.
+- An `@/*` path alias in `tsconfig.json` or `jsconfig.json`.
+
+TypeScript and JavaScript both work. Set `"tsx": false` in `components.json`
+to get `.jsx` and `.js` files.
+
+## Commands
+
+### `init`
+
+Sets a project up once. It creates `components.json` if there is none, saves
+the OneKit address in it and adds the theme. The theme replaces colour
+variables of the same name that your project already has.
+
+```bash
+npx onekit-ui init
+npx onekit-ui init --dry-run
+```
+
+### `add`
+
+Copies one or more items and everything they depend on: other files, npm
+packages and theme variables. It asks before replacing a file.
+
+```bash
+npx onekit-ui add button
+npx onekit-ui add button switch input
+npx onekit-ui add sign-in
+npx onekit-ui add button --look clay-cobalt
+```
+
+A name is the last part of a page's address on the website.
+
+### `list`
+
+Shows every name you can add. Give it a word to narrow the list.
+
+```bash
+npx onekit-ui list
+npx onekit-ui list chart
+npx onekit-ui list native-
+```
+
+### Options
+
+| Option           | Short | What it does                                 |
+| ---------------- | ----- | -------------------------------------------- |
+| `--yes`          | `-y`  | Does not ask before continuing               |
+| `--overwrite`    | `-o`  | Replaces files you already have              |
+| `--dry-run`      |       | Shows what would change, and changes nothing |
+| `--look <name>`  |       | With `add`: brings a page style and colour   |
+| `--cwd <folder>` | `-c`  | Works in another folder                      |
+| `--help`         | `-h`  | Shows the help                               |
+| `--version`      | `-v`  | Shows the version                            |
+
+## What gets added
+
+```text
+your-app/
+├─ components.json      where files go
+├─ components/ui/       the components
+├─ lib/utils.ts         the class name helper
+├─ licenses/onekit.txt  the licence notices
+└─ your stylesheet      the theme variables
+```
+
+Folders follow your `components.json`. The files do not update by themselves.
+To take a newer version, run `add` again with `--overwrite` and check the
+changes before you keep them.
+
+The command uses the standard `shadcn` tool to copy files. Your package
+manager downloads it on first use.
+
+## React Native
+
+Follow the [mobile setup](https://oneekit.vercel.app/docs/native/setup)
+first. Mobile names start with `native-`.
+
+```bash
+npx onekit-ui add native-button
+```
+
+## Colours and themes
+
+Every component uses role names, such as `primary` and `muted`, never a fixed
+colour. Change a role and every component follows.
+
+### Stylesheet
+
+If you want the colours without copying any component:
 
 ```bash
 npm install onekit-ui
 ```
 
-## Styles
-
-Import the light and dark colour variables into your stylesheet:
-
 ```css
+@import "tailwindcss";
 @import "onekit-ui/styles.css";
 ```
 
-## Tokens
+That gives you utilities such as `bg-primary`, `text-muted-foreground` and
+`rounded-lg`.
 
-The same values in JavaScript:
+### Light, dark, colour and page style
 
-```ts
-import { presets, themes } from 'onekit-ui/tokens';
+Set these on the `html` element:
+
+```html
+<html class="dark" data-preset="cobalt" data-surface="clay">
 ```
 
-## Class names
+| Setting        | Values                                                                                                           |
+| -------------- | ---------------------------------------------------------------------------------------------------------------- |
+| Mode           | no class for light, `class="dark"` for dark                                                                      |
+| `data-preset`  | `cobalt`, `rose`, `navy`, `teal`, `forest`, `ocean`, `emerald`, `slate`, `espresso`, `olive`, `onyx`, `graphite` |
+| `data-surface` | `paper`, `neumorph`, `glass`, `clay`, `brutal`, `skeuo`, `flat`, `material`, `outline`, `retro`                  |
+
+Both attributes are optional.
+
+### Roles
+
+| Group   | Roles                                                                            |
+| ------- | -------------------------------------------------------------------------------- |
+| Page    | `background`, `foreground`, `card`, `popover`                                    |
+| Actions | `primary`, `secondary`, `accent`, `muted`                                        |
+| Status  | `destructive`, `success`, `warning`, `info`                                      |
+| Lines   | `border`, `input`, `ring`                                                        |
+| Charts  | `chart-1` to `chart-5`                                                           |
+| Sidebar | `sidebar`, `sidebar-primary`, `sidebar-accent`, `sidebar-border`, `sidebar-ring` |
+
+Filled roles have a matching text colour ending in `-foreground`.
+
+## Using the package in code
+
+### `onekit-ui`
+
+`cn` joins class names and settles Tailwind conflicts. The last one wins.
 
 ```ts
 import { cn } from 'onekit-ui';
+
+cn('p-2', isOpen && 'bg-muted', 'p-4');
 ```
 
-## Components
+### `onekit-ui/tokens`
 
-Components are not in this package. You copy them into your project with
-the command shown on each page of the [docs](https://oneekit.vercel.app/docs).
+The colour values as JavaScript, for charts, canvas or native code.
+
+```ts
+import { presets, radius, surfaces, themes } from 'onekit-ui/tokens';
+
+themes.light.primary;
+themes.dark.background;
+presets.cobalt.light;
+surfaces.clay.dark;
+radius;
+```
+
+`presets` and `surfaces` hold only the roles they change. Spread them over
+`themes`:
+
+```ts
+const colours = { ...themes.dark, ...presets.cobalt.dark };
+```
+
+The package is ES modules only and includes type definitions.
+
+## Accessibility
+
+Components are built to work with a keyboard and a screen reader, show a
+visible focus ring and respect the reduced motion setting. If something does
+not, please [open an issue](https://github.com/BiodunDevv/OneKit/issues).
+
+## Troubleshooting
+
+| Message or problem               | What to do                                                  |
+| -------------------------------- | ----------------------------------------------------------- |
+| There is no package.json here    | Move into your project's folder, or use `--cwd`             |
+| There is nothing called that     | Run `npx onekit-ui list`                                    |
+| Could not reach the website      | Check your connection and run it again                      |
+| Imports from `@/` do not resolve | Add the `@/*` alias to your TypeScript and bundler settings |
+| This is a React Native project   | Follow the mobile setup, then run `init`                    |
+| An old version runs              | Use `npx onekit-ui@latest`                                  |
 
 ## Licence
 
-MIT
+MIT, © Muhammed Abiodun. Sources and their notices are listed in
+[CREDITS.md](https://github.com/BiodunDevv/OneKit/blob/main/CREDITS.md) and
+[THIRD_PARTY_LICENSES.md](https://github.com/BiodunDevv/OneKit/blob/main/THIRD_PARTY_LICENSES.md).
