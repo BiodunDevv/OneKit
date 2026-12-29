@@ -8,40 +8,18 @@
     "node": ">=24"
   },
   "scripts": {
-    "dev": "turbo run dev",
     "build": "turbo run build",
     "typecheck": "turbo run typecheck",
     "test": "turbo run test",
-    "test:e2e": "turbo run test:e2e",
     "lint": "biome ci .",
     "format": "biome check --write .",
-    "registry:validate": "shadcn registry validate",
-    "check": "playwright install chromium firefox webkit && biome ci . && shadcn registry validate && turbo run build typecheck test check:package test:e2e",
-    "changeset": "changeset",
     "tokens": "pnpm --filter onekit-ui tokens"
   },
   "devDependencies": {
     "@biomejs/biome": "~2.6.12",
-    "@changesets/cli": "^3.2.0",
-    "@floating-ui/dom": "^1.8.1",
-    "@playwright/test": "~1.66.1",
-    "@types/react": "^19.3.4",
-    "@types/react-dom": "^19.3.0",
-    "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
-    "lucide-react": "^1.96.0",
-    "motion": "^15.0.3",
-    "radix-ui": "^1.10.1",
-    "react": "^19.3.1",
-    "react-dom": "^19.3.1",
-    "shadcn": "~4.24.1",
     "tailwind-merge": "^3.7.3",
-    "tailwindcss": "^4.3.5",
     "turbo": "~2.11.17",
     "typescript": "~7.1.2"
-  },
-  "dependencies": {
-    "@ui-sdk/core": "0.1.0-beta.13",
-    "@ui-sdk/react": "0.1.0-beta.13"
   }
 }
