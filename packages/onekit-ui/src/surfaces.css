@@ -313,6 +313,45 @@ html[data-surface="retro"] :is(button, a).rounded-full {
   border-radius: 0;
 }
 
+/* Minimal: hairlines and space. No depth at all. */
+html[data-surface="minimal"] {
+  --radius: 0.25rem;
+  --radius-xl: 0.375rem;
+  --radius-2xl: 0.5rem;
+  --radius-3xl: 0.5rem;
+}
+
+html[data-surface="minimal"] :is([data-slot="card"], .bg-card, .bg-popover) {
+  border-color: var(--border);
+  box-shadow: none;
+}
+
+html[data-surface="minimal"] :is(button, a).bg-primary {
+  box-shadow: none;
+}
+
+/* Sketch: inked by hand, with uneven corners and a shadow drawn to one side. */
+html[data-surface="sketch"] {
+  --wobble: 1rem 0.35rem 0.9rem 0.3rem / 0.3rem 0.9rem 0.35rem 1rem;
+  --ink: color-mix(in oklab, var(--foreground) 80%, transparent);
+}
+
+html[data-surface="sketch"] :is([data-slot="card"], .bg-card, .bg-popover) {
+  border: 2px solid var(--ink);
+  border-radius: var(--wobble);
+  box-shadow: 3px 4px 0 -1px color-mix(in oklab, var(--foreground) 28%, transparent);
+}
+
+html[data-surface="sketch"] :is(button, a):is(.bg-card, .bg-primary),
+html[data-surface="sketch"] :is(input, textarea, select) {
+  border-radius: var(--wobble);
+}
+
+html[data-surface="sketch"] :is(button, a).bg-primary {
+  border: 2px solid var(--ink);
+  box-shadow: 2px 3px 0 color-mix(in oklab, var(--foreground) 35%, transparent);
+}
+
 /* Paper grain. Light mode only. */
 html[data-surface="paper"]:not(.dark) body {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .45 0 0 0 0 .3 0 0 0 .12 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23p)'/%3E%3C/svg%3E");

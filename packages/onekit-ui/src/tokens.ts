@@ -322,7 +322,9 @@ export type SurfaceName =
   | 'flat'
   | 'material'
   | 'outline'
-  | 'retro';
+  | 'retro'
+  | 'minimal'
+  | 'sketch';
 
 type Surface = Pick<Base, 'background' | 'card' | 'quiet' | 'mutedForeground' | 'border' | 'input'>;
 
@@ -518,6 +520,42 @@ export const surfaces: Record<SurfaceName, Record<Mode, Partial<Theme>>> = {
       mutedForeground: 'oklch(0.82 0.01 100)',
       border: 'oklch(0.5 0.012 100)',
       input: 'oklch(0.66 0.015 100)',
+    }),
+  },
+  minimal: {
+    light: surface({
+      background: 'oklch(0.99 0 0)',
+      card: 'oklch(0.99 0 0)',
+      quiet: 'oklch(0.955 0 0)',
+      mutedForeground: 'oklch(0.44 0 0)',
+      border: 'oklch(0.91 0 0)',
+      input: 'oklch(0.58 0 0)',
+    }),
+    dark: surface({
+      background: 'oklch(0.145 0 0)',
+      card: 'oklch(0.145 0 0)',
+      quiet: 'oklch(0.22 0 0)',
+      mutedForeground: 'oklch(0.74 0 0)',
+      border: 'oklch(0.27 0 0)',
+      input: 'oklch(0.58 0 0)',
+    }),
+  },
+  sketch: {
+    light: surface({
+      background: 'oklch(0.97 0.012 90)',
+      card: 'oklch(0.985 0.008 90)',
+      quiet: 'oklch(0.935 0.016 88)',
+      mutedForeground: 'oklch(0.42 0.02 70)',
+      border: 'oklch(0.45 0.02 70)',
+      input: 'oklch(0.4 0.02 70)',
+    }),
+    dark: surface({
+      background: 'oklch(0.19 0.008 80)',
+      card: 'oklch(0.225 0.01 80)',
+      quiet: 'oklch(0.29 0.012 80)',
+      mutedForeground: 'oklch(0.8 0.012 85)',
+      border: 'oklch(0.68 0.012 85)',
+      input: 'oklch(0.72 0.012 85)',
     }),
   },
 };

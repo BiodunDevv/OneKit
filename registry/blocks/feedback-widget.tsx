@@ -67,6 +67,8 @@ export interface FeedbackWidgetProps {
   placeholder?: string;
   /** Icon on the closed trigger button. Defaults to a message icon. */
   icon?: ReactNode;
+  /** Pictures for the form and the two results, in place of the built-in icons. */
+  art?: { form?: ReactNode; sent?: ReactNode; error?: ReactNode };
   /** Override any built-in string. */
   labels?: Partial<FeedbackWidgetMessages>;
   /** Classes merged onto the root element. */
@@ -79,6 +81,7 @@ export function FeedbackWidget({
   title: titleProp,
   placeholder: placeholderProp,
   icon,
+  art,
   labels,
   className,
 }: FeedbackWidgetProps) {
@@ -237,7 +240,7 @@ export function FeedbackWidget({
         transition={surfaceTransition}
         style={{ transformOrigin: left ? 'bottom left' : 'bottom right' }}
         className={cn(
-          'pointer-events-auto absolute bottom-0 overflow-hidden border border-border bg-background text-foreground shadow-lg',
+          'pointer-events-auto absolute bottom-0 overflow-hidden border border-border bg-card text-foreground shadow-lg',
           open ? 'w-[min(86vw,320px)] p-2' : 'h-12 w-12 p-0',
           left ? 'left-0' : 'right-0',
         )}
@@ -332,6 +335,7 @@ export function FeedbackWidget({
                             </motion.svg>
                           </motion.div>
                         </div>
+                        {art?.sent}
                         <h3 className="text-sm font-medium text-foreground">{t('sentTitle')}</h3>
                         <p className="text-xs leading-relaxed text-muted-foreground">
                           {t('sentDescription')}
@@ -349,9 +353,11 @@ export function FeedbackWidget({
                         role="alert"
                         className="rounded-[20px] bg-border/60 px-4 py-5 text-center"
                       >
-                        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-destructive/10 text-destructive">
-                          <AlertCircle className="h-5 w-5" />
-                        </div>
+                        {art?.error ?? (
+                          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-destructive/10 text-destructive">
+                            <AlertCircle className="h-5 w-5" />
+                          </div>
+                        )}
                         <h3 className="mt-3 text-sm font-medium text-foreground">
                           {t('errorTitle')}
                         </h3>
@@ -371,6 +377,9 @@ export function FeedbackWidget({
                       exit={viewExit}
                     >
                       <div className="min-h-[150px] rounded-[20px] bg-border/60 px-4 py-3.5">
+                        {art?.form ? (
+                          <div className="mb-2 flex justify-center">{art.form}</div>
+                        ) : null}
                         <div className="flex items-start justify-between gap-3">
                           <h3 id={titleId} className="text-sm font-medium text-foreground">
                             {title}
