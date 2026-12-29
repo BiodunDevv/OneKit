@@ -88,6 +88,7 @@ export function FeedbackWidget({
   const reduce = useReducedMotion();
   const rootRef = useRef<HTMLDivElement>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
+  const returnFocusRef = useRef(false);
   const titleId = useId();
   const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -105,6 +106,8 @@ export function FeedbackWidget({
 
   const close = useCallback(() => {
     clearCloseTimer();
+    // The keyboard goes back to the trigger, unless the visitor has moved on.
+    returnFocusRef.current = rootRef.current?.contains(document.activeElement) ?? false;
     setStatus('idle');
     setMessage('');
   }, [clearCloseTimer]);
@@ -422,6 +425,11 @@ export function FeedbackWidget({
           ) : (
             <motion.button
               key="trigger"
+              ref={(node) => {
+                if (!node || !returnFocusRef.current) return;
+                returnFocusRef.current = false;
+                node.focus({ preventScroll: true });
+              }}
               type="button"
               initial={
                 reduce
@@ -451,7 +459,7 @@ export function FeedbackWidget({
               aria-haspopup="dialog"
               whileTap={reduce ? undefined : { scale: 0.92 }}
               className={cn(
-                'absolute bottom-0 flex h-12 w-12 items-center justify-center bg-transparent text-foreground',
+                'absolute bottom-0 flex h-12 w-12 items-center justify-center rounded-full bg-transparent text-foreground focus-visible:outline-2 focus-visible:outline-ring focus-visible:-outline-offset-4',
                 left ? 'left-0' : 'right-0',
               )}
             >

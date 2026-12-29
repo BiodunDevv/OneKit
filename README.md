@@ -1,11 +1,28 @@
+<p align="center">
+  <a href="https://onekitui.com">
+    <img src="https://onekitui.com/npm/cover.png" alt="OneKit. Everything you build with, in one kit." width="100%">
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://www.npmjs.com/package/onekit-ui"><img src="https://img.shields.io/npm/v/onekit-ui?label=npm&color=1f46b8" alt="Latest version on npm"></a>
+  <a href="https://github.com/BiodunDevv/OneKit/blob/main/LICENSE"><img src="https://img.shields.io/badge/licence-MIT-1f46b8" alt="MIT licence"></a>
+  <img src="https://img.shields.io/badge/types-included-1f46b8" alt="TypeScript types included">
+</p>
+
+<p align="center">
+  <a href="https://onekitui.com"><b>Website</b></a> ·
+  <a href="https://onekitui.com/docs/installation"><b>Get started</b></a> ·
+  <a href="https://onekitui.com/docs/components"><b>Components</b></a> ·
+  <a href="https://onekitui.com/docs/blocks"><b>Blocks</b></a> ·
+  <a href="https://onekitui.com/docs/native"><b>React Native</b></a> ·
+  <a href="https://github.com/BiodunDevv/OneKit"><b>GitHub</b></a>
+</p>
+
 # OneKit
 
-Everything you build with, in one kit.
-
-React components, blocks and React Native UI that you copy into your project
-and change as you like.
-
-Website and docs: https://oneekit.vercel.app
+React components, blocks and React Native UI that are copied into your
+project, so the code is yours to read and change.
 
 ## Add a component
 

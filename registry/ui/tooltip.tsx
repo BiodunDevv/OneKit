@@ -28,6 +28,7 @@ import { useHoverGesture } from '@/lib/use-hover-gesture';
 import { useHydrated } from '@/lib/use-hydrated';
 import { useTapGesture } from '@/lib/use-tap-gesture';
 import { cn } from '@/lib/utils';
+import { useChild } from '@/registry/lib/use-child';
 import { TooltipSurface } from '@/registry/ui/tooltip-surface';
 import { focusFromKeyboard, graceArea, inBox, inPolygon, watchModality } from './tooltip/grace';
 import { TooltipArrow, TooltipPositioner } from './tooltip/positioner';
@@ -492,7 +493,13 @@ export interface TooltipTriggerProps extends ComponentProps<'button'> {
   asChild?: boolean;
 }
 
-export function TooltipTrigger({ asChild = false, children, ref, ...props }: TooltipTriggerProps) {
+export function TooltipTrigger({
+  asChild = false,
+  children: given,
+  ref,
+  ...props
+}: TooltipTriggerProps) {
+  const children = useChild(given);
   const { open, contentId, labelId, asLabel, empty, setTrigger } =
     useTooltipContext('TooltipTrigger');
   const child = asChild && isValidElement(children) ? children : null;
@@ -647,9 +654,19 @@ export interface TooltipProps
 }
 
 export function Tooltip(props: TooltipProps) {
+  const children = useChild(props.children);
   if (!('content' in props)) return <TooltipRoot {...props} />;
-  const { content, children, side, align, sideOffset, arrow, anchorPoint, className, ...root } =
-    props;
+  const {
+    content,
+    children: _given,
+    side,
+    align,
+    sideOffset,
+    arrow,
+    anchorPoint,
+    className,
+    ...root
+  } = props;
   if (!root.anchorRef && !isValidElement(children)) return children ?? null;
   return (
     <TooltipRoot {...root} initialEmpty={isEmpty(content)}>

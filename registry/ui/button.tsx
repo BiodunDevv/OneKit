@@ -12,6 +12,7 @@ import {
   type ReactNode,
 } from 'react';
 import { cn } from '@/lib/utils';
+import { useChild } from '@/registry/lib/use-child';
 
 const buttonVariants = cva(
   'group/button relative inline-flex max-w-full select-none items-center justify-center gap-2 rounded-full border border-transparent py-1 text-center font-medium transition-[background-color,border-color,color,scale] focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-offset-2 active:not-disabled:scale-[0.97] disabled:cursor-not-allowed aria-busy:cursor-progress motion-reduce:transition-none [&_svg]:size-4 [&_svg]:shrink-0',
@@ -76,10 +77,11 @@ export function Button({
   loading = false,
   asChild = false,
   className,
-  children,
+  children: given,
   onClick,
   ...props
 }: ButtonProps) {
+  const children = useChild(given);
   const hasArrow = !iconOnly && (arrow ?? arrowIcon !== undefined);
   const spinner = <LoaderCircle className="size-4 animate-spin motion-reduce:animate-none" />;
 

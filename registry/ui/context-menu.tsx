@@ -28,6 +28,7 @@ import { useMessages } from '@/registry/lib/i18n';
 import { assignRef } from '@/registry/lib/merge-refs';
 import { PresenceGate, type PresenceGateRenderProps } from '@/registry/lib/presence-gate';
 import { holdSelection, TOUCH_GESTURE_CONTENT_CLASS } from '@/registry/lib/touch';
+import { useChild } from '@/registry/lib/use-child';
 import { type DismissReason, useDismiss } from '@/registry/lib/use-dismiss';
 import { MENU_ITEM_CLASS, MenuItemHighlight } from '@/registry/ui/menu/menu-item-highlight';
 import { enabledItems, useMenuNavigation } from '@/registry/ui/menu/use-menu-navigation';
@@ -204,10 +205,11 @@ export interface ContextMenuTriggerProps {
 }
 
 export function ContextMenuTrigger({
-  children,
+  children: given,
   disabled = false,
   className,
 }: ContextMenuTriggerProps) {
+  const children = useChild(given);
   const context = useContextMenuContext('ContextMenuTrigger');
   const longPressTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const touchOrigin = useRef<MenuPoint | null>(null);

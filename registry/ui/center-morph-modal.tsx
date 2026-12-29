@@ -22,6 +22,7 @@ import { EASE_OUT } from '@/registry/lib/ease';
 import { useMessages } from '@/registry/lib/i18n';
 import { PresenceGate } from '@/registry/lib/presence-gate';
 import { useScrollLock } from '@/registry/lib/scroll-lock';
+import { useChild } from '@/registry/lib/use-child';
 import { useFocusTrap } from '@/registry/lib/use-focus-trap';
 import { Tooltip } from '@/registry/ui/tooltip';
 
@@ -104,7 +105,8 @@ export interface CenterMorphModalTriggerProps {
   children: ReactElement;
 }
 
-export function CenterMorphModalTrigger({ children }: CenterMorphModalTriggerProps) {
+export function CenterMorphModalTrigger({ children: given }: CenterMorphModalTriggerProps) {
+  const children = useChild(given);
   const context = useCenterMorphModalContext('CenterMorphModalTrigger');
   if (!isValidElement(children)) return children;
 
@@ -129,7 +131,8 @@ export interface CenterMorphModalCloseProps {
   children: ReactElement;
 }
 
-export function CenterMorphModalClose({ children }: CenterMorphModalCloseProps) {
+export function CenterMorphModalClose({ children: given }: CenterMorphModalCloseProps) {
+  const children = useChild(given);
   const context = useCenterMorphModalContext('CenterMorphModalClose');
   if (!isValidElement(children)) return children;
 

@@ -25,6 +25,7 @@ import { assignRef } from '@/lib/merge-refs';
 import { PresenceGate } from '@/lib/presence-gate';
 import { type DismissReason, useDismiss } from '@/lib/use-dismiss';
 import { cn } from '@/lib/utils';
+import { useChild } from '@/registry/lib/use-child';
 import { enabledItems } from '@/registry/ui/menu/use-menu-navigation';
 import {
   type FocusTarget,
@@ -123,7 +124,11 @@ export interface DropdownMenuTriggerProps {
   disabled?: boolean;
 }
 
-export function DropdownMenuTrigger({ children, disabled = false }: DropdownMenuTriggerProps) {
+export function DropdownMenuTrigger({
+  children: given,
+  disabled = false,
+}: DropdownMenuTriggerProps) {
+  const children = useChild(given);
   const root = useRoot('DropdownMenuTrigger');
   if (!isValidElement(children)) {
     throw new Error('<DropdownMenuTrigger> requires a single React element');

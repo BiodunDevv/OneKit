@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
   "name": "onekit",
-  "homepage": "https://github.com/BiodunDevv/OneKit",
+  "homepage": "https://onekitui.com",
   "items": [
     {
       "name": "theme",
@@ -120,7 +120,12 @@
       "title": "Button",
       "description": "A pill button with an optional arrow. Six variants, three sizes, icon-only and loading.",
       "dependencies": ["class-variance-authority", "lucide-react", "radix-ui"],
-      "registryDependencies": ["@onekit/theme", "@onekit/utils", "@onekit/licenses"],
+      "registryDependencies": [
+        "@onekit/theme",
+        "@onekit/utils",
+        "@onekit/use-child",
+        "@onekit/licenses"
+      ],
       "files": [
         {
           "path": "registry/ui/button.tsx",
@@ -311,6 +316,19 @@
       "files": [
         {
           "path": "registry/lib/use-hover-capable.ts",
+          "type": "registry:lib"
+        }
+      ],
+      "registryDependencies": ["@onekit/licenses"]
+    },
+    {
+      "name": "use-child",
+      "type": "registry:lib",
+      "title": "Child reader",
+      "description": "Child reader shared by OneKit components.",
+      "files": [
+        {
+          "path": "registry/lib/use-child.ts",
           "type": "registry:lib"
         }
       ],
@@ -810,6 +828,7 @@
         "@onekit/theme",
         "@onekit/use-dismiss",
         "@onekit/utils",
+        "@onekit/use-child",
         "@onekit/licenses"
       ],
       "files": [
@@ -1055,6 +1074,7 @@
         "@onekit/use-hover-gesture",
         "@onekit/use-tap-gesture",
         "@onekit/utils",
+        "@onekit/use-child",
         "@onekit/licenses"
       ],
       "files": [
@@ -5246,6 +5266,7 @@
         "@onekit/use-hydrated",
         "@onekit/use-tap-gesture",
         "@onekit/utils",
+        "@onekit/use-child",
         "@onekit/licenses"
       ],
       "files": [
@@ -5742,6 +5763,7 @@
         "@onekit/popover-position",
         "@onekit/use-dismiss",
         "@onekit/utils",
+        "@onekit/use-child",
         "@onekit/licenses"
       ],
       "files": [
@@ -6797,6 +6819,7 @@
         "@onekit/tooltip",
         "@onekit/use-focus-trap",
         "@onekit/utils",
+        "@onekit/use-child",
         "@onekit/licenses"
       ],
       "files": [
@@ -6822,6 +6845,7 @@
         "@onekit/touch",
         "@onekit/use-dismiss",
         "@onekit/utils",
+        "@onekit/use-child",
         "@onekit/licenses"
       ],
       "files": [

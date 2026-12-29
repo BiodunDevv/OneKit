@@ -74,23 +74,32 @@ export function revealTheme(
   }
   const style = document.createElement('style');
   style.textContent =
-    '::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}';
+    '::view-transition{pointer-events:none}::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}';
   document.head.append(style);
 
-  const transition = document.startViewTransition(() => flushSync(change));
-  transition.ready.then(() => {
-    const x = origin?.x ?? window.innerWidth / 2;
-    const y = origin?.y ?? window.innerHeight / 2;
-    document.documentElement.animate(
-      { clipPath: clips(reveal, x, y) },
-      {
-        duration: 650,
-        easing: 'cubic-bezier(0.65, 0, 0.35, 1)',
-        fill: 'both',
-        pseudoElement: '::view-transition-new(root)',
-      },
-    );
+  const transition = document.startViewTransition(() => {
+    const running = new Set(document.getAnimations());
+    flushSync(change);
+    for (const fade of document.getAnimations()) {
+      if (fade instanceof CSSTransition && !running.has(fade)) fade.finish();
+    }
   });
+  transition.ready.then(
+    () => {
+      const x = origin?.x ?? window.innerWidth / 2;
+      const y = origin?.y ?? window.innerHeight / 2;
+      document.documentElement.animate(
+        { clipPath: clips(reveal, x, y) },
+        {
+          duration: 380,
+          easing: 'cubic-bezier(0.2, 0, 0, 1)',
+          fill: 'both',
+          pseudoElement: '::view-transition-new(root)',
+        },
+      );
+    },
+    () => {},
+  );
   transition.finished.finally(() => style.remove());
 }
 

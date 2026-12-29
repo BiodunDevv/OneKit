@@ -197,7 +197,7 @@ function SubmenuExample() {
         }}
       >
         Ship the agent components on Friday. Record the clips first, then sync the catalog to
-        oneekit.vercel.app.
+        onekitui.com.
       </Text>
     </View>
   );

@@ -30,6 +30,7 @@ import { useDismiss } from '@/lib/use-dismiss';
 import { type HoverGesture, useHoverGesture } from '@/lib/use-hover-gesture';
 import { useTapGesture } from '@/lib/use-tap-gesture';
 import { cn } from '@/lib/utils';
+import { useChild } from '@/registry/lib/use-child';
 import { usePopoverPortalPosition } from '@/registry/ui/popover-position';
 
 type Side = 'top' | 'bottom';
@@ -401,7 +402,8 @@ export interface PopoverTriggerProps {
   children: ReactElement;
 }
 
-export function PopoverTrigger({ children }: PopoverTriggerProps) {
+export function PopoverTrigger({ children: given }: PopoverTriggerProps) {
+  const children = useChild(given);
   const ctx = usePopoverContext('PopoverTrigger');
   const tap = useTapGesture<boolean>();
 

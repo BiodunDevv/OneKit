@@ -1,4 +1,4 @@
-export const site = 'https://oneekit.vercel.app';
+export const site = 'https://onekitui.com';
 
 export type Manager = 'npm' | 'pnpm' | 'yarn' | 'bun';
 
@@ -11,23 +11,6 @@ export type Options = {
   look?: string;
   cwd?: string;
 };
-
-export const help: string = `Usage
-  npx onekit-ui init                 Set up your project with OneKit
-  npx onekit-ui add <name...>        Copy components into your project
-  npx onekit-ui list [word]          Show what you can add
-
-Options
-  -y, --yes            Do not ask before continuing
-  -o, --overwrite      Replace files you already have
-      --dry-run        Show what would change, and change nothing
-      --look <name>    Add a page style and colour, such as clay-cobalt
-  -c, --cwd <folder>   Work in another folder
-  -h, --help           Show this help
-  -v, --version        Show the version
-
-Docs: ${site}/docs
-`;
 
 const itemName = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 const lookName = /^[a-z]+-[a-z]+$/;
@@ -57,7 +40,8 @@ export function parse(args: string[]): Options {
     else if (arg === '-c' || arg === '--cwd') options.cwd = value();
     else if (arg === '-h' || arg === '--help') asked = 'help';
     else if (arg === '-v' || arg === '--version') asked = 'version';
-    else if (arg.startsWith('-')) throw new Error(`Unknown option ${arg}. Run: onekit-ui --help`);
+    else if (arg.startsWith('-'))
+      throw new Error(`There is no option ${arg}.\nSee them all: npx onekit-ui --help`);
     else words.push(arg);
   }
 
@@ -65,16 +49,19 @@ export function parse(args: string[]): Options {
   if (asked) return { ...options, command: asked };
   if (!command || command === 'help') return options;
   if (command !== 'add' && command !== 'init' && command !== 'list') {
-    throw new Error(`Unknown command ${command}. Run: onekit-ui --help`);
+    throw new Error(`There is no command called "${command}".\nSee them all: npx onekit-ui --help`);
   }
   if (command === 'add' && names.length === 0) {
-    throw new Error('Say what to add, for example: onekit-ui add button');
+    throw new Error('Say what to add.\nFor example: npx onekit-ui add button');
   }
   for (const name of names) {
-    if (!itemName.test(name)) throw new Error(`"${name}" is not a name. Run: onekit-ui list`);
+    if (!itemName.test(name))
+      throw new Error(`"${name}" is not a name OneKit uses.\nSee every name: npx onekit-ui list`);
   }
   if (options.look && !lookName.test(options.look)) {
-    throw new Error('A look is a style and a colour, such as clay-cobalt.');
+    throw new Error(
+      `"${options.look}" is not a look.\nA look is a style and a colour, such as clay-cobalt.`,
+    );
   }
   return { ...options, command, names };
 }
@@ -132,11 +119,15 @@ export function webConfig(
 ): Record<string, unknown> {
   const css = stylesheets.find((path) => has(path) && /tailwindcss/.test(read(path)));
   if (!css) {
-    throw new Error('Set up Tailwind CSS 4 first: no stylesheet here imports "tailwindcss".');
+    throw new Error(
+      'Tailwind CSS 4 is not set up here.\nNo stylesheet imports "tailwindcss". Guide: https://tailwindcss.com/docs/installation',
+    );
   }
   const settings = ['tsconfig.json', 'tsconfig.app.json', 'jsconfig.json'].filter(has);
   if (!settings.some((path) => read(path).includes('"@/*"'))) {
-    throw new Error('Add the "@/*" path alias to tsconfig.json or jsconfig.json, then run again.');
+    throw new Error(
+      'The "@/*" path alias is missing.\nAdd it to tsconfig.json or jsconfig.json, then run this again.',
+    );
   }
   return {
     $schema: 'https://ui.shadcn.com/schema.json',
@@ -155,15 +146,36 @@ export function webConfig(
   };
 }
 
-export type Item = { name: string; description?: string };
+export type Item = { name: string; type?: string; title?: string; description?: string };
 
-/** Names close enough to be what was meant. */
+/** How many letters differ between two words. */
+function distance(a: string, b: string): number {
+  let row = Array.from({ length: b.length + 1 }, (_, i) => i);
+  for (let i = 1; i <= a.length; i += 1) {
+    const next = [i];
+    for (let j = 1; j <= b.length; j += 1) {
+      next[j] = Math.min(
+        (row[j] ?? 0) + 1,
+        (next[j - 1] ?? 0) + 1,
+        (row[j - 1] ?? 0) + (a[i - 1] === b[j - 1] ? 0 : 1),
+      );
+    }
+    row = next;
+  }
+  return row[b.length] ?? 0;
+}
+
+/** Names close enough to be what was meant: a typing slip first, then a shared word. */
 export function similar(name: string, items: Item[]): string[] {
   const words = name.split('-').filter((word) => word.length > 2);
-  const score = (known: string) => words.filter((word) => known.includes(word)).length;
+  const slip = Math.min(2, Math.floor(name.length / 3));
+  const score = (known: string) => {
+    const off = distance(name, known);
+    return (off <= slip ? 10 - off : 0) + words.filter((word) => known.includes(word)).length;
+  };
   return items
     .map((item) => item.name)
     .filter((known) => score(known) > 0)
-    .sort((a, b) => score(b) - score(a))
-    .slice(0, 5);
+    .sort((a, b) => score(b) - score(a) || a.length - b.length)
+    .slice(0, 3);
 }

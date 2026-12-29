@@ -69,6 +69,153 @@ void main() {
   gl_Position = vec4(p * 2.0 - 1.0, 0.0, 1.0);
 }`;
 
+type Rgb = [number, number, number];
+type Paint = (time: number, activity: number) => void;
+
+const { sin, cos, exp, max, min, sqrt, floor, atan2 } = Math;
+const part = (x: number) => x - floor(x);
+const mix = (a: number, b: number, k: number) => a + (b - a) * k;
+const ramp = (from: number, to: number, x: number) => {
+  const k = min(1, max(0, (x - from) / (to - from)));
+  return k * k * (3 - 2 * k);
+};
+const hash = (x: number, y: number, z: number) => {
+  const a = part(x * 0.1031);
+  const b = part(y * 0.1031);
+  const c = part(z * 0.1031);
+  const d = a * (b + 33.33) + b * (c + 33.33) + c * (a + 33.33);
+  return part((a + b + 2 * d) * (c + d));
+};
+const noise = (x: number, y: number, z: number) => {
+  const [i, j, k] = [floor(x), floor(y), floor(z)];
+  const [u, v, w] = [ramp(0, 1, x - i), ramp(0, 1, y - j), ramp(0, 1, z - k)];
+  const row = (b: number, c: number) => mix(hash(i, b, c), hash(i + 1, b, c), u);
+  return mix(mix(row(j, k), row(j + 1, k), v), mix(row(j, k + 1), row(j + 1, k + 1), v), w);
+};
+
+const SMALL = 88;
+
+/** The same orb worked out on the processor, for a browser without WebGL. */
+function paintPlain(node: HTMLCanvasElement, colours: () => [Rgb, Rgb, Rgb]): Paint | null {
+  const context = node.getContext('2d');
+  if (!context) return null;
+  node.width = SMALL;
+  node.height = SMALL;
+  const image = context.createImageData(SMALL, SMALL);
+  let drawn = -1;
+  return (time, activity) => {
+    if (drawn >= 0 && time > drawn && time - drawn < 0.03) return;
+    drawn = time;
+    const [base, light, dark] = colours();
+    const t = time * 0.38;
+    const breath = 0.91 + sin(time * 1.4) * 0.008 + activity * 0.025;
+    const swirl = 0.25 + activity * 0.22;
+    for (let row = 0; row < SMALL; row++) {
+      for (let column = 0; column < SMALL; column++) {
+        const at = (row * SMALL + column) * 4;
+        let x = ((column + 0.5) * 2) / SMALL - 1;
+        let y = 1 - ((row + 0.5) * 2) / SMALL;
+        const angle = atan2(y, x);
+        const ripple =
+          sin(angle * 3 + t * 2.1) * 0.55 +
+          sin(angle * 5 - t * 1.7) * 0.3 +
+          sin(angle * 2 + t) * 0.15;
+        const grow = breath + ripple * (0.004 + activity * 0.024);
+        x /= grow;
+        y /= grow;
+        const r2 = x * x + y * y;
+        const alpha = 1 - ramp(1 - 3 / SMALL, 1, r2);
+        image.data[at + 3] = alpha * 255;
+        if (!alpha) continue;
+        const z = sqrt(max(0, 1 - r2));
+        const fx = x * 1.65 + sin(y * 2.6 + t) * swirl;
+        const fy = y * 1.65 + cos(x * 2.3 - t * 0.8) * swirl;
+        const fz = z * 1.4;
+        const px = fx + (noise(fx, fy + t, fz + t * 0.3) - 0.5) * 1.4 + t * 0.3;
+        const py = fy + (noise(fx + 4.7, fy - t * 0.7, fz + t) - 0.5) * 1.4 - t * 0.2;
+        const pz = fz + (noise(fx + t * 0.5, fy + 9.2, fz - t) - 0.5) * 1.4 + t * 0.4;
+        const pigment =
+          noise(px, py, pz) * 0.57 +
+          noise(px * 2.03 + 7.2, py * 2.03 + 7.2, pz * 2.03 + 7.2) * 0.28 +
+          noise(px * 4.07 + 3.1, py * 4.07 + 3.1, pz * 4.07 + 3.1) * 0.15;
+        const fold = x * 0.5 + y * 0.32 + sin(y * 2.6 - t) * 0.3 + (pigment - 0.5) * 0.65;
+        const body = ramp(-0.3, 0.42, fold);
+        const vein = ramp(0.4, 0.82, pigment) * 0.34;
+        const lit = 0.64 + 0.46 * max(0, (-0.4 * x + 0.65 * y + z) / 1.258);
+        const shine = exp(-(((fold + 0.06) * 8) ** 2)) * z ** 0.65 * 0.78;
+        const inner = exp(-(((fold - 0.28) * 4) ** 2)) * z * (0.18 + activity * 0.16);
+        const gleam = max(0, (-0.45 * x + 0.55 * y + z) / 1.2268) ** 24 * 0.16;
+        const rim = (1 - z) ** 3 * (0.36 + 0.25 * max(0, -x));
+        for (let c = 0; c < 3; c++) {
+          const glow = light[c] ?? 0;
+          let value = mix(mix(dark[c] ?? 0, base[c] ?? 0, body), glow, vein) * lit;
+          value = mix(value, glow, inner);
+          value = mix(value, mix(glow, 1, 0.55), shine) + gleam;
+          image.data[at + c] = mix(value, glow, rim) * 255;
+        }
+      }
+    }
+    context.putImageData(image, 0, 0);
+  };
+}
+
+/** The orb drawn by the graphics chip. Null when the browser will not allow it. */
+function paintFast(
+  node: HTMLCanvasElement,
+  pixels: number,
+  colours: () => [Rgb, Rgb, Rgb],
+): { paint: Paint; free: () => void } | null {
+  const gl = node.getContext('webgl2', { antialias: false, powerPreference: 'low-power' });
+  const program = gl?.createProgram();
+  if (!gl || !program) return null;
+  for (const [type, source] of [
+    [gl.VERTEX_SHADER, VERTEX],
+    [gl.FRAGMENT_SHADER, FRAGMENT],
+  ] as const) {
+    const shader = gl.createShader(type);
+    if (!shader) return null;
+    gl.shaderSource(shader, source);
+    gl.compileShader(shader);
+    gl.attachShader(program, shader);
+    gl.deleteShader(shader);
+  }
+  gl.linkProgram(program);
+  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return null;
+  // biome-ignore lint/correctness/useHookAtTopLevel: WebGL useProgram, not a React hook.
+  gl.useProgram(program);
+  const at = (name: string) => gl.getUniformLocation(program, name);
+  const [size, time, activity, base, light, dark] = [
+    at('size'),
+    at('time'),
+    at('activity'),
+    at('base'),
+    at('light'),
+    at('dark'),
+  ];
+  node.width = pixels;
+  node.height = pixels;
+  gl.viewport(0, 0, pixels, pixels);
+  gl.uniform2f(size, pixels, pixels);
+  return {
+    paint: (now, level) => {
+      const [body, glow, shade] = colours();
+      gl.uniform3f(base, ...body);
+      gl.uniform3f(light, ...glow);
+      gl.uniform3f(dark, ...shade);
+      gl.uniform1f(time, now);
+      gl.uniform1f(activity, level);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+    },
+    free: () => {
+      gl.deleteProgram(program);
+      // A browser only allows a few of these, so give it back once the orb is gone.
+      queueMicrotask(() => {
+        if (!node.isConnected) gl.getExtension('WEBGL_lose_context')?.loseContext();
+      });
+    },
+  };
+}
+
 const DEFAULT_COLORS = ['var(--ember-via)', 'var(--ember-to)', 'var(--success)'] as const;
 
 export interface VoiceOrbProps {
@@ -101,7 +248,7 @@ export function VoiceOrb({
   const wrap = useRef<HTMLSpanElement>(null);
   const settings = useRef({ activity, active, speed });
   const wake = useRef<() => void>(undefined);
-  const [failed, setFailed] = useState(false);
+  const [plain, setPlain] = useState(false);
   const [base, light, dark] = colors;
 
   useEffect(() => {
@@ -113,50 +260,26 @@ export function VoiceOrb({
     const node = canvas.current;
     const host = wrap.current;
     if (!node || !host) return;
-    const gl = node.getContext('webgl2', { antialias: false, powerPreference: 'low-power' });
-    const program = gl?.createProgram();
-    if (!gl || !program) return setFailed(true);
-    for (const [type, source] of [
-      [gl.VERTEX_SHADER, VERTEX],
-      [gl.FRAGMENT_SHADER, FRAGMENT],
-    ] as const) {
-      const shader = gl.createShader(type);
-      if (!shader) return setFailed(true);
-      gl.shaderSource(shader, source);
-      gl.compileShader(shader);
-      gl.attachShader(program, shader);
-      gl.deleteShader(shader);
-    }
-    gl.linkProgram(program);
-    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return setFailed(true);
-    // biome-ignore lint/correctness/useHookAtTopLevel: WebGL useProgram, not a React hook.
-    gl.useProgram(program);
-    const at = (name: string) => gl.getUniformLocation(program, name);
-    const uniforms = { size: at('size'), time: at('time'), activity: at('activity') };
-
     const probe = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
-    const paintColours = () => {
-      if (!probe) return;
-      for (const [name, value] of [
-        ['base', base],
-        ['light', light],
-        ['dark', dark],
-      ] as const) {
-        host.style.color = value;
-        probe.fillStyle = getComputedStyle(host).color;
-        probe.fillRect(0, 0, 1, 1);
-        const [r = 0, g = 0, b = 0] = probe.getImageData(0, 0, 1, 1).data;
-        gl.uniform3f(at(name), r / 255, g / 255, b / 255);
-      }
+    const read = (value: string): Rgb => {
+      if (!probe) return [0.5, 0.5, 0.5];
+      host.style.color = value;
+      probe.fillStyle = getComputedStyle(host).color;
       host.style.color = '';
+      probe.fillRect(0, 0, 1, 1);
+      const [r = 0, g = 0, b = 0] = probe.getImageData(0, 0, 1, 1).data;
+      return [r / 255, g / 255, b / 255];
     };
+    const readAll = (): [Rgb, Rgb, Rgb] => [read(base), read(light), read(dark)];
+    let tones = readAll();
 
-    const scale = Math.min(window.devicePixelRatio, 2);
-    node.width = Math.round(size * scale);
-    node.height = Math.round(size * scale);
-    gl.viewport(0, 0, node.width, node.height);
-    gl.uniform2f(uniforms.size, node.width, node.height);
-    paintColours();
+    const pixels = Math.round(size * Math.min(window.devicePixelRatio, 2));
+    const fast = plain ? null : paintFast(node, pixels, () => tones);
+    if (!plain && !fast) return setPlain(true);
+    const paint = fast ? fast.paint : paintPlain(node, () => tones);
+    if (!paint) return;
+    const onLost = () => setPlain(true);
+    node.addEventListener('webglcontextlost', onLost);
 
     const still = window.matchMedia('(prefers-reduced-motion: reduce)');
     let frame = 0;
@@ -165,9 +288,7 @@ export function VoiceOrb({
     let level = 0;
     let visible = false;
     const draw = () => {
-      gl.uniform1f(uniforms.time, time);
-      gl.uniform1f(uniforms.activity, level);
-      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      paint(time, level);
       host.style.transform = `translateY(${-level * 2}px) scale(${1 + level * 0.04}, ${1 - level * 0.018})`;
     };
     const tick = (now: number) => {
@@ -193,7 +314,7 @@ export function VoiceOrb({
       sync();
     });
     const theme = new MutationObserver(() => {
-      paintColours();
+      tones = readAll();
       sync();
     });
     seen.observe(node);
@@ -209,17 +330,14 @@ export function VoiceOrb({
       theme.disconnect();
       still.removeEventListener('change', sync);
       document.removeEventListener('visibilitychange', sync);
-      gl.deleteProgram(program);
+      node.removeEventListener('webglcontextlost', onLost);
+      fast?.free();
     };
-  }, [base, light, dark, size]);
+  }, [base, light, dark, size, plain]);
 
   const orb = (
     <span ref={wrap} className="block" style={{ width: size, height: size }}>
-      {failed ? (
-        <span className="block size-full rounded-full bg-gradient-to-br from-ember-to via-ember-via to-ember-from" />
-      ) : (
-        <canvas ref={canvas} className="block size-full" />
-      )}
+      <canvas key={plain ? 'plain' : 'fast'} ref={canvas} className="block size-full" />
     </span>
   );
 

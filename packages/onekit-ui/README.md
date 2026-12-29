@@ -1,17 +1,40 @@
-# onekit-ui
+<p align="center">
+  <a href="https://onekitui.com">
+    <img src="https://onekitui.com/npm/cover.png" alt="OneKit. Everything you build with, in one kit." width="100%">
+  </a>
+</p>
 
-Everything you build with, in one kit.
+<p align="center">
+  <a href="https://www.npmjs.com/package/onekit-ui"><img src="https://img.shields.io/npm/v/onekit-ui?label=npm&color=1f46b8" alt="Latest version on npm"></a>
+  <a href="https://github.com/BiodunDevv/OneKit/blob/main/LICENSE"><img src="https://img.shields.io/badge/licence-MIT-1f46b8" alt="MIT licence"></a>
+  <img src="https://img.shields.io/badge/types-included-1f46b8" alt="TypeScript types included">
+</p>
+
+<p align="center">
+  <a href="https://onekitui.com"><b>Website</b></a> ·
+  <a href="https://onekitui.com/docs/installation"><b>Get started</b></a> ·
+  <a href="https://onekitui.com/docs/components"><b>Components</b></a> ·
+  <a href="https://onekitui.com/docs/blocks"><b>Blocks</b></a> ·
+  <a href="https://onekitui.com/docs/native"><b>React Native</b></a> ·
+  <a href="https://github.com/BiodunDevv/OneKit"><b>GitHub</b></a>
+</p>
+
+# OneKit
 
 React components, blocks and React Native UI that are copied into your
-project, so the code is yours to read and change. This package is the command
+project, so the code is yours to read and change. `onekit-ui` is the command
 that copies them, plus the colour tokens they use.
 
-[Website](https://oneekit.vercel.app) ·
-[Docs](https://oneekit.vercel.app/docs) ·
-[Components](https://oneekit.vercel.app/docs/components) ·
-[Source](https://github.com/BiodunDevv/OneKit)
+- **Yours to change.** The source lands in your project. There is no locked package.
+- **One look everywhere.** Change a few colours and every component follows.
+- **Web and mobile.** The same names and colours in React and React Native.
+- **Made for everyone.** Works with a keyboard, a screen reader and reduced motion.
 
-![OneKit](https://oneekit.vercel.app/opengraph-image)
+<p align="center">
+  <a href="https://onekitui.com/docs/components">
+    <img src="https://onekitui.com/npm/parts.png" alt="Nine OneKit components: buttons, charts, switches, an upload box, a colour picker and an animated ribbon." width="100%">
+  </a>
+</p>
 
 ## Contents
 
@@ -37,6 +60,10 @@ npx onekit-ui init
 ```bash
 npx onekit-ui add button
 ```
+
+<p align="center">
+  <img src="https://onekitui.com/npm/terminal.png" alt="The onekit-ui command adding a button and a switch to a project." width="100%">
+</p>
 
 Then use it like any file you wrote:
 
@@ -107,6 +134,8 @@ npx onekit-ui list chart
 npx onekit-ui list native-
 ```
 
+In a script, it prints one plain name on each line.
+
 ### Options
 
 | Option           | Short | What it does                                 |
@@ -139,7 +168,7 @@ manager downloads it on first use.
 
 ## React Native
 
-Follow the [mobile setup](https://oneekit.vercel.app/docs/native/setup)
+Follow the [mobile setup](https://onekitui.com/docs/native/setup)
 first. Mobile names start with `native-`.
 
 ```bash
@@ -150,6 +179,12 @@ npx onekit-ui add native-button
 
 Every component uses role names, such as `primary` and `muted`, never a fixed
 colour. Change a role and every component follows.
+
+<p align="center">
+  <a href="https://onekitui.com/docs/theming">
+    <img src="https://onekitui.com/npm/themes.png" alt="The same page in cobalt, dark, emerald and wine." width="100%">
+  </a>
+</p>
 
 ### Stylesheet
 
@@ -239,14 +274,15 @@ not, please [open an issue](https://github.com/BiodunDevv/OneKit/issues).
 
 ## Troubleshooting
 
-| Message or problem               | What to do                                                  |
-| -------------------------------- | ----------------------------------------------------------- |
-| There is no package.json here    | Move into your project's folder, or use `--cwd`             |
-| There is nothing called that     | Run `npx onekit-ui list`                                    |
-| Could not reach the website      | Check your connection and run it again                      |
-| Imports from `@/` do not resolve | Add the `@/*` alias to your TypeScript and bundler settings |
-| This is a React Native project   | Follow the mobile setup, then run `init`                    |
-| An old version runs              | Use `npx onekit-ui@latest`                                  |
+| Message or problem                          | What to do                                                  |
+| ------------------------------------------- | ----------------------------------------------------------- |
+| There is no package.json here               | Move into your project's folder, or use `--cwd`             |
+| There is nothing called that                | Use a suggested name, or run `npx onekit-ui list`           |
+| Could not reach the website                 | Check your connection and run it again                      |
+| Tailwind CSS 4 is not set up here           | Install Tailwind CSS 4, then run `init`                     |
+| The `@/*` path alias is missing             | Add the `@/*` alias to your TypeScript and bundler settings |
+| This React Native project is not set up yet | Follow the mobile setup, then run `init`                    |
+| An old version runs                         | Use `npx onekit-ui@latest`                                  |
 
 ## Licence
 

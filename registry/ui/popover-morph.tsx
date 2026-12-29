@@ -31,6 +31,7 @@ import { cn } from '@/lib/utils';
 import { EASE_OUT } from '@/registry/lib/ease';
 import { FOCUSABLE_SELECTOR } from '@/registry/lib/focusable';
 import { mergeRefs } from '@/registry/lib/merge-refs';
+import { useChild } from '@/registry/lib/use-child';
 import { useDismiss } from '@/registry/lib/use-dismiss';
 import { usePopoverPortalPosition } from '@/registry/ui/popover-position';
 
@@ -197,7 +198,8 @@ export interface MorphPopoverTriggerProps {
 }
 
 /** Wraps a single element, toggling the popover on click. */
-export function MorphPopoverTrigger({ children }: MorphPopoverTriggerProps) {
+export function MorphPopoverTrigger({ children: given }: MorphPopoverTriggerProps) {
+  const children = useChild(given);
   const ctx = useMorphContext('MorphPopoverTrigger');
   const child = children as ReactElement<Record<string, unknown>>;
   const childOnClick = child?.props?.onClick as ((e: unknown) => void) | undefined;

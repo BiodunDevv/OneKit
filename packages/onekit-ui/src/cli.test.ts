@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'vitest';
-import { banner } from './cli-banner.ts';
+import { banner, fullColour, ink } from './cli-banner.ts';
 import { addArgs, installer, managerFrom, parse, similar, webConfig } from './cli-core.ts';
+import { failure, help, listing, sentence } from './cli-text.ts';
 
 describe('parse', () => {
   test('reads names and options', () => {
@@ -30,9 +31,9 @@ describe('parse', () => {
 
 test('adds one name at a time, with the full addresses', () => {
   const options = parse(['add', 'button', '--look', 'clay-cobalt', '--dry-run']);
-  expect(addArgs('https://oneekit.vercel.app', options)).toEqual([
-    ['add', 'https://oneekit.vercel.app/r/button.json', '--dry-run'],
-    ['add', 'https://oneekit.vercel.app/r/look/clay-cobalt.json', '--dry-run'],
+  expect(addArgs('https://onekitui.com', options)).toEqual([
+    ['add', 'https://onekitui.com/r/button.json', '--dry-run'],
+    ['add', 'https://onekitui.com/r/look/clay-cobalt.json', '--dry-run'],
   ]);
 });
 
@@ -78,16 +79,71 @@ test('suggests close names', () => {
   ]);
 });
 
+test('finds a name with a typing slip', () => {
+  const items = ['button', 'button-group', 'switch', 'input'].map((name) => ({ name }));
+  expect(similar('buton', items)[0]).toBe('button');
+  expect(similar('swich', items)).toEqual(['switch']);
+  expect(similar('zzzz', items)).toEqual([]);
+});
+
+describe('what the command prints', () => {
+  const plain = ink(false);
+  const items = [
+    { name: 'button', type: 'registry:ui', description: 'A pill button.' },
+    { name: 'sign-in', type: 'registry:block', description: 'Email and password.' },
+    { name: 'native-button', type: 'registry:component', description: 'Spring press.' },
+    { name: 'utils', type: 'registry:lib', description: 'Joins class names.' },
+  ];
+
+  test('groups the list and says what each item is', () => {
+    const text = listing(items, 80, plain);
+    const places = ['Components 1', 'Blocks 1', 'React Native 1', 'Themes and helpers 1'].map(
+      (group) => text.indexOf(group),
+    );
+    expect(places).toEqual([...places].sort((a, b) => a - b));
+    expect(places[0]).toBeGreaterThan(0);
+    expect(text).toContain('A pill button.');
+  });
+
+  test.each([40, 80, 120])('keeps a long list inside %i columns', (columns) => {
+    const many = Array.from({ length: 90 }, (_, i) => ({ name: `component-${i}` }));
+    for (const list of [items, many]) {
+      const rows = listing(list, columns, plain).split('\n').slice(0, -4);
+      expect(Math.max(...rows.map((row) => row.length))).toBeLessThanOrEqual(columns);
+    }
+    for (const { name } of many) expect(listing(many, columns, plain)).toContain(name);
+  });
+
+  test('says what went wrong, then what to do', () => {
+    expect(failure('It broke.\nTry again.', plain)).toBe('\n✖ It broke.\n  Try again.\n');
+  });
+
+  test('has no colour codes without colour', () => {
+    expect(help('https://onekitui.com', plain)).not.toContain('\u001b[');
+  });
+
+  test('writes names as a sentence', () => {
+    expect(sentence(['Button'])).toBe('Button');
+    expect(sentence(['Button', 'Input', 'Switch'])).toBe('Button, Input and Switch');
+  });
+});
+
+test('uses the full colour range only where the terminal has it', () => {
+  expect(fullColour({ COLORTERM: 'truecolor' })).toBe(true);
+  expect(fullColour({ TERM: 'xterm-256color' })).toBe(false);
+  expect(ink(true, false).shade('x', 0)).toContain('38;5;');
+});
+
 describe('banner', () => {
   test('welcomes with big letters where there is room', () => {
-    const text = banner('1.0.0', 80, false);
+    const text = banner('1.0.0', 80, ink(false));
     expect(text).toContain('Welcome to OneKit UI v1.0.0');
     expect(text).toContain('██████╗');
     expect(Math.max(...text.split('\n').map((line) => line.length))).toBeLessThanOrEqual(66);
   });
 
   test('stays small in a narrow window, and plain without colour', () => {
-    const text = banner('1.0.0', 40, false);
+    const text = banner('1.0.0', 40, ink(false));
     expect(text).not.toContain('██');
     expect(text).not.toContain('\u001b[');
   });

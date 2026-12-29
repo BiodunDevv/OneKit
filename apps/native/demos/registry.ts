@@ -63,7 +63,7 @@ import { UpvoteButtonShowcase } from './upvote-button-showcase';
 import { WheelPickerShowcase } from './wheel-picker-showcase';
 
 export type ComponentEntry = {
-  /** Route segment, matching the oneekit.vercel.app slug where one exists. */
+  /** Route segment, matching the onekitui.com slug where one exists. */
   slug: string;
   title: string;
   description: string;
@@ -76,7 +76,7 @@ export type ComponentEntry = {
   full?: boolean;
   /** A chat takes the whole screen, or sits at its foot. */
   layout?: 'fill' | 'end';
-  /** ISO date the entry reached oneekit.vercel.app, which marks it New there for a week. */
+  /** ISO date the entry reached onekitui.com, which marks it New there for a week. */
   launchedAt?: string;
 };
 
