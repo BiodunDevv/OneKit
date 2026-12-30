@@ -143,7 +143,11 @@ export function FeedbackWidget({
     // the surface is still expanding makes the caret and focus state appear
     // inside a scaled panel. Arm the field once the open morph has settled.
     const timer = window.setTimeout(
-      () => textareaRef.current?.focus(),
+      () => {
+        const active = document.activeElement;
+        if (active?.matches('input, textarea') && rootRef.current?.contains(active)) return;
+        textareaRef.current?.focus();
+      },
       reduce ? 0 : MORPH_OPEN_DURATION * 1000,
     );
     return () => window.clearTimeout(timer);

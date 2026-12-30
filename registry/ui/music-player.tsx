@@ -1,8 +1,7 @@
 'use client';
 
-import { Minus, Pause, Play, Plus, SkipBack, SkipForward } from 'lucide-react';
-import type * as React from 'react';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { ListMusic, Pause, Play, SkipBack, SkipForward } from 'lucide-react';
+import { type ComponentProps, type CSSProperties, useEffect, useId, useRef, useState } from 'react';
 import { cn } from '@/lib/utils';
 
 export interface MusicTrack {
@@ -12,8 +11,8 @@ export interface MusicTrack {
   artwork?: string;
 }
 
-export interface MusicPlayerProps {
-  tracks: MusicTrack[];
+export interface MusicPlayerProps extends Omit<ComponentProps<'section'>, 'children'> {
+  tracks: readonly MusicTrack[];
   avatar?: string;
   startIndex?: number;
   autoPlay?: boolean;
@@ -21,25 +20,15 @@ export interface MusicPlayerProps {
   defaultCollapsed?: boolean;
   showProgress?: boolean;
   accentColor?: string;
+  defaultQueueOpen?: boolean;
   onTrackChange?: (track: MusicTrack, index: number) => void;
-  className?: string;
 }
 
-const EQ_BARS = [0, 1, 2, 3];
+const clock = (seconds: number) =>
+  `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, '0')}`;
 
-const EQ_KEYFRAMES = '@keyframes ok-eq{0%,100%{transform:scaleY(0.28)}50%{transform:scaleY(1)}}';
-
-function formatTime(seconds: number): string {
-  if (!Number.isFinite(seconds) || seconds < 0) return '0:00';
-  const m = Math.floor(seconds / 60);
-  const s = Math.floor(seconds % 60);
-  return `${m}:${s.toString().padStart(2, '0')}`;
-}
-
-function clampIndex(index: number, length: number): number {
-  if (length === 0) return 0;
-  return Math.min(Math.max(index, 0), length - 1);
-}
+const round =
+  'grid shrink-0 place-items-center rounded-full transition-[scale,background-color] active:scale-95 focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-40 motion-reduce:transition-none';
 
 export function MusicPlayer({
   tracks,
@@ -50,226 +39,188 @@ export function MusicPlayer({
   defaultCollapsed = false,
   showProgress = true,
   accentColor,
+  defaultQueueOpen = false,
   onTrackChange,
   className,
+  style,
+  ...props
 }: MusicPlayerProps) {
-  const audioRef = useRef<HTMLAudioElement>(null);
-  const [index, setIndex] = useState(() => clampIndex(startIndex, tracks.length));
-  const [isPlaying, setIsPlaying] = useState(false);
-  const [collapsed, setCollapsed] = useState(defaultCollapsed);
-  const [currentTime, setCurrentTime] = useState(0);
-  const [duration, setDuration] = useState(0);
+  const audio = useRef<HTMLAudioElement>(null);
+  const carryOn = useRef(autoPlay);
+  const queueId = useId();
+  const [index, setIndex] = useState(startIndex);
+  const [playing, setPlaying] = useState(false);
+  const [small, setSmall] = useState(defaultCollapsed);
+  const [queue, setQueue] = useState(defaultQueueOpen);
+  const [time, setTime] = useState(0);
+  const [length, setLength] = useState(0);
+  const track = tracks[index] ?? tracks[0];
+  const artwork = track?.artwork ?? avatar;
 
-  const shouldPlayRef = useRef(autoPlay);
-  const onTrackChangeRef = useRef(onTrackChange);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: A new track starts from the top.
   useEffect(() => {
-    onTrackChangeRef.current = onTrackChange;
-  }, [onTrackChange]);
+    setTime(0);
+    const player = audio.current;
+    if (player && player.readyState > 0) setLength(player.duration || 0);
+    if (carryOn.current) player?.play().catch(() => setPlaying(false));
+  }, [track?.src, index]);
 
-  const track = tracks[index];
+  if (!track) return null;
 
-  // biome-ignore lint/correctness/useExhaustiveDependencies: Reload only when the track changes.
-  useEffect(() => {
-    const audio = audioRef.current;
-    if (!audio || !track) return;
-
-    audio.src = track.src;
-    audio.load();
-    setCurrentTime(0);
-    onTrackChangeRef.current?.(track, index);
-
-    if (shouldPlayRef.current) {
-      audio.play().catch(() => {});
-    }
-  }, [index, track?.src]);
-
-  const play = useCallback(() => {
-    shouldPlayRef.current = true;
-    audioRef.current?.play().catch(() => {});
-  }, []);
-
-  const pause = useCallback(() => {
-    shouldPlayRef.current = false;
-    audioRef.current?.pause();
-  }, []);
-
-  const togglePlay = useCallback(() => {
-    if (isPlaying) pause();
-    else play();
-  }, [isPlaying, play, pause]);
-
-  const next = useCallback(() => {
-    if (tracks.length === 0) return;
-    shouldPlayRef.current = true;
-    setIndex((i) => (i + 1) % tracks.length);
-  }, [tracks.length]);
-
-  const prev = useCallback(() => {
-    if (tracks.length === 0) return;
-    shouldPlayRef.current = true;
-    setIndex((i) => (i - 1 + tracks.length) % tracks.length);
-  }, [tracks.length]);
-
-  const handleEnded = useCallback(() => {
-    if (!loop && index === tracks.length - 1) {
-      shouldPlayRef.current = false;
-      setIsPlaying(false);
+  const go = (to: number, play = playing) => {
+    const next = (to + tracks.length) % tracks.length;
+    const chosen = tracks[next];
+    if (!chosen) return;
+    carryOn.current = play;
+    if (next === index) {
+      if (audio.current) audio.current.currentTime = 0;
+      if (play) audio.current?.play().catch(() => setPlaying(false));
       return;
     }
-    next();
-  }, [loop, index, tracks.length, next]);
+    setIndex(next);
+    onTrackChange?.(chosen, next);
+  };
 
-  const seek = useCallback(
-    (event: React.MouseEvent<HTMLDivElement>) => {
-      const audio = audioRef.current;
-      if (!audio || !Number.isFinite(duration) || duration === 0) return;
-      const rect = event.currentTarget.getBoundingClientRect();
-      const ratio = (event.clientX - rect.left) / rect.width;
-      audio.currentTime = Math.min(Math.max(ratio, 0), 1) * duration;
-    },
-    [duration],
-  );
-
-  if (tracks.length === 0 || !track) return null;
-
-  const accent = accentColor ?? 'currentColor';
-  const artwork = avatar ?? track.artwork;
-  const progress = duration > 0 ? (currentTime / duration) * 100 : 0;
+  const toggle = () => {
+    if (playing) audio.current?.pause();
+    else audio.current?.play().catch(() => setPlaying(false));
+  };
 
   return (
-    <div
+    <section
+      aria-label="Music player"
+      data-slot="music-player"
       className={cn(
-        '@container relative select-none text-[color-mix(in_oklab,white_100%,transparent)] transition-[width] duration-700 ease-out',
-        collapsed ? 'w-[188px]' : 'w-[420px] max-w-full',
+        'w-full max-w-sm overflow-hidden rounded-3xl border bg-card text-card-foreground shadow-foreground/5 shadow-xl',
         className,
       )}
+      style={{ '--tone': accentColor ?? 'var(--primary)', ...style } as CSSProperties}
+      {...props}
     >
-      <style>{EQ_KEYFRAMES}</style>
-
+      {/* biome-ignore lint/a11y/useMediaCaption: Music has no words to caption. */}
       <audio
-        ref={audioRef}
+        ref={audio}
+        src={track.src}
         preload="metadata"
-        onPlay={() => setIsPlaying(true)}
-        onPause={() => setIsPlaying(false)}
-        onTimeUpdate={(e) => setCurrentTime(e.currentTarget.currentTime)}
-        onLoadedMetadata={(e) => setDuration(e.currentTarget.duration)}
-        onEnded={handleEnded}
-      >
-        <track kind="captions" />
-      </audio>
-
-      <button
-        type="button"
-        onClick={() => setCollapsed((c) => !c)}
-        aria-label={collapsed ? 'Expand player' : 'Collapse player'}
-        aria-expanded={!collapsed}
-        className="absolute -right-3 -top-3 z-20 flex h-9 w-9 items-center justify-center rounded-full border border-[color-mix(in_oklab,white_20%,transparent)] bg-[color-mix(in_oklab,white_15%,transparent)] backdrop-blur-md transition-transform hover:scale-105 active:scale-95"
-      >
-        {collapsed ? <Plus className="h-4 w-4" /> : <Minus className="h-4 w-4" />}
-      </button>
-
-      {artwork ? (
-        <img
-          src={artwork}
-          alt={`${track.title} artwork`}
-          className="absolute -top-5 left-0 z-20 h-20 w-20 rounded-xl object-cover shadow-lg shadow-[color-mix(in_oklab,black_30%,transparent)] ring-1 ring-[color-mix(in_oklab,white_20%,transparent)]"
-        />
-      ) : null}
-
-      <div className="relative flex h-[70px] items-center gap-3 overflow-hidden @max-[360px]:h-24 @max-[360px]:gap-2 @max-[360px]:pr-2 rounded-xl border border-[color-mix(in_oklab,white_15%,transparent)] bg-[color-mix(in_oklab,white_15%,transparent)] pl-24 pr-5 backdrop-blur-md">
-        <div className="flex h-8 shrink-0 items-end gap-[3px]" aria-hidden="true">
-          {EQ_BARS.map((bar) => (
-            <span
-              key={bar}
-              className="block w-[3px] rounded-full"
-              style={{
-                height: '100%',
-                background: accent,
-                transformOrigin: 'bottom',
-                animation: `ok-eq ${0.9 + bar * 0.18}s ease-in-out infinite`,
-                animationPlayState: isPlaying ? 'running' : 'paused',
-                transform: isPlaying ? undefined : 'scaleY(0.28)',
-              }}
-            />
-          ))}
-        </div>
-
-        <div
-          className={cn(
-            'flex min-w-0 flex-1 items-center gap-3 transition-opacity duration-300 @max-[360px]:flex-col @max-[360px]:items-start @max-[360px]:gap-1',
-            collapsed ? 'pointer-events-none opacity-0' : 'opacity-100',
-          )}
-          style={{ transitionDelay: collapsed ? '0s' : '0.35s' }}
-        >
-          <div className="min-w-0 flex-1">
-            <div className="truncate text-sm font-semibold uppercase tracking-wide @max-[360px]:pr-6">
-              {track.title}
-            </div>
-            <div className="truncate text-[0.65rem] uppercase tracking-[0.2em] text-[color-mix(in_oklab,white_50%,transparent)]">
-              {track.artist}
-            </div>
-          </div>
-
-          <div className="flex shrink-0 items-center gap-1">
-            <button
-              type="button"
-              onClick={prev}
-              aria-label="Previous track"
-              className="rounded-full p-1.5 opacity-80 transition hover:bg-[color-mix(in_oklab,white_10%,transparent)] hover:opacity-100"
-            >
-              <SkipBack className="h-4 w-4 fill-current" />
-            </button>
-            <button
-              type="button"
-              onClick={togglePlay}
-              aria-label={isPlaying ? 'Pause' : 'Play'}
-              className="rounded-full p-1.5 opacity-90 transition hover:bg-[color-mix(in_oklab,white_10%,transparent)] hover:opacity-100"
-            >
-              {isPlaying ? (
-                <Pause className="h-5 w-5 fill-current" />
-              ) : (
-                <Play className="h-5 w-5 fill-current" />
+        onLoadedMetadata={(event) => setLength(event.currentTarget.duration || 0)}
+        onTimeUpdate={(event) => setTime(event.currentTarget.currentTime)}
+        onPlay={() => setPlaying(true)}
+        onPause={() => setPlaying(false)}
+        onEnded={() => {
+          if (loop || index < tracks.length - 1) go(index + 1, true);
+        }}
+      />
+      <div className="flex items-center gap-3 p-4 pb-3">
+        <span className="relative size-16 shrink-0 overflow-hidden rounded-full border bg-muted">
+          {artwork ? (
+            <img
+              src={artwork}
+              alt=""
+              className={cn(
+                'size-full animate-spin object-cover [animation-duration:9s] motion-reduce:animate-none',
+                !playing && '[animation-play-state:paused]',
               )}
-            </button>
-            <button
-              type="button"
-              onClick={next}
-              aria-label="Next track"
-              className="rounded-full p-1.5 opacity-80 transition hover:bg-[color-mix(in_oklab,white_10%,transparent)] hover:opacity-100"
-            >
-              <SkipForward className="h-4 w-4 fill-current" />
-            </button>
-          </div>
+            />
+          ) : null}
+          <span className="absolute inset-0 m-auto size-5 rounded-full border bg-card" />
+        </span>
+        <div className="min-w-0 flex-1">
+          <p aria-live="polite" className="truncate font-semibold">
+            {track.title}
+          </p>
+          <p className="truncate text-muted-foreground text-sm">{track.artist}</p>
         </div>
-
-        {showProgress && !collapsed ? (
-          <div
-            role="slider"
-            aria-label="Seek"
-            aria-valuemin={0}
-            aria-valuemax={Math.round(duration) || 0}
-            aria-valuenow={Math.round(currentTime)}
-            aria-valuetext={`${formatTime(currentTime)} of ${formatTime(duration)}`}
-            tabIndex={0}
-            onClick={seek}
-            onKeyDown={(e) => {
-              const audio = audioRef.current;
-              if (!audio || !duration) return;
-              if (e.key === 'ArrowRight') audio.currentTime = Math.min(duration, currentTime + 5);
-              if (e.key === 'ArrowLeft') audio.currentTime = Math.max(0, currentTime - 5);
-            }}
-            className="group absolute inset-x-0 bottom-0 flex h-3 cursor-pointer items-end"
-          >
-            <div className="relative h-[3px] w-full bg-[color-mix(in_oklab,white_15%,transparent)]">
-              <div
-                className="absolute inset-y-0 left-0 transition-[width] duration-100 ease-linear"
-                style={{ width: `${progress}%`, background: accent }}
-              />
-            </div>
-          </div>
-        ) : null}
+        <button
+          type="button"
+          aria-label="Queue"
+          aria-expanded={queue}
+          aria-controls={queueId}
+          onClick={() => {
+            setSmall(false);
+            setQueue(!queue);
+          }}
+          className={cn(round, 'size-9 hover:bg-muted aria-expanded:bg-muted')}
+        >
+          <ListMusic aria-hidden="true" className="size-4" />
+        </button>
       </div>
-    </div>
+      {showProgress && !small ? (
+        <div className="flex items-center gap-3 px-4 pb-3 text-muted-foreground text-xs tabular-nums">
+          <span>{clock(time)}</span>
+          <input
+            type="range"
+            aria-label="Position"
+            aria-valuetext={`${clock(time)} of ${clock(length)}`}
+            min={0}
+            max={length || 1}
+            step={0.1}
+            value={Math.min(time, length || 1)}
+            onChange={(event) => {
+              const to = Number(event.currentTarget.value);
+              if (audio.current) audio.current.currentTime = to;
+              setTime(to);
+            }}
+            className="h-6 min-w-0 flex-1 cursor-pointer rounded accent-(--tone) focus-visible:outline-2 focus-visible:outline-ring"
+          />
+          <span>{clock(length)}</span>
+        </div>
+      ) : null}
+      <div className="flex items-center justify-center gap-3 pb-4">
+        <button
+          type="button"
+          aria-label="Previous track"
+          onClick={() => go(index - 1)}
+          className={cn(round, 'size-9 hover:bg-muted')}
+        >
+          <SkipBack aria-hidden="true" className="size-4 fill-current" />
+        </button>
+        <button
+          type="button"
+          aria-label={playing ? 'Pause' : 'Play'}
+          onClick={toggle}
+          className={cn(round, 'size-11 bg-primary text-primary-foreground')}
+        >
+          {playing ? (
+            <Pause aria-hidden="true" className="size-4 fill-current" />
+          ) : (
+            <Play aria-hidden="true" className="size-4 translate-x-px fill-current" />
+          )}
+        </button>
+        <button
+          type="button"
+          aria-label="Next track"
+          onClick={() => go(index + 1)}
+          className={cn(round, 'size-9 hover:bg-muted')}
+        >
+          <SkipForward aria-hidden="true" className="size-4 fill-current" />
+        </button>
+      </div>
+      <div
+        id={queueId}
+        inert={!queue}
+        className={cn(
+          'grid transition-[grid-template-rows] duration-300 ease-out motion-reduce:transition-none',
+          queue ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]',
+        )}
+      >
+        <ol className="min-h-0 overflow-hidden">
+          {tracks.map((one, at) => (
+            <li key={`${one.title}-${one.artist}`} className="border-t">
+              <button
+                type="button"
+                aria-current={at === index || undefined}
+                onClick={() => go(at, true)}
+                className="flex min-h-12 w-full items-center gap-3 px-4 text-left text-sm hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring focus-visible:-outline-offset-2 aria-[current]:font-semibold"
+              >
+                <span className="w-4 text-muted-foreground tabular-nums">{at + 1}</span>
+                <span className="min-w-0 flex-1 truncate">{one.title}</span>
+                <span className="truncate font-normal text-muted-foreground">{one.artist}</span>
+              </button>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
   );
 }
 

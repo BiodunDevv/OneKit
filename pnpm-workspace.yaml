@@ -74,3 +74,6 @@ minimumReleaseAgeExclude:
   - "@radix-ui/react-visually-hidden@1.2.19"
   - "@radix-ui/utils@0.0.8"
   - radix-ui@1.10.1
+
+# The website shares this folder's packages, so a script here never reinstalls them.
+verifyDepsBeforeRun: false

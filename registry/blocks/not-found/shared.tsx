@@ -39,7 +39,6 @@ export const notFoundMessages = {
   description: 'The page you are looking for moved, vanished, or never existed.',
   homeLabel: 'Back home',
   browseLabel: 'Browse components',
-  stackedCaption: 'out of the deck',
   terminalError: 'cd: no such file or directory: /page',
 };
 

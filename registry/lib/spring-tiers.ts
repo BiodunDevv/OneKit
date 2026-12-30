@@ -1,7 +1,5 @@
 /**
- * Shared spring tiers, aligned with Fluid Functionalism motion
- * (https://www.fluidfunctionalism.com/docs/motion): enter is a spring, exit is
- * a slightly faster tween so dismissals feel crisp.
+ * Shared spring tiers: enter is a spring, exit is a slightly faster tween so dismissals feel crisp.
  *
  * Prefer these over hand-written durations so lists, menus, overlays, and
  * fluid-hover travel share one tempo.

@@ -53,6 +53,7 @@ export function FieldPassport({
   const openNow = open ?? internalOpen;
   const activeStamp = openNow ? stamp : null;
   const toggleButton = useRef<HTMLButtonElement>(null);
+  const reading = useRef(false);
   const bookId = useId();
 
   useEffect(() => {
@@ -119,8 +120,22 @@ export function FieldPassport({
         className="pointer-events-none relative order-1 grid w-full justify-items-center [--passport-light:0] peer-data-[peek=true]:[--passport-drift:running] peer-data-[peek=true]:[--passport-light:1]"
         id={bookId}
       >
+        {/* biome-ignore lint/a11y/noStaticElementInteractions: The button below does the same. */}
+        {/* biome-ignore lint/a11y/useKeyWithClickEvents: The button below does the same. */}
         <div
+          onPointerDownCapture={() => {
+            reading.current = activeStamp !== null;
+          }}
+          onPointerMove={(event) => {
+            if (!(openNow || peek) && event.pointerType === 'mouse') setPeek(true);
+          }}
+          onPointerLeave={() => setPeek(false)}
+          onClick={(event) => {
+            const onControl = (event.target as Element).closest('a, button, [data-passport-stamp]');
+            if (!(onControl || reading.current)) setOpen(!openNow);
+          }}
           className={cn(
+            'pointer-events-auto cursor-pointer',
             '@container relative aspect-[360/522] w-[min(42cqi,20rem)] origin-[48%_50%] transition-transform duration-500 ease-[cubic-bezier(.3,0,.1,1)] motion-reduce:transition-none',
             openNow && 'translate-x-[43%] -rotate-1',
           )}
@@ -206,7 +221,7 @@ export function FieldPassport({
 
             <div
               className={cn(
-                'transform-3d pointer-events-none absolute inset-x-0 top-0 bottom-[1.8%] z-20 origin-left transition-transform duration-500 motion-reduce:transition-none',
+                'transform-3d absolute inset-x-0 top-0 bottom-[1.8%] z-20 origin-left transition-transform duration-500 motion-reduce:transition-none',
                 openNow
                   ? 'ease-[cubic-bezier(.3,0,.1,1.05)] [transform:translateZ(2px)_rotateY(-160deg)]'
                   : 'ease-[cubic-bezier(.3,0,.1,1)] [transform:translateZ(2px)_rotateY(0deg)]',

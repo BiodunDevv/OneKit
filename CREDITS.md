@@ -67,6 +67,8 @@ The iPhone frame is adapted from [Magic UI](https://magicui.design) (MIT).
 - The newer components and blocks are written for OneKit. Ideas came from
   [Magic UI](https://magicui.design), [beUI](https://beui.dev) (both MIT),
   React Bits and [efferd](https://efferd.com) (ideas only, no code).
+- The motion timings in `registry/lib/spring-tiers.ts` follow
+  [Fluid Functionalism](https://www.fluidfunctionalism.com/docs/motion).
 - Sample photographs in `apps/www/public/art/photos` were generated with Figma
   AI. The people in them are not real.
 
@@ -79,19 +81,48 @@ The iPhone frame is adapted from [Magic UI](https://magicui.design) (MIT).
 
 ## beUI motion components
 
-- Adaptive stepper, Arc picker, Color picker, Date range picker, Animated sidebar, Bounce sidebar, Breadcrumb, File tree, Preview rail, Center morph modal, Context menu, Toast stack, Aspect ratio, Bookshelf, Cylinder carousel, Marquee, Pull to refresh, Shared highlight, Timeline, Volvelle, Expanding arrow button, Particle morph, Split flap, Wave reveal and their helpers in `registry/` are copied from
+- Adaptive stepper, Arc picker, Color picker, Date range picker, Animated sidebar, Bounce sidebar, Breadcrumb, File tree, Preview rail, Context menu, Toast stack, Aspect ratio, Bookshelf, Marquee, Pull to refresh, Shared highlight, Timeline, Volvelle, Particle morph, Split flap, Wave reveal and their helpers in `registry/` are copied from
   [beUI](https://github.com/starc007/ui-components) (MIT, Saurabh Chauhan) with
   import paths and colours changed. Their demos are the examples.
 
 ## Vengeance UI
 
-- Candy button, Corner button, Generate button, Pop button, Radial glow button, Border beam, Glow border card, Keyboard key, Text area, Skeleton, Kinetic loader, Flip text, Line links, Highlight grid, Image reveal list, Stacked logos, Team grid, Tap to reveal, Music player, Interactive keyboard, Typing keyboard, Mega menu, Perspective grid, Light lines, Table are adapted from
+- Pop button, Border beam, Keyboard key, Text area, Skeleton, Kinetic loader, Flip text, Line links, Image reveal list, Stacked logos, Team grid, Tap to reveal, Interactive keyboard, Typing keyboard, Mega menu, Light lines, Table are adapted from
   [Vengeance UI](https://github.com/Ashutoshx11/VengeanceUI) (MIT, Ashutoshx7)
   with import paths and colours changed. Sounds in `apps/www/public/art/audio`
   were generated for OneKit.
-- Light rays, Fluid shapes and Twisting ribbon are adapted from the same
+- Light rays, Fluid shapes, Twisting ribbon, Glass dock, Notch navbar, Expanding nav
+  (called Awwwards Nav there), Search modal, Animated tooltip, Animated footer,
+  Diagonal carousel, Perspective carousel, Cylinder carousel, Perspective grid,
+  Aurora hero and Highlight grid are adapted from the same
   source: theme colours, no extra libraries and a still picture for reduced
   motion.
+- Peek button, Flip links, Image collage, Image trail, Flip book
+  and Bento grid are based on ideas from the same source and written again for
+  OneKit. Gooey reveal, Image scatter and Magnetic marquee are too, with Motion in
+  place of GSAP. Music player and Rising grid are OneKit's own
+  designs.
+- Wave grid, Liquid ocean, Liquid text, Model viewer, Ripple slider, Scroll
+  dissolve, 3D books, Voice testimonials and Share sheet are based on ideas from
+  the same source and written again for OneKit. The 3D ones share one drawing
+  stage, use Three.js on its own and take their colours from the theme.
+- The three voice samples in `apps/www/public/art/audio` (`sample-*.mp3`) are cut
+  from the same source. They are computer voices made with
+  [Piper](https://github.com/OHF-Voice/piper1-gpl) and a voice trained on
+  LibriTTS-R (CC BY 4.0). No real person said these words.
+
+## 3D
+
+- The 3D pieces use [Three.js](https://github.com/mrdoob/three.js) (MIT).
+- The car in `apps/www/public/models/car.glb` is
+  ["[FREE] BMW M3 E30"](https://sketchfab.com/3d-models/none-ac3c7013434e403e8faff87948caf422)
+  by Martin Trafas, under
+  [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). It was changed: simpler
+  materials, smaller pictures and fewer triangles. It is website artwork, not part of
+  any component.
+- Share sheet makes its codes with
+  [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) (MIT,
+  Kazuhiko Arase).
 
 ## SmoothUI
 

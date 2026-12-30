@@ -177,58 +177,6 @@
       ]
     },
     {
-      "name": "glint-button",
-      "type": "registry:ui",
-      "title": "Glint button",
-      "description": "A solid button with a band of ember light that crosses it on hover.",
-      "registryDependencies": ["@onekit/theme", "@onekit/utils", "@onekit/licenses"],
-      "files": [
-        {
-          "path": "registry/ui/glint-button.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "tide-button",
-      "type": "registry:ui",
-      "title": "Tide button",
-      "description": "An outlined button that fills with ember from the bottom on hover.",
-      "registryDependencies": ["@onekit/theme", "@onekit/utils", "@onekit/licenses"],
-      "files": [
-        {
-          "path": "registry/ui/tide-button.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "flip-button",
-      "type": "registry:ui",
-      "title": "Flip button",
-      "description": "A pill whose label rolls over on hover and focus.",
-      "registryDependencies": ["@onekit/theme", "@onekit/utils", "@onekit/licenses"],
-      "files": [
-        {
-          "path": "registry/ui/flip-button.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "halo-button",
-      "type": "registry:ui",
-      "title": "Halo button",
-      "description": "A button ringed by a slow ember light.",
-      "registryDependencies": ["@onekit/theme", "@onekit/utils", "@onekit/licenses"],
-      "files": [
-        {
-          "path": "registry/ui/halo-button.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
       "name": "hold-button",
       "type": "registry:ui",
       "title": "Hold button",
@@ -1002,27 +950,6 @@
       "files": [
         {
           "path": "registry/ui/notification-bell.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "overflow-actions",
-      "type": "registry:ui",
-      "title": "Overflow actions",
-      "description": "A bar with more behind it.",
-      "dependencies": ["lucide-react", "motion"],
-      "registryDependencies": [
-        "@onekit/ease",
-        "@onekit/messages",
-        "@onekit/theme",
-        "@onekit/use-hover-capable",
-        "@onekit/utils",
-        "@onekit/licenses"
-      ],
-      "files": [
-        {
-          "path": "registry/ui/overflow-actions.tsx",
           "type": "registry:ui"
         }
       ]
@@ -5443,20 +5370,6 @@
       ]
     },
     {
-      "name": "sweep-text",
-      "type": "registry:ui",
-      "title": "Sweep text",
-      "description": "A band of colour passes over a phrase.",
-      "dependencies": ["motion"],
-      "registryDependencies": ["@onekit/theme", "@onekit/utils", "@onekit/licenses"],
-      "files": [
-        {
-          "path": "registry/ui/sweep-text.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
       "name": "melt-text",
       "type": "registry:ui",
       "title": "Melt text",
@@ -6418,26 +6331,6 @@
       ]
     },
     {
-      "name": "not-found-magnetic",
-      "type": "registry:block",
-      "title": "Magnetic not found",
-      "description": "Digits that lean to the pointer.",
-      "registryDependencies": [
-        "@onekit/theme",
-        "@onekit/magnetic",
-        "@onekit/not-found-shared",
-        "@onekit/utils",
-        "@onekit/licenses"
-      ],
-      "files": [
-        {
-          "path": "registry/blocks/not-found/magnetic.tsx",
-          "type": "registry:block",
-          "target": "components/blocks/not-found/magnetic.tsx"
-        }
-      ]
-    },
-    {
       "name": "not-found-glitch",
       "type": "registry:block",
       "title": "Glitch not found",
@@ -6449,27 +6342,6 @@
           "path": "registry/blocks/not-found/glitch.tsx",
           "type": "registry:block",
           "target": "components/blocks/not-found/glitch.tsx"
-        }
-      ]
-    },
-    {
-      "name": "not-found-stacked",
-      "type": "registry:block",
-      "title": "Stacked not found",
-      "description": "Layered digits for a missing page.",
-      "dependencies": ["motion"],
-      "registryDependencies": [
-        "@onekit/theme",
-        "@onekit/ease",
-        "@onekit/not-found-shared",
-        "@onekit/use-hover-capable",
-        "@onekit/licenses"
-      ],
-      "files": [
-        {
-          "path": "registry/blocks/not-found/stacked.tsx",
-          "type": "registry:block",
-          "target": "components/blocks/not-found/stacked.tsx"
         }
       ]
     },
@@ -6813,31 +6685,6 @@
       ]
     },
     {
-      "name": "center-morph-modal",
-      "type": "registry:ui",
-      "title": "Center morph modal",
-      "description": "A button that becomes a dialog.",
-      "dependencies": ["lucide-react", "motion"],
-      "registryDependencies": [
-        "@onekit/theme",
-        "@onekit/ease",
-        "@onekit/i18n",
-        "@onekit/presence-gate",
-        "@onekit/scroll-lock",
-        "@onekit/tooltip",
-        "@onekit/use-focus-trap",
-        "@onekit/utils",
-        "@onekit/use-child",
-        "@onekit/licenses"
-      ],
-      "files": [
-        {
-          "path": "registry/ui/center-morph-modal.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
       "name": "context-menu",
       "type": "registry:ui",
       "title": "Context menu",
@@ -6965,15 +6812,9 @@
       "name": "cylinder-carousel",
       "type": "registry:ui",
       "title": "Cylinder carousel",
-      "description": "Cards that turn around a drum.",
-      "dependencies": ["motion"],
-      "registryDependencies": [
-        "@onekit/theme",
-        "@onekit/i18n",
-        "@onekit/touch",
-        "@onekit/utils",
-        "@onekit/licenses"
-      ],
+      "description": "A ring of pictures that turns around you.",
+      "dependencies": ["motion", "lucide-react"],
+      "registryDependencies": ["@onekit/utils", "@onekit/theme", "@onekit/licenses"],
       "files": [
         {
           "path": "registry/ui/cylinder-carousel.tsx",
@@ -7092,26 +6933,6 @@
       ]
     },
     {
-      "name": "expanding-arrow-button",
-      "type": "registry:ui",
-      "title": "Expanding arrow button",
-      "description": "An arrow that grows into the button.",
-      "dependencies": ["motion"],
-      "registryDependencies": [
-        "@onekit/theme",
-        "@onekit/ease",
-        "@onekit/use-hover-capable",
-        "@onekit/utils",
-        "@onekit/licenses"
-      ],
-      "files": [
-        {
-          "path": "registry/ui/expanding-arrow-button.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
       "name": "particle-morph",
       "type": "registry:ui",
       "title": "Particle morph",
@@ -7159,7 +6980,7 @@
       "name": "wave-reveal",
       "type": "registry:ui",
       "title": "Wave reveal",
-      "description": "Words that arrive in a wave.",
+      "description": "Content that arrives in a wave.",
       "dependencies": ["motion"],
       "registryDependencies": [
         "@onekit/theme",
@@ -7171,45 +6992,6 @@
       "files": [
         {
           "path": "registry/ui/wave-reveal.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "candy-button",
-      "type": "registry:ui",
-      "title": "Candy button",
-      "description": "A glossy sweet-shop button.",
-      "registryDependencies": ["@onekit/utils", "@onekit/theme", "@onekit/licenses"],
-      "files": [
-        {
-          "path": "registry/ui/candy-button.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "corner-button",
-      "type": "registry:ui",
-      "title": "Corner button",
-      "description": "Corners that close in on hover.",
-      "registryDependencies": ["@onekit/utils", "@onekit/theme", "@onekit/licenses"],
-      "files": [
-        {
-          "path": "registry/ui/corner-button.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "generate-button",
-      "type": "registry:ui",
-      "title": "Generate button",
-      "description": "Shows work while it builds.",
-      "registryDependencies": ["@onekit/utils", "@onekit/theme", "@onekit/licenses"],
-      "files": [
-        {
-          "path": "registry/ui/generate-button.tsx",
           "type": "registry:ui"
         }
       ]
@@ -7228,19 +7010,6 @@
       ]
     },
     {
-      "name": "radial-glow-button",
-      "type": "registry:ui",
-      "title": "Radial glow button",
-      "description": "Light that follows the pointer.",
-      "registryDependencies": ["@onekit/utils", "@onekit/theme", "@onekit/licenses"],
-      "files": [
-        {
-          "path": "registry/ui/radial-glow-button.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
       "name": "border-beam",
       "type": "registry:ui",
       "title": "Border beam",
@@ -7249,19 +7018,6 @@
       "files": [
         {
           "path": "registry/ui/border-beam.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "glow-border-card",
-      "type": "registry:ui",
-      "title": "Glow border card",
-      "description": "A card with a turning edge.",
-      "registryDependencies": ["@onekit/utils", "@onekit/theme", "@onekit/licenses"],
-      "files": [
-        {
-          "path": "registry/ui/glow-border-card.tsx",
           "type": "registry:ui"
         }
       ]
@@ -7455,24 +7211,16 @@
       "type": "registry:ui",
       "title": "Mega menu",
       "description": "A top bar with wide menus.",
-      "dependencies": ["lucide-react"],
-      "registryDependencies": ["@onekit/utils", "@onekit/theme", "@onekit/licenses"],
+      "dependencies": ["lucide-react", "motion"],
+      "registryDependencies": [
+        "@onekit/button",
+        "@onekit/utils",
+        "@onekit/theme",
+        "@onekit/licenses"
+      ],
       "files": [
         {
           "path": "registry/ui/mega-menu-navbar.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "perspective-grid",
-      "type": "registry:ui",
-      "title": "Perspective grid",
-      "description": "A floor of lines behind content.",
-      "registryDependencies": ["@onekit/utils", "@onekit/theme", "@onekit/licenses"],
-      "files": [
-        {
-          "path": "registry/ui/perspective-grid.tsx",
           "type": "registry:ui"
         }
       ]
@@ -7495,7 +7243,12 @@
       "type": "registry:ui",
       "title": "Light rays",
       "description": "Soft bands of colour drifting from a corner.",
-      "registryDependencies": ["@onekit/utils", "@onekit/theme", "@onekit/licenses"],
+      "registryDependencies": [
+        "@onekit/utils",
+        "@onekit/theme",
+        "@onekit/licenses",
+        "@onekit/light-bands"
+      ],
       "files": [
         {
           "path": "registry/ui/light-rays.tsx",
@@ -7704,6 +7457,48 @@
       "files": [
         {
           "path": "registry/lib/light-stage.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "light-bands",
+      "type": "registry:lib",
+      "title": "Light bands helper",
+      "description": "Shared drifting bands of light.",
+      "registryDependencies": ["@onekit/utils", "@onekit/licenses"],
+      "files": [
+        {
+          "path": "registry/lib/light-bands.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "carousel-bar",
+      "type": "registry:lib",
+      "title": "Carousel helper",
+      "description": "Shared arrows, dots and keys.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": ["@onekit/utils", "@onekit/licenses"],
+      "files": [
+        {
+          "path": "registry/lib/carousel-bar.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "three-stage",
+      "type": "registry:lib",
+      "title": "3D stage helper",
+      "description": "Shared motion and drawing helpers.",
+      "dependencies": ["three"],
+      "devDependencies": ["@types/three"],
+      "registryDependencies": ["@onekit/licenses"],
+      "files": [
+        {
+          "path": "registry/lib/three-stage.ts",
           "type": "registry:lib"
         }
       ]
@@ -12384,6 +12179,478 @@
         }
       ],
       "registryDependencies": ["@onekit/native-theme", "@onekit/licenses"]
+    },
+    {
+      "name": "peek-button",
+      "type": "registry:ui",
+      "title": "Peek button",
+      "description": "Eyes look out from behind it.",
+      "registryDependencies": ["@onekit/utils", "@onekit/theme", "@onekit/licenses"],
+      "files": [
+        {
+          "path": "registry/ui/peek-button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "flip-links",
+      "type": "registry:ui",
+      "title": "Flip links",
+      "description": "Letters that turn over into links.",
+      "registryDependencies": ["@onekit/utils", "@onekit/theme", "@onekit/licenses"],
+      "files": [
+        {
+          "path": "registry/ui/flip-links.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "image-collage",
+      "type": "registry:ui",
+      "title": "Image collage",
+      "description": "Scattered pictures that tidy up.",
+      "dependencies": ["motion"],
+      "registryDependencies": ["@onekit/utils", "@onekit/theme", "@onekit/licenses"],
+      "files": [
+        {
+          "path": "registry/ui/image-collage.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "image-trail",
+      "type": "registry:ui",
+      "title": "Image trail",
+      "description": "Pictures left behind your pointer.",
+      "dependencies": ["motion"],
+      "registryDependencies": ["@onekit/utils", "@onekit/theme", "@onekit/licenses"],
+      "files": [
+        {
+          "path": "registry/ui/image-trail.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "flip-book",
+      "type": "registry:ui",
+      "title": "Flip book",
+      "description": "A book with pages you can turn.",
+      "dependencies": ["motion", "lucide-react"],
+      "registryDependencies": ["@onekit/utils", "@onekit/theme", "@onekit/licenses"],
+      "files": [
+        {
+          "path": "registry/ui/flip-book.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "bento-grid",
+      "type": "registry:ui",
+      "title": "Bento grid",
+      "description": "Tiles that open to say more.",
+      "dependencies": ["motion", "lucide-react"],
+      "registryDependencies": ["@onekit/utils", "@onekit/theme", "@onekit/licenses"],
+      "files": [
+        {
+          "path": "registry/ui/bento-grid.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "gooey-reveal",
+      "type": "registry:ui",
+      "title": "Gooey reveal",
+      "description": "Words that form as you scroll.",
+      "dependencies": ["motion"],
+      "registryDependencies": ["@onekit/utils", "@onekit/theme", "@onekit/licenses"],
+      "files": [
+        {
+          "path": "registry/ui/gooey-reveal.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "rising-grid",
+      "type": "registry:ui",
+      "title": "Rising grid",
+      "description": "Pictures that rise as you scroll.",
+      "dependencies": ["motion"],
+      "registryDependencies": ["@onekit/utils", "@onekit/theme", "@onekit/licenses"],
+      "files": [
+        {
+          "path": "registry/ui/rising-grid.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "image-scatter",
+      "type": "registry:ui",
+      "title": "Image scatter",
+      "description": "Picture sets that fly in and out.",
+      "dependencies": ["motion"],
+      "registryDependencies": ["@onekit/utils", "@onekit/theme", "@onekit/licenses"],
+      "files": [
+        {
+          "path": "registry/ui/image-scatter.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "glass-dock",
+      "type": "registry:ui",
+      "title": "Glass dock",
+      "description": "A dock whose icons melt and reform.",
+      "dependencies": ["motion"],
+      "registryDependencies": ["@onekit/utils", "@onekit/theme", "@onekit/licenses"],
+      "files": [
+        {
+          "path": "registry/ui/glass-dock.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "notch-navbar",
+      "type": "registry:ui",
+      "title": "Notch navbar",
+      "description": "A top bar that dips in the middle.",
+      "dependencies": ["motion", "lucide-react"],
+      "registryDependencies": ["@onekit/utils", "@onekit/theme", "@onekit/licenses"],
+      "files": [
+        {
+          "path": "registry/ui/notch-navbar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "expanding-nav",
+      "type": "registry:ui",
+      "title": "Expanding nav",
+      "description": "A bottom bar that grows into a menu.",
+      "dependencies": ["motion", "lucide-react"],
+      "registryDependencies": ["@onekit/utils", "@onekit/theme", "@onekit/licenses"],
+      "files": [
+        {
+          "path": "registry/ui/expanding-nav.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "search-modal",
+      "type": "registry:ui",
+      "title": "Search modal",
+      "description": "Search people, actions and files.",
+      "dependencies": ["motion", "lucide-react"],
+      "registryDependencies": [
+        "@onekit/utils",
+        "@onekit/theme",
+        "@onekit/licenses",
+        "@onekit/presence-gate",
+        "@onekit/scroll-lock",
+        "@onekit/use-controllable",
+        "@onekit/use-focus-trap"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/search-modal.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "animated-tooltip",
+      "type": "registry:ui",
+      "title": "Animated tooltip",
+      "description": "Seven playful shapes for a short note.",
+      "dependencies": ["motion"],
+      "registryDependencies": ["@onekit/utils", "@onekit/theme", "@onekit/licenses"],
+      "files": [
+        {
+          "path": "registry/ui/animated-tooltip.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "animated-footer",
+      "type": "registry:ui",
+      "title": "Animated footer",
+      "description": "Pictures drawn in letters slide in.",
+      "registryDependencies": ["@onekit/utils", "@onekit/theme", "@onekit/licenses"],
+      "files": [
+        {
+          "path": "registry/ui/animated-footer.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "diagonal-carousel",
+      "type": "registry:ui",
+      "title": "Diagonal carousel",
+      "description": "Pictures that tumble past on a slope.",
+      "dependencies": ["motion", "lucide-react"],
+      "registryDependencies": [
+        "@onekit/utils",
+        "@onekit/theme",
+        "@onekit/licenses",
+        "@onekit/carousel-bar"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/diagonal-carousel.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "perspective-carousel",
+      "type": "registry:ui",
+      "title": "Perspective carousel",
+      "description": "Side pictures turn away from you.",
+      "dependencies": ["motion", "lucide-react"],
+      "registryDependencies": [
+        "@onekit/utils",
+        "@onekit/theme",
+        "@onekit/licenses",
+        "@onekit/carousel-bar"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/perspective-carousel.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "perspective-grid",
+      "type": "registry:ui",
+      "title": "Perspective grid",
+      "description": "Tilted tiles that light as you pass.",
+      "registryDependencies": ["@onekit/utils", "@onekit/theme", "@onekit/licenses"],
+      "files": [
+        {
+          "path": "registry/ui/perspective-grid.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "aurora-hero",
+      "type": "registry:ui",
+      "title": "Aurora hero",
+      "description": "Northern lights behind ribbed glass.",
+      "registryDependencies": [
+        "@onekit/utils",
+        "@onekit/theme",
+        "@onekit/licenses",
+        "@onekit/light-bands"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/aurora-hero.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "wave-grid",
+      "type": "registry:ui",
+      "title": "Wave grid",
+      "description": "Blocks that ripple under the pointer.",
+      "dependencies": ["motion", "three"],
+      "registryDependencies": [
+        "@onekit/utils",
+        "@onekit/theme",
+        "@onekit/licenses",
+        "@onekit/three-stage"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/wave-grid.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "liquid-ocean",
+      "type": "registry:ui",
+      "title": "Liquid ocean",
+      "description": "A faceted sea that rolls.",
+      "dependencies": ["motion", "three"],
+      "registryDependencies": [
+        "@onekit/utils",
+        "@onekit/theme",
+        "@onekit/licenses",
+        "@onekit/three-stage"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/liquid-ocean.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "liquid-text",
+      "type": "registry:ui",
+      "title": "Liquid text",
+      "description": "Words that swell under the pointer.",
+      "dependencies": ["motion", "three"],
+      "registryDependencies": [
+        "@onekit/utils",
+        "@onekit/theme",
+        "@onekit/licenses",
+        "@onekit/three-stage"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/liquid-text.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "model-viewer",
+      "type": "registry:ui",
+      "title": "Model viewer",
+      "description": "A 3D model you can turn.",
+      "dependencies": ["motion", "lucide-react", "three"],
+      "registryDependencies": [
+        "@onekit/utils",
+        "@onekit/theme",
+        "@onekit/licenses",
+        "@onekit/three-stage"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/model-viewer.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "ripple-slider",
+      "type": "registry:ui",
+      "title": "Ripple slider",
+      "description": "Pictures that change in a ripple.",
+      "dependencies": ["motion", "lucide-react", "three"],
+      "registryDependencies": [
+        "@onekit/utils",
+        "@onekit/theme",
+        "@onekit/licenses",
+        "@onekit/three-stage"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/ripple-slider.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "scroll-dissolve",
+      "type": "registry:ui",
+      "title": "Scroll dissolve",
+      "description": "A picture that dissolves as you scroll.",
+      "dependencies": ["motion", "three"],
+      "registryDependencies": [
+        "@onekit/utils",
+        "@onekit/theme",
+        "@onekit/licenses",
+        "@onekit/three-stage"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/scroll-dissolve.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "book-showcase",
+      "type": "registry:ui",
+      "title": "3D books",
+      "description": "Books you can turn and open.",
+      "dependencies": ["motion", "lucide-react", "three"],
+      "registryDependencies": [
+        "@onekit/utils",
+        "@onekit/theme",
+        "@onekit/licenses",
+        "@onekit/three-stage"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/book-showcase.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "voice-testimonials",
+      "type": "registry:ui",
+      "title": "Voice testimonials",
+      "description": "Quotes you can also hear.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": ["@onekit/utils", "@onekit/theme", "@onekit/licenses"],
+      "files": [
+        {
+          "path": "registry/ui/voice-testimonials.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "share-sheet",
+      "type": "registry:ui",
+      "title": "Share sheet",
+      "description": "Send a link or show its QR code.",
+      "dependencies": ["motion", "lucide-react", "qrcode-generator"],
+      "registryDependencies": [
+        "@onekit/utils",
+        "@onekit/theme",
+        "@onekit/licenses",
+        "@onekit/ease",
+        "@onekit/presence-gate",
+        "@onekit/scroll-lock",
+        "@onekit/use-focus-trap"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/share-sheet.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "magnetic-marquee",
+      "type": "registry:ui",
+      "title": "Magnetic marquee",
+      "description": "A moving row that follows you.",
+      "dependencies": ["motion", "lucide-react"],
+      "registryDependencies": [
+        "@onekit/utils",
+        "@onekit/theme",
+        "@onekit/licenses",
+        "@onekit/marquee"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/magnetic-marquee.tsx",
+          "type": "registry:ui"
+        }
+      ]
     }
   ]
 }

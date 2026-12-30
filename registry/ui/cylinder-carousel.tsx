@@ -1,392 +1,144 @@
 'use client';
 
+import { Pause, Play } from 'lucide-react';
+import { animate, useReducedMotion } from 'motion/react';
 import {
-  type AnimationPlaybackControls,
-  animate,
-  type MotionValue,
-  motion,
-  useMotionValue,
-  useReducedMotion,
-  useTransform,
-} from 'motion/react';
-import {
-  Children,
-  type ReactNode,
-  type PointerEvent as ReactPointerEvent,
-  type WheelEvent as ReactWheelEvent,
-  useCallback,
+  type ComponentProps,
+  type CSSProperties,
+  type KeyboardEvent,
   useEffect,
   useRef,
   useState,
 } from 'react';
 import { cn } from '@/lib/utils';
-import { useMessages } from '@/registry/lib/i18n';
-import { capturePointer, releasePointer, TOUCH_GESTURE_CLASS } from '@/registry/lib/touch';
 
-export const cylinderCarouselMessages = {
-  roleDescription: 'carousel',
-};
-
-export type CylinderCarouselMessages = typeof cylinderCarouselMessages;
-
-const GLIDE_SPRING = { stiffness: 40, damping: 20, mass: 3 };
-
-const FLICK_MOMENTUM = 0.45;
-const MAX_FLICK_ITEMS = 6;
-
-export interface CylinderCarouselProps {
-  children: ReactNode;
-  itemSize?: number;
-  visibleItems?: number;
-  variant?: 'concave' | 'convex';
-  minScale?: number;
-  dragSpeed?: number;
-  arc?: number;
-  snap?: boolean;
-  autoRotate?: boolean;
-  autoRotateSpeed?: number;
-  defaultIndex?: number;
-  onIndexChange?: (index: number) => void;
-  height?: number;
-  labels?: Partial<CylinderCarouselMessages>;
-  className?: string;
+export interface CylinderImage {
+  src: string;
+  alt: string;
 }
 
-const THETA_EDGE = (72 * Math.PI) / 180;
-const THETA_CLAMP = (95 * Math.PI) / 180;
-
-function CarouselBall({
-  scroll,
-  index,
-  count,
-  alpha,
-  k,
-  projection,
-  gap,
-  edgeOffset,
-  minScale,
-  convex,
-  arc,
-  halfWidth,
-  itemSize,
-  children,
-}: {
-  scroll: MotionValue<number>;
-  index: number;
-  count: number;
-  alpha: number;
-  k: number;
-  projection: number;
-  gap: number;
-  edgeOffset: number;
-  minScale: number;
-  convex: boolean;
-  arc: number;
-  halfWidth: number;
-  itemSize: number;
-  children: ReactNode;
-}) {
-  const offset = useTransform(scroll, (s) => {
-    let o = index - s;
-    o -= Math.round(o / count) * count;
-    return o;
-  });
-  const x = useTransform(offset, (o) => {
-    if (convex) return o * gap;
-    const th = Math.max(-THETA_CLAMP, Math.min(THETA_CLAMP, o * alpha));
-    return (projection * Math.sin(th)) / (Math.cos(th) + k);
-  });
-  const scale = useTransform(offset, (o) => {
-    const t = Math.min(Math.abs(o) / edgeOffset, THETA_CLAMP / THETA_EDGE);
-    return convex ? 1 - (1 - minScale) * t : minScale + (1 - minScale) * t;
-  });
-  const y = useTransform(x, (px) => {
-    const t = px / halfWidth;
-    const valley = arc * (0.5 - t * t);
-    return convex ? -valley : valley;
-  });
-  const visibility = useTransform(x, (px) =>
-    Math.abs(px) > halfWidth + itemSize ? 'hidden' : 'visible',
-  );
-
-  return (
-    <motion.div
-      className="absolute top-1/2 left-1/2"
-      style={{
-        x,
-        y,
-        scale,
-        visibility,
-        width: itemSize,
-        height: itemSize,
-        marginLeft: -itemSize / 2,
-        marginTop: -itemSize / 2,
-      }}
-    >
-      {children}
-    </motion.div>
-  );
+export interface CylinderCarouselProps extends Omit<ComponentProps<'section'>, 'children'> {
+  images: readonly CylinderImage[];
+  cardWidth?: number;
+  animationDuration?: number;
+  cardClassName?: string;
 }
+
+const edge = 'linear-gradient(90deg, transparent, black 20% 80%, transparent)';
 
 export function CylinderCarousel({
-  children,
-  itemSize = 200,
-  visibleItems = 5,
-  variant = 'concave',
-  minScale = 0.55,
-  dragSpeed = 1.5,
-  arc: arcProp,
-  snap = true,
-  autoRotate = false,
-  autoRotateSpeed = 0.4,
-  defaultIndex = 0,
-  onIndexChange,
-  height,
-  labels,
+  images,
+  cardWidth = 250,
+  animationDuration = 32,
+  cardClassName,
   className,
+  onKeyDown,
+  ...props
 }: CylinderCarouselProps) {
-  const reduce = useReducedMotion() ?? false;
-  const t = useMessages('cylinderCarousel', cylinderCarouselMessages, labels);
-  const items = Children.toArray(children);
-  const count = items.length;
+  const drum = useRef<HTMLDivElement>(null);
+  const turn = useRef<Animation | null>(null);
+  const still = useReducedMotion();
+  const [playing, setPlaying] = useState(true);
+  const going = playing && !still;
+  const state = useRef(going);
+  const lap = animationDuration * 1000;
 
-  const stageRef = useRef<HTMLDivElement>(null);
-  const [width, setWidth] = useState(0);
   useEffect(() => {
-    const el = stageRef.current;
-    if (!el) return;
-    const ro = new ResizeObserver(([entry]) => {
-      setWidth(entry!.contentRect.width);
+    const spin = drum.current?.animate?.(
+      [{ transform: 'rotateY(0turn)' }, { transform: 'rotateY(1turn)' }],
+      { duration: lap, iterations: Number.POSITIVE_INFINITY },
+    );
+    if (!spin) return;
+    if (!state.current) spin.pause();
+    turn.current = spin;
+    return () => spin.cancel();
+  }, [lap]);
+
+  useEffect(() => {
+    state.current = going;
+    if (going) turn.current?.play();
+    else turn.current?.pause();
+  }, [going]);
+
+  const keys = (event: KeyboardEvent<HTMLElement>) => {
+    onKeyDown?.(event);
+    if (event.defaultPrevented) return;
+    const by = { ArrowLeft: 1, ArrowRight: -1 }[event.key];
+    const spin = turn.current;
+    if (!by || !spin) return;
+    event.preventDefault();
+    setPlaying(false);
+    spin.pause();
+    const card = lap / images.length;
+    const now = Number(spin.currentTime ?? 0) + lap;
+    animate(now, (Math.round(now / card) + by) * card, {
+      duration: still ? 0 : 0.5,
+      ease: 'easeOut',
+      onUpdate: (at) => {
+        spin.currentTime = at;
+      },
     });
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, []);
-  const stageWidth = width || 800;
-  const halfWidth = stageWidth / 2;
-  const edgeOffset = (visibleItems + 1) / 2;
-
-  const convex = variant === 'convex';
-  let scaleSum = 0;
-  for (let i = 0; i < visibleItems; i++) {
-    const t = Math.abs(i - (visibleItems - 1) / 2) / edgeOffset;
-    scaleSum += convex ? 1 - (1 - minScale) * t : minScale + (1 - minScale) * t;
-  }
-  const size = Math.min(itemSize, (stageWidth * 0.65) / scaleSum);
-
-  const gap = stageWidth / (visibleItems + 1);
-  const arc = arcProp ?? size * 0.35;
-
-  const alpha = THETA_EDGE / edgeOffset;
-  const k = Math.max(0.2, (minScale - Math.cos(THETA_EDGE)) / (1 - minScale));
-  const projection = (halfWidth * (Math.cos(THETA_EDGE) + k)) / Math.sin(THETA_EDGE);
-
-  const scroll = useMotionValue(defaultIndex);
-  const indexRef = useRef(defaultIndex);
-  const glideRef = useRef<AnimationPlaybackControls | null>(null);
-  const draggingRef = useRef(false);
-  const hoverRef = useRef(false);
-
-  useEffect(() => {
-    if (count === 0) return;
-    const unsub = scroll.on('change', (v) => {
-      const idx = ((Math.round(v) % count) + count) % count;
-      if (idx !== indexRef.current) {
-        indexRef.current = idx;
-        onIndexChange?.(idx);
-      }
-    });
-    return unsub;
-  }, [scroll, count, onIndexChange]);
-
-  const stopGlide = useCallback(() => {
-    glideRef.current?.stop();
-    glideRef.current = null;
-  }, []);
-
-  const glideTo = useCallback(
-    (to: number, velocity: number) => {
-      stopGlide();
-      if (reduce) {
-        scroll.set(to);
-        return;
-      }
-      glideRef.current = animate(scroll, to, {
-        type: 'spring',
-        ...GLIDE_SPRING,
-        velocity,
-        restDelta: 0.001,
-        restSpeed: 0.005,
-      });
-    },
-    [scroll, stopGlide, reduce],
-  );
-
-  const settle = useCallback(
-    (velocity: number) => {
-      const projected =
-        scroll.get() +
-        Math.max(-MAX_FLICK_ITEMS, Math.min(MAX_FLICK_ITEMS, velocity * FLICK_MOMENTUM));
-      glideTo(snap ? Math.round(projected) : projected, velocity);
-    },
-    [scroll, snap, glideTo],
-  );
-
-  const drag = useRef({
-    startX: 0,
-    startScroll: 0,
-    lastX: 0,
-    lastT: 0,
-    prevX: 0,
-    prevT: 0,
-  });
-
-  const onPointerDown = useCallback(
-    (e: ReactPointerEvent) => {
-      e.preventDefault();
-      stopGlide();
-      draggingRef.current = true;
-      capturePointer(e.currentTarget, e.pointerId);
-      const now = performance.now();
-      drag.current = {
-        startX: e.clientX,
-        startScroll: scroll.get(),
-        lastX: e.clientX,
-        lastT: now,
-        prevX: e.clientX,
-        prevT: now,
-      };
-    },
-    [scroll, stopGlide],
-  );
-
-  const onPointerMove = useCallback(
-    (e: ReactPointerEvent) => {
-      if (!draggingRef.current) return;
-      const d = drag.current;
-      scroll.set(d.startScroll - ((e.clientX - d.startX) * dragSpeed) / gap);
-      d.prevX = d.lastX;
-      d.prevT = d.lastT;
-      d.lastX = e.clientX;
-      d.lastT = performance.now();
-    },
-    [scroll, gap, dragSpeed],
-  );
-
-  const onPointerUp = useCallback(
-    (e: ReactPointerEvent) => {
-      if (!draggingRef.current) return;
-      draggingRef.current = false;
-      releasePointer(e.currentTarget, e.pointerId);
-      const d = drag.current;
-      const dt = d.lastT - d.prevT;
-      const vpx = dt > 0 ? (d.lastX - d.prevX) / dt : 0;
-      settle((-vpx * dragSpeed * 1000) / gap);
-    },
-    [settle, gap, dragSpeed],
-  );
-
-  const rollBy = useCallback(
-    (dir: number) => {
-      glideTo(Math.round(scroll.get()) + dir, scroll.getVelocity());
-    },
-    [scroll, glideTo],
-  );
-
-  const wheelSettleRef = useRef<number | undefined>(undefined);
-  const onWheel = useCallback(
-    (e: ReactWheelEvent) => {
-      stopGlide();
-      const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
-      scroll.set(scroll.get() + delta / gap);
-      if (wheelSettleRef.current) window.clearTimeout(wheelSettleRef.current);
-      wheelSettleRef.current = window.setTimeout(() => settle(scroll.getVelocity()), 140);
-    },
-    [scroll, gap, settle, stopGlide],
-  );
-
-  useEffect(
-    () => () => {
-      window.clearTimeout(wheelSettleRef.current);
-      stopGlide();
-    },
-    [stopGlide],
-  );
-
-  useEffect(() => {
-    if (!autoRotate || reduce || count === 0) return;
-    let raf = 0;
-    let last = performance.now();
-    const tick = (now: number) => {
-      const dt = (now - last) / 1000;
-      last = now;
-      if (!draggingRef.current && !hoverRef.current && !glideRef.current) {
-        scroll.set(scroll.get() + autoRotateSpeed * dt);
-      }
-      raf = requestAnimationFrame(tick);
-    };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-  }, [autoRotate, autoRotateSpeed, reduce, count, scroll]);
-
-  const stageHeight = height ?? size;
+  };
 
   return (
-    <div
-      ref={stageRef}
-      role="application"
-      aria-roledescription={t('roleDescription')}
-      // biome-ignore lint/a11y/noNoninteractiveTabindex: focusable custom carousel widget
+    <section
+      aria-label="Pictures"
+      aria-roledescription="carousel"
+      data-slot="cylinder-carousel"
+      // biome-ignore lint/a11y/noNoninteractiveTabindex: The arrow keys turn the pictures, so it takes focus.
       tabIndex={0}
-      onKeyDown={(e) => {
-        if (e.key === 'ArrowRight') {
-          e.preventDefault();
-          rollBy(1);
-        } else if (e.key === 'ArrowLeft') {
-          e.preventDefault();
-          rollBy(-1);
-        }
-      }}
-      onPointerDown={onPointerDown}
-      onPointerMove={onPointerMove}
-      onPointerUp={onPointerUp}
-      onPointerCancel={onPointerUp}
-      onWheel={onWheel}
-      onPointerEnter={() => {
-        hoverRef.current = true;
-      }}
-      onPointerLeave={() => {
-        hoverRef.current = false;
-      }}
+      onKeyDown={keys}
       className={cn(
-        'relative w-full touch-none overflow-x-clip outline-none [clip-path:inset(0)]',
-        TOUCH_GESTURE_CLASS,
-        'cursor-grab active:cursor-grabbing',
-        'focus-visible:ring-2 focus-visible:ring-foreground/20',
+        'group/drum relative size-full min-h-[31rem] overflow-hidden outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset',
         className,
       )}
-      style={{ height: stageHeight }}
+      {...props}
     >
-      {items.map((item, i) => (
-        <CarouselBall
-          // biome-ignore lint/suspicious/noArrayIndexKey: slides are positional and stable
-          key={i}
-          scroll={scroll}
-          index={i}
-          count={count}
-          alpha={alpha}
-          k={k}
-          projection={projection}
-          gap={gap}
-          edgeOffset={edgeOffset}
-          minScale={minScale}
-          convex={convex}
-          arc={arc}
-          halfWidth={halfWidth}
-          itemSize={size}
+      <div
+        className="absolute inset-0 grid place-items-center overflow-hidden"
+        style={{ perspective: '35em', maskImage: edge, WebkitMaskImage: edge }}
+      >
+        <div
+          ref={drum}
+          className="grid place-items-center transform-3d"
+          style={
+            {
+              '--slice': `calc(1turn / ${images.length})`,
+              '--away': `calc(-1 * (${cardWidth / 2}px + 0.5em) / tan(0.5turn / ${images.length}))`,
+            } as CSSProperties
+          }
         >
-          {item}
-        </CarouselBall>
-      ))}
-    </div>
+          {images.map((image, at) => (
+            <img
+              key={image.src}
+              src={image.src}
+              alt={image.alt}
+              draggable={false}
+              data-part="picture"
+              className={cn(
+                'aspect-7/10 max-w-none rounded-2xl object-cover [backface-visibility:hidden] [grid-area:1/1]',
+                cardClassName,
+              )}
+              style={{
+                width: cardWidth,
+                transform: `rotateY(calc(${at} * var(--slice))) translateZ(var(--away))`,
+              }}
+            />
+          ))}
+        </div>
+      </div>
+      <button
+        type="button"
+        aria-label={playing ? 'Pause' : 'Play'}
+        onClick={() => setPlaying((on) => !on)}
+        className="absolute right-3 bottom-3 grid motion-reduce:hidden size-9 place-items-center rounded-full bg-card text-card-foreground opacity-0 shadow-sm outline-none transition-opacity focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-ring group-hover/drum:opacity-100 pointer-coarse:opacity-100"
+      >
+        {playing ? (
+          <Pause aria-hidden="true" className="size-4" />
+        ) : (
+          <Play aria-hidden="true" className="size-4" />
+        )}
+      </button>
+    </section>
   );
 }

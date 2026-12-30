@@ -21,7 +21,8 @@ html[data-surface="paper"] body {
     var(--fibre), repeating-linear-gradient(transparent 0 31px, var(--rule) 31px 32px);
 }
 
-html[data-surface="paper"] :is([data-slot="card"], .bg-card, .bg-popover) {
+html[data-surface="paper"]
+  :is([data-slot="card"], .bg-card, .bg-popover, [data-part="panel"], [data-part="sheet"]) {
   background-image: var(--fibre);
   border-color: color-mix(in oklab, var(--foreground) 14%, transparent);
   box-shadow:
@@ -31,7 +32,7 @@ html[data-surface="paper"] :is([data-slot="card"], .bg-card, .bg-popover) {
     0 18px 30px -22px var(--lift);
 }
 
-html[data-surface="paper"] .bg-primary {
+html[data-surface="paper"] :is(.bg-primary, [data-part="action"]) {
   box-shadow:
     0 2px 0 color-mix(in oklab, var(--foreground) 35%, transparent),
     0 8px 14px -10px var(--lift);
@@ -49,7 +50,8 @@ html.dark[data-surface="neumorph"] {
   --rim: oklch(1 0 0 / 0.07);
 }
 
-html[data-surface="neumorph"] :is([data-slot="card"], .bg-card, .bg-popover) {
+html[data-surface="neumorph"]
+  :is([data-slot="card"], .bg-card, .bg-popover, [data-part="panel"], [data-part="sheet"]) {
   border-color: var(--rim);
   box-shadow:
     5px 5px 12px var(--shade),
@@ -57,13 +59,14 @@ html[data-surface="neumorph"] :is([data-slot="card"], .bg-card, .bg-popover) {
 }
 
 /* Fields are pressed in, the rest is raised. */
-html[data-surface="neumorph"] :is(label.bg-card, input.bg-card, textarea.bg-card, .bg-muted) {
+html[data-surface="neumorph"]
+  :is(label.bg-card, input.bg-card, textarea.bg-card, .bg-muted, [data-part="well"]) {
   box-shadow:
     inset 2px 2px 5px var(--shade),
     inset -2px -2px 5px var(--shine);
 }
 
-html[data-surface="neumorph"] .bg-primary {
+html[data-surface="neumorph"] :is(.bg-primary, [data-part="action"]) {
   box-shadow:
     3px 3px 8px var(--shade),
     -3px -3px 8px var(--shine);
@@ -106,20 +109,38 @@ html[data-surface="glass"] body {
 }
 
 /* A clear pane: light caught along the top and one corner, a soft shadow under it. */
-html[data-surface="glass"] :is([data-slot="card"], .bg-card, .bg-popover, .bg-muted) {
+html[data-surface="glass"]
+  :is(
+    [data-slot="card"],
+    .bg-card,
+    .bg-popover,
+    [data-part="panel"],
+    [data-part="sheet"],
+    .bg-muted,
+    [data-part="well"]
+  ) {
   background-color: var(--pane);
   border-color: transparent;
   backdrop-filter: blur(22px) saturate(1.6);
 }
 
 /* Menus sit over text, so they stay nearly solid. */
-html[data-surface="glass"] .bg-popover,
+html[data-surface="glass"] :is(.bg-popover, [data-part="sheet"]),
 html[data-surface="glass"] [role="menu"].bg-card {
   background-color: color-mix(in oklab, var(--card) 88%, transparent);
   backdrop-filter: blur(30px) saturate(1.6);
 }
 
-html[data-surface="glass"] :is([data-slot="card"], .bg-card, .bg-popover, .bg-muted) {
+html[data-surface="glass"]
+  :is(
+    [data-slot="card"],
+    .bg-card,
+    .bg-popover,
+    [data-part="panel"],
+    [data-part="sheet"],
+    .bg-muted,
+    [data-part="well"]
+  ) {
   box-shadow:
     inset 1px 1px 0 var(--edge),
     inset -1px -1px 0 color-mix(in oklab, var(--edge) 40%, transparent),
@@ -127,7 +148,7 @@ html[data-surface="glass"] :is([data-slot="card"], .bg-card, .bg-popover, .bg-mu
     0 16px 32px -18px var(--depth);
 }
 
-html[data-surface="glass"] :is(.bg-primary, .bg-ember-via) {
+html[data-surface="glass"] :is(.bg-primary, .bg-ember-via, [data-part="action"]) {
   box-shadow:
     inset 1px 1px 0 oklch(1 0 0 / 0.35),
     inset -1px -1px 0 oklch(1 0 0 / 0.14),
@@ -167,7 +188,16 @@ html.dark[data-surface="clay"] {
   --shine: oklch(1 0 0 / 0.1);
 }
 
-html[data-surface="clay"] :is([data-slot="card"], .bg-card, .bg-popover, .bg-primary) {
+html[data-surface="clay"]
+  :is(
+    [data-slot="card"],
+    .bg-card,
+    .bg-popover,
+    [data-part="panel"],
+    [data-part="sheet"],
+    .bg-primary,
+    [data-part="action"]
+  ) {
   border-color: color-mix(in oklab, var(--foreground) 7%, transparent);
   box-shadow:
     0 14px 24px -8px var(--puff),
@@ -175,7 +205,7 @@ html[data-surface="clay"] :is([data-slot="card"], .bg-card, .bg-popover, .bg-pri
     inset 0 5px 8px var(--shine);
 }
 
-html[data-surface="clay"] .bg-primary {
+html[data-surface="clay"] :is(.bg-primary, [data-part="action"]) {
   box-shadow:
     0 8px 16px -6px var(--puff),
     inset 0 -4px 7px oklch(0 0 0 / 0.25),
@@ -190,11 +220,20 @@ html[data-surface="brutal"] {
 }
 
 /* Cards take their own colour here, so they stand off the page. */
-html[data-surface="clay"] [data-slot="card"] {
+html[data-surface="clay"] :is([data-slot="card"], [data-part="panel"], [data-part="sheet"]) {
   background-color: var(--card);
 }
 
-html[data-surface="brutal"] :is([data-slot="card"], .bg-card, .bg-popover, .bg-primary) {
+html[data-surface="brutal"]
+  :is(
+    [data-slot="card"],
+    .bg-card,
+    .bg-popover,
+    [data-part="panel"],
+    [data-part="sheet"],
+    .bg-primary,
+    [data-part="action"]
+  ) {
   border: 2px solid var(--foreground);
   box-shadow: 4px 4px 0 var(--foreground);
 }
@@ -203,7 +242,7 @@ html[data-surface="brutal"] :is(button, a).rounded-full {
   border-radius: 0.3rem;
 }
 
-html[data-surface="brutal"] :is(button, a):is(.bg-card, .bg-primary):active {
+html[data-surface="brutal"] :is(button, a):is(.bg-card, .bg-primary, [data-part="action"]):active {
   box-shadow: 1px 1px 0 var(--foreground);
   translate: 3px 3px;
 }
@@ -218,7 +257,16 @@ html.dark[data-surface="skeuo"] {
   --drop: oklch(0 0 0 / 0.55);
 }
 
-html[data-surface="skeuo"] :is([data-slot="card"], .bg-card, .bg-popover, .bg-primary) {
+html[data-surface="skeuo"]
+  :is(
+    [data-slot="card"],
+    .bg-card,
+    .bg-popover,
+    [data-part="panel"],
+    [data-part="sheet"],
+    .bg-primary,
+    [data-part="action"]
+  ) {
   background-image: linear-gradient(to bottom, var(--shine), transparent 42%, oklch(0 0 0 / 0.05));
   box-shadow:
     inset 0 1px 0 var(--shine),
@@ -226,7 +274,7 @@ html[data-surface="skeuo"] :is([data-slot="card"], .bg-card, .bg-popover, .bg-pr
     0 8px 18px -10px var(--drop);
 }
 
-html[data-surface="skeuo"] .bg-primary {
+html[data-surface="skeuo"] :is(.bg-primary, [data-part="action"]) {
   background-image: linear-gradient(
     to bottom,
     oklch(1 0 0 / 0.22),
@@ -235,11 +283,12 @@ html[data-surface="skeuo"] .bg-primary {
   );
 }
 
-html[data-surface="skeuo"] .bg-muted {
+html[data-surface="skeuo"] :is(.bg-muted, [data-part="well"]) {
   box-shadow: inset 0 2px 5px var(--drop);
 }
 
-html[data-surface="flat"] :is([data-slot="card"], .bg-card, .bg-popover) {
+html[data-surface="flat"]
+  :is([data-slot="card"], .bg-card, .bg-popover, [data-part="panel"], [data-part="sheet"]) {
   border-color: transparent;
   box-shadow: none;
 }
@@ -252,7 +301,8 @@ html.dark[data-surface="material"] {
   --lift: oklch(0 0 0 / 0.5);
 }
 
-html[data-surface="material"] :is([data-slot="card"], .bg-card, .bg-popover) {
+html[data-surface="material"]
+  :is([data-slot="card"], .bg-card, .bg-popover, [data-part="panel"], [data-part="sheet"]) {
   border-color: transparent;
   box-shadow:
     0 1px 2px var(--lift),
@@ -265,7 +315,7 @@ html[data-surface="material"] :is(a, button).bg-card:hover {
     0 10px 22px var(--lift);
 }
 
-html[data-surface="material"] .bg-primary {
+html[data-surface="material"] :is(.bg-primary, [data-part="action"]) {
   box-shadow: 0 2px 6px var(--lift);
 }
 
@@ -276,7 +326,8 @@ html[data-surface="outline"] {
   --radius-3xl: 0.75rem;
 }
 
-html[data-surface="outline"] :is([data-slot="card"], .bg-card, .bg-popover) {
+html[data-surface="outline"]
+  :is([data-slot="card"], .bg-card, .bg-popover, [data-part="panel"], [data-part="sheet"]) {
   box-shadow: none;
   border: 1px solid color-mix(in oklab, var(--foreground) 34%, transparent);
 }
@@ -295,15 +346,24 @@ html.dark[data-surface="retro"] {
   --lo: oklch(0 0 0 / 0.75);
 }
 
-html[data-surface="retro"] :is([data-slot="card"], .bg-card, .bg-popover, .bg-primary) {
+html[data-surface="retro"]
+  :is(
+    [data-slot="card"],
+    .bg-card,
+    .bg-popover,
+    [data-part="panel"],
+    [data-part="sheet"],
+    .bg-primary,
+    [data-part="action"]
+  ) {
   border-color: transparent;
   box-shadow:
     inset 2px 2px 0 var(--hi),
     inset -2px -2px 0 var(--lo);
 }
 
-html[data-surface="retro"] :is(label.bg-card, input.bg-card, .bg-muted),
-html[data-surface="retro"] :is(button, a):is(.bg-card, .bg-primary):active {
+html[data-surface="retro"] :is(label.bg-card, input.bg-card, .bg-muted, [data-part="well"]),
+html[data-surface="retro"] :is(button, a):is(.bg-card, .bg-primary, [data-part="action"]):active {
   box-shadow:
     inset 2px 2px 0 var(--lo),
     inset -2px -2px 0 var(--hi);
@@ -321,12 +381,13 @@ html[data-surface="minimal"] {
   --radius-3xl: 0.5rem;
 }
 
-html[data-surface="minimal"] :is([data-slot="card"], .bg-card, .bg-popover) {
+html[data-surface="minimal"]
+  :is([data-slot="card"], .bg-card, .bg-popover, [data-part="panel"], [data-part="sheet"]) {
   border-color: var(--border);
   box-shadow: none;
 }
 
-html[data-surface="minimal"] :is(button, a).bg-primary {
+html[data-surface="minimal"] :is(button, a):is(.bg-primary, [data-part="action"]) {
   box-shadow: none;
 }
 
@@ -336,18 +397,19 @@ html[data-surface="sketch"] {
   --ink: color-mix(in oklab, var(--foreground) 80%, transparent);
 }
 
-html[data-surface="sketch"] :is([data-slot="card"], .bg-card, .bg-popover) {
+html[data-surface="sketch"]
+  :is([data-slot="card"], .bg-card, .bg-popover, [data-part="panel"], [data-part="sheet"]) {
   border: 2px solid var(--ink);
   border-radius: var(--wobble);
   box-shadow: 3px 4px 0 -1px color-mix(in oklab, var(--foreground) 28%, transparent);
 }
 
-html[data-surface="sketch"] :is(button, a):is(.bg-card, .bg-primary),
+html[data-surface="sketch"] :is(button, a):is(.bg-card, .bg-primary, [data-part="action"]),
 html[data-surface="sketch"] :is(input, textarea, select) {
   border-radius: var(--wobble);
 }
 
-html[data-surface="sketch"] :is(button, a).bg-primary {
+html[data-surface="sketch"] :is(button, a):is(.bg-primary, [data-part="action"]) {
   border: 2px solid var(--ink);
   box-shadow: 2px 3px 0 color-mix(in oklab, var(--foreground) 35%, transparent);
 }
@@ -355,4 +417,166 @@ html[data-surface="sketch"] :is(button, a).bg-primary {
 /* Paper grain. Light mode only. */
 html[data-surface="paper"]:not(.dark) body {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .45 0 0 0 0 .3 0 0 0 .12 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23p)'/%3E%3C/svg%3E");
+}
+
+/* Pictures get a frame in each style, and cut-out shapes a shadow that follows their outline. */
+
+html[data-surface="paper"] [data-part="picture"] {
+  box-shadow:
+    0 0 0 5px var(--card),
+    0 2px 3px 4px var(--lift),
+    0 20px 30px -14px var(--lift);
+}
+
+html[data-surface="paper"] [data-part="shape"] {
+  filter: drop-shadow(0 1px 1px var(--lift)) drop-shadow(0 8px 10px var(--lift));
+}
+
+html[data-surface="paper"] [data-slot="highlight-grid"] > [data-part="panel"] {
+  border-radius: var(--radius-xl);
+  overflow: clip;
+}
+
+html[data-surface="neumorph"] [data-part="picture"] {
+  box-shadow:
+    0 0 0 5px var(--card),
+    8px 8px 16px 2px var(--shade),
+    -6px -6px 14px 2px var(--shine);
+}
+
+html[data-surface="neumorph"] [data-part="shape"] {
+  filter: drop-shadow(4px 4px 6px var(--shade)) drop-shadow(-3px -3px 5px var(--shine));
+}
+
+html[data-surface="neumorph"] [data-slot="highlight-grid"] > [data-part="panel"] {
+  border-radius: var(--radius-xl);
+  overflow: clip;
+}
+
+html[data-surface="glass"] [data-part="picture"] {
+  box-shadow:
+    0 0 0 1px var(--edge),
+    0 0 0 6px var(--pane),
+    0 0 0 7px var(--rim),
+    0 22px 36px -14px var(--depth);
+}
+
+html[data-surface="glass"] [data-part="shape"] {
+  filter: drop-shadow(0 0 1px var(--rim)) drop-shadow(0 10px 14px var(--depth));
+}
+
+html[data-surface="glass"] [data-slot="highlight-grid"] > [data-part="panel"] {
+  border-radius: var(--radius-xl);
+  overflow: clip;
+}
+
+html[data-surface="clay"] [data-part="picture"] {
+  box-shadow:
+    0 0 0 6px var(--card),
+    0 20px 28px -4px var(--puff);
+}
+
+html[data-surface="clay"] [data-part="shape"] {
+  filter: drop-shadow(0 10px 12px var(--puff));
+}
+
+html[data-surface="clay"] [data-slot="highlight-grid"] > [data-part="panel"] {
+  border-radius: var(--radius-xl);
+  overflow: clip;
+}
+
+html[data-surface="brutal"] [data-part="picture"] {
+  box-shadow:
+    0 0 0 2px var(--foreground),
+    6px 6px 0 2px var(--foreground);
+}
+
+html[data-surface="brutal"] [data-part="shape"] {
+  filter: drop-shadow(0 2px 0 var(--foreground))
+    drop-shadow(3px 3px 0 color-mix(in oklab, var(--foreground) 40%, transparent));
+}
+
+html[data-surface="skeuo"] [data-part="picture"] {
+  box-shadow:
+    0 0 0 5px var(--card),
+    0 0 0 6px var(--drop),
+    0 12px 22px -4px var(--drop);
+}
+
+html[data-surface="skeuo"] [data-part="shape"] {
+  filter: drop-shadow(0 1px 1px var(--drop)) drop-shadow(0 7px 8px var(--drop));
+}
+
+html[data-surface="skeuo"] [data-slot="highlight-grid"] > [data-part="panel"] {
+  border-radius: var(--radius-xl);
+  overflow: clip;
+}
+
+html[data-surface="flat"] [data-part="picture"] {
+  box-shadow: none;
+}
+
+html[data-surface="flat"] [data-part="shape"] {
+  filter: none;
+}
+
+html[data-surface="flat"] [data-slot="highlight-grid"] > [data-part="panel"] {
+  border-radius: var(--radius-xl);
+  overflow: clip;
+}
+
+html[data-surface="material"] [data-part="picture"] {
+  box-shadow:
+    0 2px 4px var(--lift),
+    0 10px 22px var(--lift);
+}
+
+html[data-surface="material"] [data-part="shape"] {
+  filter: drop-shadow(0 3px 6px var(--lift));
+}
+
+html[data-surface="material"] [data-slot="highlight-grid"] > [data-part="panel"] {
+  border-radius: var(--radius-xl);
+  overflow: clip;
+}
+
+html[data-surface="outline"] [data-part="picture"] {
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--foreground) 34%, transparent);
+}
+
+html[data-surface="outline"] [data-part="shape"] {
+  filter: drop-shadow(0 1px 0 color-mix(in oklab, var(--foreground) 34%, transparent));
+}
+
+html[data-surface="retro"] [data-part="picture"] {
+  box-shadow:
+    0 0 0 3px var(--card),
+    inset 0 0 0 1px var(--lo),
+    0 0 0 4px var(--lo);
+}
+
+html[data-surface="retro"] [data-part="shape"] {
+  filter: drop-shadow(2px 2px 0 var(--lo));
+}
+
+html[data-surface="minimal"] [data-part="picture"] {
+  box-shadow: none;
+}
+
+html[data-surface="minimal"] [data-part="shape"] {
+  filter: none;
+}
+
+html[data-surface="sketch"] [data-part="picture"] {
+  box-shadow:
+    0 0 0 2px var(--ink),
+    4px 5px 0 1px color-mix(in oklab, var(--foreground) 28%, transparent);
+}
+
+html[data-surface="sketch"] [data-part="shape"] {
+  filter: drop-shadow(3px 4px 0 color-mix(in oklab, var(--foreground) 28%, transparent));
+}
+
+html[data-surface="sketch"] :is([data-part="picture"], [data-part="action"], [data-part="well"]) {
+  border-radius: var(--wobble);
 }

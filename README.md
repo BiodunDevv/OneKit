@@ -64,8 +64,8 @@ The component's source goes into your project, so it is yours to read and change
 
 | Part            | What it includes                                         |
 | --------------- | -------------------------------------------------------- |
-| Web components  | 146 components in 14 families                            |
-| Blocks          | 35 larger pieces in 11 families, from sign in to pricing |
+| Web components  | 147 components in 15 families                            |
+| Blocks          | 47 larger pieces in 12 families, from sign in to pricing |
 | Liquid glass    | 23 controls that bend what is behind them                |
 | React Native    | 184 components and variations in 12 groups               |
 | Colour palettes | 12, plus any colour you choose                           |
@@ -96,22 +96,23 @@ OneKit helps developers and product teams move from an idea to a finished interf
 
 ### Web components
 
-| Family              | Count | Examples                                          |
-| ------------------- | ----: | ------------------------------------------------- |
-| Actions             |    27 | Pill button, Magnetic button, Add to cart         |
-| Backgrounds         |    12 | Ember wave, Light rays, Twisting ribbon           |
-| Cards               |     7 | Tilt card, Swipe deck, Spotlight cards            |
-| Charts              |     3 | Line chart, Donut chart, Sparkline                |
-| Cursors             |     2 | Glide cursor, Live pointer                        |
-| Devices             |     5 | iPhone, Android, Laptop                           |
-| Feedback            |    10 | Alert, Toast stack, Voice orb                     |
-| Forms               |    22 | Input, Select, Date range picker, OTP input       |
-| Lists and layout    |     8 | Table, Sortable list, Bouncy accordion            |
-| Media and showcases |    10 | Before and after, Cylinder carousel, Avatar group |
-| Menus and overlays  |     9 | Dropdown menu, Drawer, Tooltip, Morphing modal    |
-| Motion effects      |     6 | Beam hub, Border beam, Particle morph             |
-| Navigation          |     9 | Tabs, Dock, Breadcrumb, File tree                 |
-| Text and numbers    |    16 | Animated number, Split flap, Text scramble        |
+| Family              | Count | Examples                                       |
+| ------------------- | ----: | ---------------------------------------------- |
+| Actions             |    19 | Pill button, Magnetic button, Add to cart      |
+| Backgrounds         |    15 | Ember wave, Light rays, Twisting ribbon        |
+| Cards               |     4 | Tilt card, Swipe deck, Spotlight cards         |
+| Carousels           |     4 | Cylinder, Perspective, Diagonal, Flex reel     |
+| Charts              |     3 | Line chart, Donut chart, Sparkline             |
+| Cursors             |     2 | Glide cursor, Live pointer                     |
+| Devices             |     5 | iPhone, Android, Laptop                        |
+| Feedback            |    10 | Alert, Toast stack, Voice orb                  |
+| Forms               |    22 | Input, Select, Date range picker, OTP input    |
+| Lists and layout    |     8 | Table, Sortable list, Bouncy accordion         |
+| Media and showcases |     8 | Before and after, Image trail, Avatar group    |
+| Menus and overlays  |     9 | Dropdown menu, Drawer, Tooltip, Morphing modal |
+| Motion effects      |     7 | Beam hub, Border beam, Particle morph          |
+| Navigation          |    16 | Tabs, Dock, Mega menu, Notch navbar            |
+| Text and numbers    |    15 | Animated number, Split flap, Text scramble     |
 
 ### Blocks
 
@@ -121,13 +122,14 @@ Blocks are larger pieces that combine components into a complete part of a scree
 | -------------------- | ----: | -------------------------------------------------- |
 | Authentication       |     2 | Sign in, Sign up form                              |
 | Booking and events   |     3 | Availability scheduler, Seat map, Knockout bracket |
-| Cards and folders    |     3 | Card dealer, Card folder, Project folder           |
+| Cards and folders    |     5 | Card dealer, Project folder, Field passport        |
 | Feedback and notices |     2 | Feedback widget, Notification stack                |
 | Maps                 |     1 | Globe                                              |
-| Media and showcases  |     4 | Music player, Bookshelf, Team grid, Timeline       |
-| Menus and navigation |     9 | Mega menu, Dynamic island, Animated sidebar        |
+| Media and showcases  |    11 | Music player, Model viewer, 3D books, Timeline     |
+| Menus and actions    |     7 | Dynamic island, Bloom menu, Search modal           |
 | Money screens        |     3 | Wallet card, Token swap, Prediction market         |
-| Not found            |     5 | Terminal, Spotlight and Magnetic missing pages     |
+| Not found            |     3 | Terminal, Spotlight and Glitch missing pages       |
+| Page sections        |     7 | Bento grid, Voice testimonials, Animated footer    |
 | Pricing              |     1 | Pricing plans                                      |
 | Settings and files   |     2 | Settings panel, Upload                             |
 
