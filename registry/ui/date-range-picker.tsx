@@ -1,0 +1,87 @@
+'use client';
+
+import { useDateRangePickerContext } from './date-range-picker/context';
+
+export {
+  DateRangePickerCalendar,
+  type DateRangePickerCalendarProps,
+} from './date-range-picker/calendar';
+export {
+  DateRangePickerClear,
+  type DateRangePickerClearProps,
+} from './date-range-picker/clear';
+export {
+  DateRangePickerContent,
+  type DateRangePickerContentProps,
+} from './date-range-picker/content';
+export {
+  DateRangePickerDropdown,
+  type DateRangePickerDropdownProps,
+} from './date-range-picker/dropdown';
+export {
+  DateRangePickerFooter,
+  type DateRangePickerFooterProps,
+} from './date-range-picker/footer';
+export {
+  DateRangePickerGrid,
+  type DateRangePickerGridProps,
+} from './date-range-picker/grid';
+export {
+  DateRangePickerHeader,
+  type DateRangePickerHeaderProps,
+} from './date-range-picker/header';
+export {
+  type DateRangePickerMessages,
+  dateRangePickerMessages,
+} from './date-range-picker/messages';
+export {
+  DateRangePickerPreset,
+  type DateRangePickerPresetProps,
+} from './date-range-picker/preset';
+export {
+  DateRangePickerPresets,
+  type DateRangePickerPresetsProps,
+} from './date-range-picker/presets';
+export { DateRangePicker } from './date-range-picker/root';
+export {
+  DateRangePickerSelection,
+  type DateRangePickerSelectionProps,
+} from './date-range-picker/selection';
+export {
+  DateRangePickerSummary,
+  type DateRangePickerSummaryProps,
+} from './date-range-picker/summary';
+export {
+  DateRangePickerTrigger,
+  type DateRangePickerTriggerProps,
+} from './date-range-picker/trigger';
+export type {
+  DateRange,
+  DateRangePickerProps,
+  DateRangePreset,
+} from './date-range-picker/types';
+
+export function useDateRangePicker() {
+  const ctx = useDateRangePickerContext('useDateRangePicker');
+  return {
+    value: ctx.value,
+    setValue: ctx.change,
+    open: ctx.open,
+    setOpen: ctx.setOpen,
+    month: ctx.month,
+    monthPending: ctx.monthPending,
+    view: ctx.view,
+    label: ctx.label,
+    locale: ctx.locale,
+    disabled: ctx.disabled,
+    selectDate: ctx.select,
+    clear: ctx.clear,
+    goToMonth: ctx.goToMonth,
+    previous: () => !ctx.previousDisabled && ctx.page(-1),
+    next: () => !ctx.nextDisabled && ctx.page(1),
+    previousDisabled: ctx.previousDisabled,
+    nextDisabled: ctx.nextDisabled,
+    chooseMonth: () => ctx.openChoices('months'),
+    chooseYear: () => ctx.openChoices('years'),
+  };
+}

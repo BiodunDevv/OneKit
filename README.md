@@ -64,7 +64,7 @@ The component's source goes into your project, so it is yours to read and change
 
 | Part            | What it includes                                         |
 | --------------- | -------------------------------------------------------- |
-| Web components  | 146 components in 15 families                            |
+| Web components  | 146 components in 14 families                            |
 | Blocks          | 35 larger pieces in 11 families, from sign in to pricing |
 | Liquid glass    | 23 controls that bend what is behind them                |
 | React Native    | 184 components and variations in 12 groups               |
@@ -74,12 +74,13 @@ The component's source goes into your project, so it is yours to read and change
 
 ## What this repository covers
 
+- The source of every component and block, for web and React Native, in [`registry/`](registry)
 - The `onekit-ui` package, with its command and class name helper
 - The colour tokens, palettes and visual styles
 - Unit tests for the package
 - The licence and the credits for work OneKit builds on
 
-Component source is not stored here. You can read it on each component's page, and the command adds it to your project. The website is also developed separately.
+You can copy a file from here, or let the command add it to your project with everything it needs. The website is developed separately.
 
 ## Core product value
 
@@ -97,9 +98,8 @@ OneKit helps developers and product teams move from an idea to a finished interf
 
 | Family              | Count | Examples                                          |
 | ------------------- | ----: | ------------------------------------------------- |
-| Action buttons      |    15 | Add to cart, Copy button, Generate button         |
+| Actions             |    27 | Pill button, Magnetic button, Add to cart         |
 | Backgrounds         |    12 | Ember wave, Light rays, Twisting ribbon           |
-| Buttons             |    12 | Pill button, Magnetic button, Stateful button     |
 | Cards               |     7 | Tilt card, Swipe deck, Spotlight cards            |
 | Charts              |     3 | Line chart, Donut chart, Sparkline                |
 | Cursors             |     2 | Glide cursor, Live pointer                        |
@@ -222,8 +222,12 @@ onekit/
 ├── packages/
 │   ├── onekit-ui/      Published package: command, tokens and helpers
 │   └── config/         Shared TypeScript and formatting settings
-└── registry/
-    └── lib/            The class name helper the package uses
+├── registry/
+│   ├── ui/             Web components, with liquid glass
+│   ├── blocks/         Larger pieces made from components
+│   ├── native/         React Native components
+│   └── lib/            Helpers the components share
+└── registry.json       Every item, its files and what it needs
 ```
 
 ## Tech stack
