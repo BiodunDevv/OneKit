@@ -343,7 +343,22 @@ function specOf(
   };
 }
 
-export function GlassDateReel({
+const onBrowser = () => () => {};
+
+/** It opens on today, and a server has no today for the reader, so it is drawn in the browser. */
+export function GlassDateReel(props: GlassDateReelProps) {
+  const ready = useSyncExternalStore(
+    onBrowser,
+    () => true,
+    () => false,
+  );
+  if (ready) return <DateReel {...props} />;
+  return (
+    <div aria-hidden className={`relative inline-flex select-none ${props.className ?? ''}`} />
+  );
+}
+
+function DateReel({
   mode = 'datetime',
   value,
   defaultValue,

@@ -910,6 +910,30 @@
       ]
     },
     {
+      "name": "center-morph-modal",
+      "type": "registry:ui",
+      "title": "Center morph modal",
+      "description": "A dialog that unfolds from its centre.",
+      "dependencies": ["motion"],
+      "registryDependencies": [
+        "@onekit/ease",
+        "@onekit/messages",
+        "@onekit/presence-gate",
+        "@onekit/scroll-lock",
+        "@onekit/theme",
+        "@onekit/use-focus-trap",
+        "@onekit/utils",
+        "@onekit/licenses",
+        "@onekit/focusable"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/center-morph-modal.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "morphing-modal",
       "type": "registry:ui",
       "title": "Morphing modal",
@@ -7494,7 +7518,7 @@
       "title": "3D stage helper",
       "description": "Shared motion and drawing helpers.",
       "dependencies": ["three"],
-      "devDependencies": ["@types/three"],
+      "devDependencies": ["@types/three", "@types/three"],
       "registryDependencies": ["@onekit/licenses"],
       "files": [
         {
@@ -12481,7 +12505,8 @@
           "path": "registry/ui/wave-grid.tsx",
           "type": "registry:ui"
         }
-      ]
+      ],
+      "devDependencies": ["@types/three"]
     },
     {
       "name": "liquid-ocean",
@@ -12500,7 +12525,8 @@
           "path": "registry/ui/liquid-ocean.tsx",
           "type": "registry:ui"
         }
-      ]
+      ],
+      "devDependencies": ["@types/three"]
     },
     {
       "name": "liquid-text",
@@ -12519,7 +12545,8 @@
           "path": "registry/ui/liquid-text.tsx",
           "type": "registry:ui"
         }
-      ]
+      ],
+      "devDependencies": ["@types/three"]
     },
     {
       "name": "model-viewer",
@@ -12538,7 +12565,8 @@
           "path": "registry/ui/model-viewer.tsx",
           "type": "registry:ui"
         }
-      ]
+      ],
+      "devDependencies": ["@types/three"]
     },
     {
       "name": "ripple-slider",
@@ -12557,7 +12585,8 @@
           "path": "registry/ui/ripple-slider.tsx",
           "type": "registry:ui"
         }
-      ]
+      ],
+      "devDependencies": ["@types/three"]
     },
     {
       "name": "scroll-dissolve",
@@ -12576,7 +12605,8 @@
           "path": "registry/ui/scroll-dissolve.tsx",
           "type": "registry:ui"
         }
-      ]
+      ],
+      "devDependencies": ["@types/three"]
     },
     {
       "name": "book-showcase",
@@ -12595,7 +12625,8 @@
           "path": "registry/ui/book-showcase.tsx",
           "type": "registry:ui"
         }
-      ]
+      ],
+      "devDependencies": ["@types/three"]
     },
     {
       "name": "voice-testimonials",
@@ -12651,6 +12682,135 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "message-context",
+      "type": "registry:lib",
+      "title": "Message context",
+      "description": "Tells a bubble which side it is on.",
+      "registryDependencies": ["@onekit/licenses"],
+      "files": [
+        {
+          "path": "registry/lib/message-context.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "message",
+      "type": "registry:ui",
+      "title": "Message",
+      "description": "Who said what, with avatar and time.",
+      "dependencies": ["motion"],
+      "registryDependencies": [
+        "@onekit/ease",
+        "@onekit/licenses",
+        "@onekit/message-bubble",
+        "@onekit/message-context",
+        "@onekit/message-scroller",
+        "@onekit/messages",
+        "@onekit/theme",
+        "@onekit/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/message.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "message-bubble",
+      "type": "registry:ui",
+      "title": "Message bubble",
+      "description": "Chat bubbles with reactions of their own.",
+      "dependencies": ["lucide-react", "motion"],
+      "registryDependencies": [
+        "@onekit/ease",
+        "@onekit/licenses",
+        "@onekit/merge-refs",
+        "@onekit/message-context",
+        "@onekit/messages",
+        "@onekit/theme",
+        "@onekit/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/message-bubble.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "message-scroller",
+      "type": "registry:ui",
+      "title": "Message scroller",
+      "description": "A chat that follows new messages.",
+      "dependencies": ["lucide-react", "motion"],
+      "registryDependencies": [
+        "@onekit/ease",
+        "@onekit/licenses",
+        "@onekit/messages",
+        "@onekit/preview-rail",
+        "@onekit/theme",
+        "@onekit/tooltip",
+        "@onekit/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/message-scroller.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "prompt-input",
+      "type": "registry:ui",
+      "title": "Prompt input",
+      "description": "A box for writing and sending.",
+      "dependencies": ["lucide-react", "motion"],
+      "registryDependencies": [
+        "@onekit/dropdown-menu",
+        "@onekit/ease",
+        "@onekit/licenses",
+        "@onekit/messages",
+        "@onekit/motion-button",
+        "@onekit/theme",
+        "@onekit/tooltip",
+        "@onekit/use-row-cursor",
+        "@onekit/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/prompt-input.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ui/clip-resize-frame.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "path-carousel",
+      "type": "registry:ui",
+      "title": "Path carousel",
+      "description": "Cards that travel along a curve in 3D.",
+      "dependencies": ["motion", "lucide-react", "three"],
+      "registryDependencies": [
+        "@onekit/utils",
+        "@onekit/theme",
+        "@onekit/licenses",
+        "@onekit/three-stage",
+        "@onekit/messages"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/path-carousel.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "devDependencies": ["@types/three"]
     }
   ]
 }

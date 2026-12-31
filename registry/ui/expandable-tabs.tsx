@@ -1,7 +1,16 @@
 'use client';
 
 import { AnimatePresence, motion, useReducedMotion, type Variants } from 'motion/react';
-import { type ReactNode, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import {
+  type KeyboardEvent,
+  type ReactNode,
+  useCallback,
+  useEffect,
+  useId,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from 'react';
 import { EASE_OUT } from '@/lib/ease';
 import { useMessages } from '@/lib/messages';
 import { useDismiss } from '@/lib/use-dismiss';
@@ -199,6 +208,11 @@ export function ExpandableTabs({
   const activeId = controlled ? value : internal;
   const active = items.find((item) => item.id === activeId) ?? null;
   const visualActiveId = active?.id ?? null;
+  const uid = useId();
+  const tabRefs = useRef<Record<string, HTMLButtonElement | null>>({});
+  const [focusedId, setFocusedId] = useState<string | null>(null);
+  const tabStop = [visualActiveId, focusedId].find((id) => items.some((item) => item.id === id));
+  const tabStopId = tabStop ?? items[0]?.id;
 
   const setActive = useCallback(
     (next: string | null) => {
@@ -207,6 +221,21 @@ export function ExpandableTabs({
     },
     [controlled, onValueChange],
   );
+
+  const handleTabKeyDown = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
+    const last = items.length - 1;
+    const next = {
+      ArrowLeft: index === 0 ? last : index - 1,
+      ArrowRight: index === last ? 0 : index + 1,
+      Home: 0,
+      End: last,
+    }[event.key];
+    const item = next === undefined ? undefined : items[next];
+    if (!item) return;
+    event.preventDefault();
+    tabRefs.current[item.id]?.focus();
+    if (active && item.id !== visualActiveId) setActive(item.id);
+  };
 
   const collapse = useCallback(() => setActive(null), [setActive]);
   useDismiss(visualActiveId !== null, collapse, rootRef);
@@ -274,6 +303,9 @@ export function ExpandableTabs({
             {active ? (
               <motion.div
                 key={active.id}
+                id={`${uid}-${active.id}-panel`}
+                role="tabpanel"
+                aria-labelledby={`${uid}-${active.id}-tab`}
                 variants={reduce ? REDUCED_CONTENT_VARIANTS : CONTENT_VARIANTS}
                 initial="enter"
                 animate="center"
@@ -302,7 +334,7 @@ export function ExpandableTabs({
           )}
           style={{ height: BAR_H }}
         >
-          {items.map((item) => {
+          {items.map((item, index) => {
             const isActive = item.id === visualActiveId;
             const activeTabWidth = getActiveTabWidth(item);
             const labelWidth = labelWidths[item.id] ?? 0;
@@ -312,6 +344,14 @@ export function ExpandableTabs({
                 key={item.id}
                 type="button"
                 role="tab"
+                ref={(node) => {
+                  tabRefs.current[item.id] = node;
+                }}
+                id={`${uid}-${item.id}-tab`}
+                aria-controls={isActive ? `${uid}-${item.id}-panel` : undefined}
+                tabIndex={item.id === tabStopId ? 0 : -1}
+                onFocus={() => setFocusedId(item.id)}
+                onKeyDown={(event) => handleTabKeyDown(event, index)}
                 aria-selected={isActive}
                 aria-label={item.label}
                 onClick={() => setActive(isActive ? null : item.id)}

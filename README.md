@@ -7,7 +7,7 @@
 <h1 align="center">OneKit</h1>
 
 <p align="center">
-  <strong>Everything you build with, in one kit.</strong>
+  <strong>One kit. Beautiful on every screen.</strong>
 </p>
 
 <p align="center">
@@ -158,7 +158,7 @@ Components never use a fixed colour. They use roles, such as `primary`, `muted` 
 
 | Choice        | Options                                                                                      |
 | ------------- | -------------------------------------------------------------------------------------------- |
-| Palette       | Cobalt, Wine, Ink, Teal, Forest, Ocean, Emerald, Slate, Espresso, Olive, Onyx, Graphite      |
+| Palette       | Cobalt, Rose, Navy, Teal, Forest, Ocean, Emerald, Slate, Espresso, Olive, Onyx, Graphite     |
 | Visual style  | Paper, Neumorph, Glass, Clay, Brutal, Skeuo, Flat, Material, Outline, Retro, Minimal, Sketch |
 | Mode          | Light and dark                                                                               |
 | Custom colour | One or two chosen colours become a full theme, adjusted so text stays readable               |

@@ -42,6 +42,8 @@ interface Engine {
 const MAX_PIXELS = 1_600_000;
 const SLOW_FRAME = 21;
 const SAMPLE = 30;
+const HEAVY_FRAME = 40;
+const STUCK_FRAME = 100;
 
 const runners = new Set<Runner>();
 const awake = new Set<Runner>();
@@ -54,6 +56,7 @@ let frames = 0;
 let spent = 0;
 let previous = 0;
 let settled = false;
+let stuck = 0;
 
 function watchSpeed(gap: number) {
   if (settled || gap > 120) return;
@@ -75,13 +78,36 @@ function watchSpeed(gap: number) {
   for (const runner of runners) runner.refit();
 }
 
+/** Frames this slow are too few to average, so two in a row lower the quality at once. */
+function watchCost(cost: number) {
+  stuck = cost > STUCK_FRAME ? stuck + 1 : 0;
+  if (stuck < 2 || quality < 0.55) return;
+  stuck = 0;
+  quality *= 0.6;
+  settled = quality < 0.55;
+  for (const runner of runners) runner.refit();
+}
+
 function tick(now: number) {
+  const began = performance.now();
   if (before) watchSpeed(now - before);
   before = now;
   for (const runner of awake) {
     if (!runner.step(now)) awake.delete(runner);
   }
-  if (awake.size) {
+  const cost = performance.now() - began;
+  watchCost(cost);
+  if (awake.size && cost > HEAVY_FRAME) {
+    // Drawing this slowly would block the page, so the rest of it gets a turn first.
+    before = 0;
+    loop = 1;
+    setTimeout(
+      () => {
+        loop = requestAnimationFrame(tick);
+      },
+      Math.min(2000, cost * 2),
+    );
+  } else if (awake.size) {
     loop = requestAnimationFrame(tick);
   } else {
     loop = 0;
@@ -98,15 +124,22 @@ function rouse(runner: Runner) {
 
 async function open(): Promise<Engine | null> {
   const canvas = document.createElement('canvas');
-  const context = canvas.getContext('webgl2', {
+  const wishes: WebGLContextAttributes = {
     alpha: true,
     antialias: true,
     depth: true,
     stencil: false,
     premultipliedAlpha: true,
     powerPreference: 'high-performance',
-  });
+  };
+  const fast = canvas.getContext('webgl2', { ...wishes, failIfMajorPerformanceCaveat: true });
+  const context = fast ?? canvas.getContext('webgl2', { ...wishes, antialias: false });
   if (!context) return null;
+  if (!fast) {
+    // No graphics chip: the processor draws every pixel, so it is given far fewer.
+    quality = 0.4;
+    settled = true;
+  }
   const kit = await import('three');
   const renderer = new kit.WebGLRenderer({ canvas, context, alpha: true, antialias: true });
   renderer.setPixelRatio(1);
@@ -160,6 +193,37 @@ function clear(scene: Scene) {
     }
     if ('isInstancedMesh' in item) (item as unknown as { dispose: () => void }).dispose();
   });
+}
+
+/** Sends pictures to the graphics card a few at a time, so no single frame carries them all. */
+async function upload(scene: Scene, renderer: WebGLRenderer, stopped: () => boolean) {
+  const found = new Set<Texture>();
+  const add = (value: unknown) => {
+    const texture = value as Texture | null;
+    if (texture?.isTexture && texture.image) found.add(texture);
+  };
+  scene.traverse((item) => {
+    for (const material of ([] as Material[]).concat((item as Mesh).material ?? [])) {
+      for (const value of Object.values(material)) add(value);
+      const { uniforms = {} } = material as { uniforms?: Record<string, { value: unknown }> };
+      for (const { value } of Object.values(uniforms)) add(value);
+    }
+  });
+  let began = performance.now();
+  for (const texture of found) {
+    // Unpacked away from the main thread, before it is needed.
+    const { image } = texture;
+    if (image instanceof HTMLImageElement) await image.decode().catch(() => {});
+    if (stopped()) return;
+    if (
+      texture.version > 0 &&
+      !('isRenderTargetTexture' in texture && texture.isRenderTargetTexture)
+    )
+      renderer.initTexture(texture);
+    if (performance.now() - began < 5) continue;
+    await new Promise((resolve) => setTimeout(resolve, 16));
+    began = performance.now();
+  }
 }
 
 let swatch: CanvasRenderingContext2D | null = null;
@@ -313,6 +377,7 @@ function start(
       made.paint?.();
       tone(opened, made);
       await renderer.compileAsync(made.scene, made.camera);
+      await upload(made.scene, renderer, () => gone);
       if (gone) {
         made.dispose?.();
         clear(made.scene);

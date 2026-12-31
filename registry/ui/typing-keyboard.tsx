@@ -74,7 +74,7 @@ const KC_MAP: Record<number, number> = {
 
 export function TypingKeyboard({
   className,
-  autoTypeText = 'Draco. Fast, private, and beautiful web browser. Built with love by one stubborn developer.       ',
+  autoTypeText = 'One kit. Beautiful on every screen.',
   typingSpeed = [40, 120],
   scale = 0.8,
   accentColor = 'var(--info)',
@@ -84,6 +84,7 @@ export function TypingKeyboard({
   const mainRef = useRef<HTMLDivElement>(null);
   const kbRef = useRef<HTMLDivElement>(null);
   const screenRef = useRef<HTMLDivElement>(null);
+  const [fastest, slowest] = typingSpeed;
 
   useEffect(() => {
     const kb = kbRef.current;
@@ -93,9 +94,10 @@ export function TypingKeyboard({
     kb.style.transform = 'perspective(10000px) rotateX(60deg) rotateZ(-35deg)';
 
     const allKeys = kb.querySelectorAll<HTMLDivElement>('.tk-key');
-    let alive = true;
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const letters = Array.from(autoTypeText);
     let idx = 0;
-    let timer: ReturnType<typeof setTimeout>;
+    let timer: ReturnType<typeof setTimeout> | undefined;
 
     const pressKey = (kc: number) => {
       const domIdx = KC_MAP[kc];
@@ -107,33 +109,36 @@ export function TypingKeyboard({
     };
 
     const typeNext = () => {
-      if (!alive || !screen) return;
-      const char = autoTypeText[idx];
-      const kc = char === ' ' ? 32 : char!.toUpperCase().charCodeAt(0);
-
-      pressKey(kc);
-      screen.innerHTML += char === ' ' ? ' ' : char;
+      const char = letters[idx] ?? '';
+      pressKey(char === ' ' ? 32 : char.toUpperCase().charCodeAt(0));
+      screen.textContent += char;
 
       idx++;
-      if (idx >= autoTypeText.length) {
+      if (idx >= letters.length) {
         timer = setTimeout(() => {
-          if (!alive) return;
-          screen.innerHTML = '';
+          screen.textContent = '';
           idx = 0;
           timer = setTimeout(typeNext, 1000);
         }, 2000);
       } else {
-        const delay = typingSpeed[0] + Math.random() * (typingSpeed[1] - typingSpeed[0]);
-        timer = setTimeout(typeNext, delay);
+        timer = setTimeout(typeNext, fastest + Math.random() * (slowest - fastest));
       }
     };
 
-    timer = setTimeout(typeNext, 1500);
-    return () => {
-      alive = false;
+    const start = () => {
       clearTimeout(timer);
+      idx = 0;
+      screen.textContent = still.matches ? autoTypeText : '';
+      if (!still.matches && letters.length > 0) timer = setTimeout(typeNext, 1500);
     };
-  }, [autoTypeText, typingSpeed]);
+
+    start();
+    still.addEventListener('change', start);
+    return () => {
+      clearTimeout(timer);
+      still.removeEventListener('change', start);
+    };
+  }, [autoTypeText, fastest, slowest]);
 
   return (
     <div className={cn('tk-container', className)} {...props}>
@@ -197,6 +202,10 @@ export function TypingKeyboard({
         @keyframes tk-screen-flicker {
           0%, 90%, 96% { background-color: ${accentColor}; }
           93%, 100%    { background-color: color-mix(in srgb, ${accentColor} 80%, black); }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          .tk-screen { animation: none; }
         }
 
         .tk-keys {

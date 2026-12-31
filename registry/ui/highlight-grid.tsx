@@ -31,6 +31,7 @@ export function HighlightGrid({
   ...props
 }: HighlightGridProps) {
   const [active, setActive] = useState(highlightFirst ? 0 : -1);
+  const [placed, setPlaced] = useState(false);
   const grid = useRef<HTMLDivElement>(null);
   const light = useRef<HTMLDivElement>(null);
   const cells = useRef<(HTMLElement | null)[]>([]);
@@ -52,7 +53,14 @@ export function HighlightGrid({
       glow.style.height = `${cell.offsetHeight}px`;
       glow.style.opacity = '1';
     };
-    place();
+    if (glow.style.opacity !== '1') {
+      const { transitionProperty } = glow.style;
+      glow.style.transitionProperty = 'none';
+      place();
+      glow.getBoundingClientRect();
+      glow.style.transitionProperty = transitionProperty;
+      setPlaced(true);
+    } else place();
     const sizes = new ResizeObserver(place);
     sizes.observe(box);
     return () => sizes.disconnect();
@@ -97,6 +105,7 @@ export function HighlightGrid({
                     cells.current[at] = node;
                   }}
                   data-active={at === active || undefined}
+                  style={at === active && !placed ? { backgroundColor: color } : undefined}
                   onPointerEnter={() => setActive(at)}
                   className="flex-1 border-foreground/20 not-last:border-b @2xl:not-last:border-r @2xl:not-last:border-b-0"
                 >

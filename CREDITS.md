@@ -7,6 +7,18 @@
 
 Full licence texts are in [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md).
 
+## Path carousel
+
+`registry/ui/path-carousel.tsx` is adapted from
+[3D path carousel](https://github.com/danielpetho/3d-path-carousel) by Daniel Petho,
+MIT. It was rewritten on plain Three.js.
+
+## Framework icons
+
+The Next.js, Vite and Expo icons on the website's project page are from
+[Simple Icons](https://simpleicons.org) (CC0). The names and marks belong to their
+owners. They are website artwork, not part of any component.
+
 ## Illustrations
 
 The 3D art in `apps/www/public/art/` is from the Metallic style on
@@ -81,7 +93,7 @@ The iPhone frame is adapted from [Magic UI](https://magicui.design) (MIT).
 
 ## beUI motion components
 
-- Adaptive stepper, Arc picker, Color picker, Date range picker, Animated sidebar, Bounce sidebar, Breadcrumb, File tree, Preview rail, Context menu, Toast stack, Aspect ratio, Bookshelf, Marquee, Pull to refresh, Shared highlight, Timeline, Volvelle, Particle morph, Split flap, Wave reveal and their helpers in `registry/` are copied from
+- Message, Message bubble, Message scroller, Prompt input, Center morph modal, Adaptive stepper, Arc picker, Color picker, Date range picker, Animated sidebar, Bounce sidebar, Breadcrumb, File tree, Preview rail, Context menu, Toast stack, Aspect ratio, Bookshelf, Marquee, Pull to refresh, Shared highlight, Timeline, Volvelle, Particle morph, Split flap, Wave reveal and their helpers in `registry/` are copied from
   [beUI](https://github.com/starc007/ui-components) (MIT, Saurabh Chauhan) with
   import paths and colours changed. Their demos are the examples.
 

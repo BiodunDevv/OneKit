@@ -81,43 +81,50 @@ export function LightLines({
       currentY: 0,
     }));
 
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)');
     let isVisible = false;
 
-    const animate = (time: number) => {
-      if (!isVisible) {
-        frameRef.current = requestAnimationFrame(animate);
-        return;
-      }
-
+    const place = (progressOf: (index: number) => number) => {
       animationsRef.current.forEach((ref, index) => {
         if (!ref.element) return;
-
-        const state = animationState[index];
-        const elapsed = (time - state!.startTime) / 1000;
-        const progress = (elapsed % ref.duration) / ref.duration;
-        const currentY = ref.from + (ref.to - ref.from) * progress;
-
+        const currentY = ref.from + (ref.to - ref.from) * progressOf(index);
         ref.element.style.transform = `translateY(${currentY}px)`;
       });
+    };
 
+    const animate = (time: number) => {
+      place((index) => {
+        const { duration } = animationsRef.current[index]!;
+        const elapsed = (time - animationState[index]!.startTime) / 1000;
+        return (elapsed % duration) / duration;
+      });
       frameRef.current = requestAnimationFrame(animate);
     };
 
+    const update = () => {
+      if (frameRef.current) cancelAnimationFrame(frameRef.current);
+      frameRef.current = null;
+      if (still.matches) place((index) => 0.3 + ((index * 0.37) % 0.4));
+      else if (isVisible) frameRef.current = requestAnimationFrame(animate);
+    };
+
     const observer = new IntersectionObserver(
-      ([entry]) => {
-        isVisible = entry!.isIntersecting;
+      (entries) => {
+        isVisible = entries.at(-1)?.isIntersecting ?? false;
+        update();
       },
       { threshold: 0 },
     );
 
     observer.observe(container);
-
-    frameRef.current = requestAnimationFrame(animate);
+    still.addEventListener('change', update);
+    update();
 
     return () => {
       if (frameRef.current) {
         cancelAnimationFrame(frameRef.current);
       }
+      still.removeEventListener('change', update);
       observer.disconnect();
     };
   }, [speedMultiplier]);

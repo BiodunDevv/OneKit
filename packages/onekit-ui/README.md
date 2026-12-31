@@ -1,6 +1,6 @@
 <p align="center">
   <a href="https://onekitui.com">
-    <img src="https://onekitui.com/npm/cover.png" alt="OneKit. Everything you build with, in one kit." width="100%">
+    <img src="https://onekitui.com/npm/cover.png" alt="OneKit. One kit. Beautiful on every screen." width="100%">
   </a>
 </p>
 
@@ -210,11 +210,11 @@ Set these on the `html` element:
 <html class="dark" data-preset="cobalt" data-surface="clay">
 ```
 
-| Setting        | Values                                                                                                           |
-| -------------- | ---------------------------------------------------------------------------------------------------------------- |
-| Mode           | no class for light, `class="dark"` for dark                                                                      |
-| `data-preset`  | `cobalt`, `rose`, `navy`, `teal`, `forest`, `ocean`, `emerald`, `slate`, `espresso`, `olive`, `onyx`, `graphite` |
-| `data-surface` | `paper`, `neumorph`, `glass`, `clay`, `brutal`, `skeuo`, `flat`, `material`, `outline`, `retro`                  |
+| Setting        | Values                                                                                                               |
+| -------------- | -------------------------------------------------------------------------------------------------------------------- |
+| Mode           | no class for light, `class="dark"` for dark                                                                          |
+| `data-preset`  | `cobalt`, `rose`, `navy`, `teal`, `forest`, `ocean`, `emerald`, `slate`, `espresso`, `olive`, `onyx`, `graphite`     |
+| `data-surface` | `paper`, `neumorph`, `glass`, `clay`, `brutal`, `skeuo`, `flat`, `material`, `outline`, `retro`, `minimal`, `sketch` |
 
 Both attributes are optional.
 

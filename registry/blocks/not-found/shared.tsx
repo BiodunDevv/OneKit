@@ -19,7 +19,7 @@ export interface NotFoundProps {
   homeHref?: string;
   /** Text of the primary button. Default: "Back home" */
   homeLabel?: string;
-  /** Link for the secondary button. Default: "/components/motion" */
+  /** Link for the secondary button. Default: "/components" */
   browseHref?: string;
   /** Text of the secondary button. Default: "Browse components" */
   browseLabel?: string;
@@ -30,7 +30,7 @@ export interface NotFoundProps {
 export const NOT_FOUND_DEFAULTS = {
   code: '404',
   homeHref: '/',
-  browseHref: '/components/motion',
+  browseHref: '/components',
 } as const;
 
 /** English defaults. Override per instance with `labels`, or app-wide with `LocaleProvider`. */

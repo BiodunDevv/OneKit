@@ -242,6 +242,7 @@ export function FeedbackWidget({
   return (
     <div
       ref={rootRef}
+      data-state={open ? 'open' : 'closed'}
       className={cn(
         'pointer-events-none absolute bottom-4 z-30',
         left ? 'left-4' : 'right-4',

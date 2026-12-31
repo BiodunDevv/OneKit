@@ -75,7 +75,7 @@ export function banner(version: string, columns: number, paint: Ink): string {
     ...letters,
     '',
     `  ${paint.bold('Welcome to OneKit UI')} ${paint.dim(`v${version}`)}`,
-    `  ${paint.dim('Everything you build with, in one kit.')}`,
+    `  ${paint.dim('One kit. Beautiful on every screen.')}`,
     '',
   ].join('\n');
 }
