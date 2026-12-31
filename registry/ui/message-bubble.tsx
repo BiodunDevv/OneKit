@@ -144,8 +144,8 @@ function bubbleContentClass(
   interactive: boolean,
 ) {
   return cn(
-    'relative z-0 min-w-9 max-w-[82%] rounded-2xl px-3.5 py-2.5 text-sm leading-6 text-foreground',
-    align === 'end' ? 'rounded-ee-md' : 'rounded-es-md',
+    'relative z-0 min-w-9 max-w-[82%] rounded-3xl px-4 py-2.5 text-sm leading-6 text-foreground',
+    align === 'end' ? 'rounded-ee-[0.15rem]' : 'rounded-es-[0.15rem]',
     '[&_a]:font-medium [&_a]:underline [&_a]:underline-offset-4 [&_code]:rounded [&_code]:bg-background/60 [&_code]:px-1 [&_code]:py-0.5 [&_code]:font-mono [&_code]:text-[0.9em] [&_ol]:my-2 [&_ol]:list-decimal [&_ol]:pl-5 [&_p+p]:mt-2 [&_pre]:my-2 [&_pre]:overflow-x-auto [&_pre]:rounded-xl [&_pre]:bg-background/60 [&_pre]:p-3 [&_ul]:my-2 [&_ul]:list-disc [&_ul]:pl-5',
     variant === 'solid' &&
       'text-primary-foreground [&_code]:bg-primary-foreground/15 [&_pre]:bg-primary-foreground/15',
@@ -222,6 +222,7 @@ export function MessageBubbleContent({
 
     return cloneElement(child, {
       ...props,
+      'data-tail': variant === 'ghost' ? undefined : align,
       ref: mergeRefs(child.props.ref, ref as Ref<HTMLElement> | undefined),
       className: cn(classes, child.props.className),
       children: composedChildren,
@@ -230,7 +231,13 @@ export function MessageBubbleContent({
   }
 
   return (
-    <div ref={ref} data-slot="message-bubble-content" className={classes} {...props}>
+    <div
+      ref={ref}
+      data-slot="message-bubble-content"
+      data-tail={variant === 'ghost' ? undefined : align}
+      className={classes}
+      {...props}
+    >
       {composedChildren}
     </div>
   );

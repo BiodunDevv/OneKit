@@ -39,8 +39,8 @@ export type MessageBubbleVariant = 'solid' | 'soft' | 'tint' | 'outline' | 'ghos
 export type MessageBubbleAlign = 'start' | 'end';
 export type MessageBubblePosition = 'single' | 'first' | 'middle' | 'last';
 
-const ROUND = 18;
-const TIGHT = 6;
+const ROUND = 20;
+const TIGHT = 3;
 
 function corners(align: MessageBubbleAlign, position: MessageBubblePosition) {
   const top = position === 'middle' || position === 'last' ? TIGHT : ROUND;

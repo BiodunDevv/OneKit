@@ -443,7 +443,7 @@ export function MessageScroller({
         onViewportKeyDown?.(event);
       }}
       className={cn(
-        'h-full overflow-y-auto overscroll-contain outline-none [overflow-anchor:none] focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring',
+        'h-full overflow-y-auto overscroll-contain rounded-[inherit] outline-none [overflow-anchor:none] focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring',
         navigation === 'rail'
           ? '[-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden'
           : '[scrollbar-gutter:stable]',
@@ -457,7 +457,7 @@ export function MessageScroller({
         aria-live="polite"
         aria-relevant="additions text"
         aria-busy={busy}
-        className={contentClassName}
+        className={cn('flex flex-col gap-3 p-4', contentClassName)}
         {...contentProps}
       >
         {children}

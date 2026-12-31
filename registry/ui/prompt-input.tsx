@@ -254,7 +254,7 @@ export function PromptInput({
     <form
       onSubmit={submit}
       className={cn(
-        'relative w-full rounded-3xl border border-border/80 bg-background p-2 transition-colors focus-within:border-foreground/25',
+        'relative w-full rounded-3xl border border-input bg-card p-2 shadow-sm transition-colors focus-within:border-foreground/25',
         disabled && 'opacity-60',
         className,
       )}
@@ -364,7 +364,7 @@ export function PromptInput({
         }}
         onSelect={(event) => setCaret(event.currentTarget.selectionStart)}
         onKeyDown={handleKeyDown}
-        className="scrollbar-hide block w-full resize-none overflow-y-auto bg-transparent px-2 pt-1.5 text-sm leading-6 text-foreground outline-none placeholder:text-muted-foreground/55"
+        className="scrollbar-hide block w-full resize-none overflow-y-auto bg-transparent px-2 pt-1.5 text-sm leading-6 text-foreground outline-none placeholder:text-muted-foreground"
       />
 
       <div className="mt-1 flex min-h-8 items-center gap-1">

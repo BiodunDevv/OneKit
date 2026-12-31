@@ -21,6 +21,8 @@ export interface PathCarouselPicture {
   alt: string;
 }
 
+export type PathCarouselCamera = { position: PathVector; target?: PathVector; fov?: number };
+
 export interface PathCarouselProps extends ComponentPropsWithRef<'div'> {
   pictures?: PathCarouselPicture[];
   path?: PathPoint[];
@@ -38,7 +40,8 @@ export interface PathCarouselProps extends ComponentPropsWithRef<'div'> {
   intro?: boolean;
   hover?: { lift: number; duration: number; speed: number } | false;
   glass?: { blur: number; edge: number; fade: number; sheen: number } | false;
-  camera?: { position: PathVector; target?: PathVector; fov?: number };
+  camera?: PathCarouselCamera;
+  narrow?: { path: PathPoint[]; camera: PathCarouselCamera } | false;
   parallax?: number;
   edge?: string;
   rim?: number;
@@ -53,6 +56,21 @@ export const pathCarouselMessages = {
   region: 'Picture carousel. Use the left and right arrows to move it.',
   pause: 'Pause the carousel',
   play: 'Play the carousel',
+};
+
+const defaultCamera: PathCarouselCamera = { position: [0, 3, 16], target: [0, 0, 0], fov: 44 };
+
+/** The same wave drawn in and seen from closer, so cards stay large in a tall, narrow box. */
+const defaultNarrow: { path: PathPoint[]; camera: PathCarouselCamera } = {
+  path: [
+    { anchor: [-12, 3.4, -3], incoming: [-12, 3.4, -3], outgoing: [-9, 3.4, -2] },
+    { anchor: [-5, 3.4, -0.4], incoming: [-6.6, 3.2, -0.8], outgoing: [-3.4, 3.6, 0] },
+    { anchor: [-2.4, 2.35, 4.2], incoming: [-3.2, 3.1, 1.2], outgoing: [-1.6, 1.65, 7.4] },
+    { anchor: [0.1, 1.3, 10.2], incoming: [-1.9, 1.32, 10.2], outgoing: [2.1, 1.28, 10.2] },
+    { anchor: [3.8, 3.3, -0.2], incoming: [1.8, 3.3, 1.6], outgoing: [6, 3.3, -2] },
+    { anchor: [12, 3.4, -3], incoming: [9, 3.4, -2.6], outgoing: [12, 3.4, -3] },
+  ],
+  camera: { position: [0, 3, 16], target: [0, 0, 0], fov: 21 },
 };
 
 const defaultPath: PathPoint[] = [
@@ -150,6 +168,7 @@ type Options = Required<
     | 'hover'
     | 'glass'
     | 'camera'
+    | 'narrow'
     | 'parallax'
     | 'edge'
     | 'rim'
@@ -217,12 +236,20 @@ function scene(options: Options, controls: Controls): StageBuild {
     sun.position.set(3, 8, 5);
     world.add(sun);
 
-    const { position, target = [0, 0, 0], fov = 44 } = options.camera;
-    const camera = new kit.PerspectiveCamera(fov, 1, 0.1, 200);
-    camera.position.set(...position);
-    camera.lookAt(...target);
+    const camera = new kit.PerspectiveCamera(44, 1, 0.1, 200);
+    let position: PathVector = options.camera.position;
+    let target: PathVector = [0, 0, 0];
+    const aim = (from: PathCarouselCamera) => {
+      position = from.position;
+      target = from.target ?? [0, 0, 0];
+      camera.fov = from.fov ?? 44;
+      camera.position.set(...position);
+      camera.lookAt(...target);
+    };
+    aim(options.camera);
 
-    const points = samples(view, options.path, options.loop);
+    let points = samples(view, options.path, options.loop);
+    let slim = false;
     const last = points.length - 1;
     const tangent = new kit.Vector3();
     const read = (progress: number, into: Vector3) => {
@@ -532,6 +559,12 @@ function scene(options: Options, controls: Controls): StageBuild {
         width = nextWidth;
         height = nextHeight;
         camera.aspect = width / height;
+        const { narrow } = options;
+        if (narrow && slim !== camera.aspect < 0.9) {
+          slim = !slim;
+          points = samples(view, slim ? narrow.path : options.path, options.loop);
+          aim(slim ? narrow.camera : options.camera);
+        }
         camera.zoom = Math.min(1, camera.aspect / 1.35);
         camera.updateProjectionMatrix();
       },
@@ -610,7 +643,7 @@ function scene(options: Options, controls: Controls): StageBuild {
 
 export function PathCarousel({
   pictures = [],
-  path = defaultPath,
+  path,
   loop = false,
   count = 100,
   speed = -0.7,
@@ -625,7 +658,8 @@ export function PathCarousel({
   intro = true,
   hover = { lift: 0.3, duration: 0.25, speed: 0.2 },
   glass = { blur: 2.2, edge: 0.11, fade: 0.23, sheen: 0.05 },
-  camera = { position: [0, 3, 16], target: [0, 0, 0], fov: 44 },
+  camera,
+  narrow = path || camera ? false : defaultNarrow,
   parallax = 0,
   edge = '--muted',
   rim = 0,
@@ -665,7 +699,7 @@ export function PathCarousel({
   controls.current.look = () => look;
   // Only these start the scene again. Everything in `look` changes in place.
   const options = {
-    path,
+    path: path ?? defaultPath,
     loop,
     count,
     speed,
@@ -679,7 +713,8 @@ export function PathCarousel({
     intro,
     hover,
     glass,
-    camera,
+    camera: camera ?? defaultCamera,
+    narrow,
     parallax,
   };
   const { state, wake } = useThreeStage(canvas, scene({ ...options, ...look }, controls.current), {
