@@ -56,6 +56,7 @@ The component's source goes into your project, so it is yours to read and change
 - [Accessibility](#accessibility)
 - [Quality and testing](#quality-and-testing)
 - [Design principles](#design-principles)
+- [Contributing](#contributing)
 - [Vision](#vision)
 - [Name and logo](#name-and-logo)
 - [Credits and licence](#credits-and-licence)
@@ -78,6 +79,7 @@ The component's source goes into your project, so it is yours to read and change
 - The `onekit-ui` package, with its command and class name helper
 - The colour tokens, palettes and visual styles
 - Unit tests for the package
+- Guides for [contributing](CONTRIBUTING.md), [conduct](CODE_OF_CONDUCT.md) and [security](SECURITY.md)
 - The licence and the credits for work OneKit builds on
 
 You can copy a file from here, or let the command add it to your project with everything it needs. The website is developed separately.
@@ -186,6 +188,8 @@ The website at [onekitui.com](https://onekitui.com) is built with OneKit's own c
 ### Taking part
 
 - A requests page for asking for new components
+- A showcase of sites built with OneKit, and a weekly challenge
+- A What's new page with an RSS feed
 - A feedback button on public pages and a helpfulness check on the docs
 
 ### Reach and performance
@@ -272,6 +276,15 @@ OneKit is checked automatically as it is developed, together with its website. T
 3. **Motion explains.** It shows where something came from or that an action worked. It never delays people.
 4. **One system.** Web and mobile share the same names, colours and character.
 5. **Real content.** Examples use believable names, long text and missing data.
+
+## Contributing
+
+Bug reports, fixes and new components are welcome. [CONTRIBUTING.md](CONTRIBUTING.md) explains how to set up, what each component needs and how to open a pull request. Everyone follows the [code of conduct](CODE_OF_CONDUCT.md).
+
+- [Report a bug](https://github.com/BiodunDevv/OneKit/issues/new?template=bug.yml)
+- [Ask for a component](https://onekitui.com/docs/requests)
+- [Show what you built](https://onekitui.com/docs/showcase)
+- [Report a security problem](SECURITY.md)
 
 ## Vision
 

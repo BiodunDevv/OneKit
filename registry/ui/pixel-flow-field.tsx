@@ -783,7 +783,9 @@ const PixelFlowField = ({
     readPalette();
     const theme = new MutationObserver(readPalette);
     for (let node: HTMLElement | null = host; node; node = node.parentElement) {
-      theme.observe(node, { attributeFilter: ['class', 'data-theme'] });
+      theme.observe(node, {
+        attributeFilter: ['class', 'data-theme', 'data-preset', 'data-surface'],
+      });
     }
     return () => theme.disconnect();
   }, [colorKey]);

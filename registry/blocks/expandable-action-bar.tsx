@@ -260,7 +260,7 @@ export function ExpandableActionBar({
     if (event.defaultPrevented || event.repeat) return;
     if (event.metaKey || event.ctrlKey || event.altKey) return;
     const item = items.find(
-      (entry) => !entry.disabled && keyOf(entry.shortcut) === event.key.toLowerCase(),
+      (entry) => !entry.disabled && keyOf(entry.shortcut) === event.key?.toLowerCase(),
     );
     if (!item) return;
     event.preventDefault();

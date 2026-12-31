@@ -292,7 +292,7 @@ export function TapReveal({
     for (const target of [document.documentElement, document.body, root]) {
       themeObserver.observe(target, {
         attributes: true,
-        attributeFilter: ['class', 'style', 'data-theme'],
+        attributeFilter: ['class', 'style', 'data-theme', 'data-preset', 'data-surface'],
       });
     }
     darkScheme.addEventListener('change', onThemeChange);

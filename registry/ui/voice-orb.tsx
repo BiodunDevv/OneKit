@@ -216,7 +216,7 @@ function paintFast(
   };
 }
 
-const DEFAULT_COLORS = ['var(--ember-via)', 'var(--ember-to)', 'var(--success)'] as const;
+const DEFAULT_COLORS = ['var(--ember-via)', 'var(--ember-to)', 'var(--ember-from)'] as const;
 
 export interface VoiceOrbProps {
   /** How loud it is, from 0 to 1. */
@@ -319,7 +319,7 @@ export function VoiceOrb({
     });
     seen.observe(node);
     theme.observe(document.documentElement, {
-      attributeFilter: ['class', 'style', 'data-palette', 'data-surface'],
+      attributeFilter: ['class', 'style', 'data-palette', 'data-surface', 'data-preset'],
     });
     still.addEventListener('change', sync);
     document.addEventListener('visibilitychange', sync);

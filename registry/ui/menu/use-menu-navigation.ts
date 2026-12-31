@@ -45,7 +45,7 @@ export function useMenuNavigation() {
       items[event.key === 'Home' ? 0 : items.length - 1]?.focus();
       return true;
     }
-    const typed = event.key.length === 1 && !event.ctrlKey && !event.metaKey && !event.altKey;
+    const typed = event.key?.length === 1 && !event.ctrlKey && !event.metaKey && !event.altKey;
     if (!typed || (event.key === ' ' && query.current === '')) return false;
     query.current += event.key.toLocaleLowerCase();
     if (timer.current) clearTimeout(timer.current);

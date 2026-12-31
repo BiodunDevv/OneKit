@@ -2,8 +2,11 @@ export const site = 'https://onekitui.com';
 
 export type Manager = 'npm' | 'pnpm' | 'yarn' | 'bun';
 
+const commands = ['init', 'add', 'update', 'undo', 'ai', 'list'] as const;
+type Command = (typeof commands)[number];
+
 export type Options = {
-  command: 'add' | 'init' | 'list' | 'help' | 'version';
+  command: Command | 'help' | 'version';
   names: string[];
   yes: boolean;
   overwrite: boolean;
@@ -48,7 +51,7 @@ export function parse(args: string[]): Options {
   const [command, ...names] = words;
   if (asked) return { ...options, command: asked };
   if (!command || command === 'help') return options;
-  if (command !== 'add' && command !== 'init' && command !== 'list') {
+  if (!commands.includes(command as Command)) {
     throw new Error(`There is no command called "${command}".\nSee them all: npx onekit-ui --help`);
   }
   if (command === 'add' && names.length === 0) {
@@ -58,12 +61,15 @@ export function parse(args: string[]): Options {
     if (!itemName.test(name))
       throw new Error(`"${name}" is not a name OneKit uses.\nSee every name: npx onekit-ui list`);
   }
+  if (names.length && ['init', 'undo', 'ai'].includes(command)) {
+    throw new Error(`"${command}" does not take a name.\nRun it alone: npx onekit-ui ${command}`);
+  }
   if (options.look && !lookName.test(options.look)) {
     throw new Error(
       `"${options.look}" is not a look.\nA look is a style and a colour, such as clay-cobalt.`,
     );
   }
-  return { ...options, command, names };
+  return { ...options, command: command as Command, names };
 }
 
 /** The package manager that started this command. */
@@ -82,6 +88,14 @@ export function installer(manager: Manager): [string, ...string[]] {
   if (manager === 'bun') return ['bunx', tool];
   return ['npx', '--yes', tool];
 }
+
+/** How a project runs a command once, as its owner would type it. */
+export const runner: Record<Manager, string> = {
+  npm: 'npx',
+  pnpm: 'pnpm dlx',
+  yarn: 'yarn dlx',
+  bun: 'bunx',
+};
 
 export const itemUrl = (base: string, name: string): string => `${base}/r/${name}.json`;
 
@@ -144,6 +158,43 @@ export function webConfig(
       hooks: '@/hooks',
     },
   };
+}
+
+/** What one registry item is made of. */
+export type Part = {
+  name: string;
+  registryDependencies?: string[];
+  dependencies?: string[];
+  devDependencies?: string[];
+  files?: { path: string; content?: string; target?: string }[];
+  cssVars?: unknown;
+  css?: unknown;
+};
+
+/** The parts of an item that reach a project, so a new title is not an update. */
+export const contents = (part: Part): string =>
+  JSON.stringify([
+    part.dependencies,
+    part.devDependencies,
+    part.registryDependencies,
+    part.files?.map(({ path, content, target }) => [path, content, target]),
+    part.cssVars,
+    part.css,
+  ]);
+
+/** An item and everything it brings with it, each fetched once. */
+export async function tree(
+  name: string,
+  get: (name: string) => Promise<Part>,
+  found: Map<string, Part> = new Map(),
+): Promise<Map<string, Part>> {
+  if (found.has(name)) return found;
+  const part = await get(name);
+  found.set(name, part);
+  for (const other of part.registryDependencies ?? []) {
+    if (other.startsWith('@onekit/')) await tree(other.slice(8), get, found);
+  }
+  return found;
 }
 
 export type Item = { name: string; type?: string; title?: string; description?: string };

@@ -491,7 +491,7 @@ export function GlassSearch({
         data-glass-host=""
         data-state={open ? 'open' : 'closed'}
         onPointerDown={onPointerDown}
-        className={`group/glass absolute inset-x-0 top-0 h-12 cursor-text rounded-[24px] text-[16px] ${fallback[material]}`}
+        className={`group/glass absolute inset-x-0 top-0 h-12 cursor-text rounded-[24px] text-[16px] has-[input:focus-visible]:outline-2 has-[input:focus-visible]:outline-ring has-[input:focus-visible]:outline-offset-2 ${fallback[material]}`}
       >
         <GlassLayer
           material={material}

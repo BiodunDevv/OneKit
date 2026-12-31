@@ -445,7 +445,7 @@ function ContextMenuPanel({
       {...gate}
       data-context-menu-portal=""
       style={{ ...gate.style, left: position.x, top: position.y }}
-      className="fixed z-[100] [filter:drop-shadow(0_8px_12px_rgb(0_0_0/0.12))]"
+      className="fixed z-[var(--floating-layer,100)] [filter:drop-shadow(0_8px_12px_rgb(0_0_0/0.12))]"
     >
       <motion.div
         ref={contentRef}

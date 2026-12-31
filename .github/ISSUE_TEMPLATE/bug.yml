@@ -1,0 +1,50 @@
+name: Bug report
+description: Something does not work or does not look right.
+labels: [bug]
+body:
+  - type: input
+    id: item
+    attributes:
+      label: Which component or command?
+      placeholder: Date range picker
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Where are you using it?
+      options:
+        - Web
+        - React Native
+        - The onekit-ui command
+        - The website
+    validations:
+      required: true
+  - type: textarea
+    id: happened
+    attributes:
+      label: What happened?
+      description: Say what you expected too. A picture helps.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we see it?
+      description: The steps, or a link to a small example.
+      placeholder: |
+        1. Open the picker
+        2. Press the right arrow twice
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Browser or phone, and versions
+      placeholder: Chrome 143, React 19.3, Tailwind CSS 4.3
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Would you like to fix it?
+      options:
+        - label: Yes, I can open a pull request.

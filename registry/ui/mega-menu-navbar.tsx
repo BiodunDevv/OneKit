@@ -215,7 +215,7 @@ export function MegaMenuNavbar({
   resourceGroups = DEFAULT_RESOURCE_GROUPS,
   pricingHref = '/docs/blocks',
   pricingLabel = 'Templates',
-  loginHref = '/docs/blocks/sign-in',
+  loginHref = '/docs/blocks/auth',
   loginLabel = 'Log in',
   ctaHref = '/docs/installation',
   ctaLabel = 'Get started',
@@ -345,7 +345,7 @@ export function MegaMenuNavbar({
       close();
       move(after as HTMLElement | null);
     } else if (at === 0 && back) move(triggers.current[open]);
-    else if (at >= 0 && event.key.startsWith('Arrow') && (next || back))
+    else if (at >= 0 && event.key?.startsWith('Arrow') && (next || back))
       move(links[at + (next ? 1 : -1)]);
   };
 

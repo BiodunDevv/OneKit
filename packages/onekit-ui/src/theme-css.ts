@@ -19,7 +19,10 @@ export function themeCss(): string {
     .filter(([name]) => name !== 'ember')
     .flatMap(([name, modes]) => [
       block(`[data-preset="${name}"]`, variables(modes.light)),
-      block(`.dark [data-preset="${name}"],\n[data-preset="${name}"].dark`, variables(modes.dark)),
+      block(
+        `.dark [data-preset="${name}"],\n[data-preset="${name}"].dark,\n[data-preset="${name}"] .dark:not([data-preset])`,
+        variables(modes.dark),
+      ),
     ]);
   const surfaceBlocks = Object.entries(surfaces).flatMap(([name, modes]) => [
     block(`[data-surface="${name}"]`, variables(modes.light)),

@@ -11,7 +11,7 @@ import Animated, {
   useSharedValue,
 } from 'react-native-reanimated';
 import { palette } from '../../styles/colors';
-import { BlurCarouselItemProps, BlurCarouselProps } from './types';
+import type { BlurCarouselItemProps, BlurCarouselProps } from './types';
 
 const AnimatedBlurView = Animated.createAnimatedComponent(BlurView as ComponentType<BlurViewProps>);
 const { width: SCREEN_WIDTH } = Dimensions.get('window');
@@ -153,4 +153,4 @@ const styles = StyleSheet.create({
   },
 });
 
-export { BlurCarousel, BlurCarouselItemProps, BlurCarouselProps };
+export { BlurCarousel, type BlurCarouselItemProps, type BlurCarouselProps };

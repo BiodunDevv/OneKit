@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 
 /** The time, signal and battery along the top of a phone screen. */
-export function IphoneStatusBar() {
+export function Iphone17ProStatusBar() {
   const [time, setTime] = useState('9:41');
 
   useEffect(() => {

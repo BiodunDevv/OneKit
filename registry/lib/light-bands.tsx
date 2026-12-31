@@ -10,7 +10,7 @@ const stripes =
 const edge = 'radial-gradient(ellipse at 100% 0%, black 40%, transparent 70%)';
 
 export function LightBands({
-  colors = ['var(--info)', 'var(--ember-via)', 'var(--success)'],
+  colors = ['var(--ember-via)', 'var(--ember-from)', 'var(--ember-to)'],
   seconds = 60,
   className,
 }: {

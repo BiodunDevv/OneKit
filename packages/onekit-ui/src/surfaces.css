@@ -51,11 +51,27 @@ html.dark[data-surface="neumorph"] {
 }
 
 html[data-surface="neumorph"]
-  :is([data-slot="card"], .bg-card, .bg-popover, [data-part="panel"], [data-part="sheet"]) {
+  :is(
+    [data-slot="card"],
+    .bg-card,
+    [class^="bg-card/"],
+    [class*=" bg-card/"],
+    .bg-popover,
+    [data-part="panel"],
+    [data-part="sheet"]
+  ) {
   border-color: var(--rim);
   box-shadow:
     5px 5px 12px var(--shade),
     -5px -5px 12px var(--shine);
+}
+
+/* Outlined buttons rise too, or nothing says they can be pressed. */
+html[data-surface="neumorph"] button.border[aria-pressed="false"]:not(.bg-muted *) {
+  border-color: var(--rim);
+  box-shadow:
+    2px 2px 5px var(--shade),
+    -2px -2px 5px var(--shine);
 }
 
 /* Fields are pressed in, the rest is raised. */
@@ -432,7 +448,7 @@ html[data-surface="paper"] [data-part="shape"] {
   filter: drop-shadow(0 1px 1px var(--lift)) drop-shadow(0 8px 10px var(--lift));
 }
 
-html[data-surface="paper"] [data-slot="highlight-grid"] > [data-part="panel"] {
+html[data-surface="paper"] [data-slot="interactive-grid"] > [data-part="panel"] {
   border-radius: var(--radius-xl);
   overflow: clip;
 }
@@ -448,7 +464,7 @@ html[data-surface="neumorph"] [data-part="shape"] {
   filter: drop-shadow(4px 4px 6px var(--shade)) drop-shadow(-3px -3px 5px var(--shine));
 }
 
-html[data-surface="neumorph"] [data-slot="highlight-grid"] > [data-part="panel"] {
+html[data-surface="neumorph"] [data-slot="interactive-grid"] > [data-part="panel"] {
   border-radius: var(--radius-xl);
   overflow: clip;
 }
@@ -465,7 +481,7 @@ html[data-surface="glass"] [data-part="shape"] {
   filter: drop-shadow(0 0 1px var(--rim)) drop-shadow(0 10px 14px var(--depth));
 }
 
-html[data-surface="glass"] [data-slot="highlight-grid"] > [data-part="panel"] {
+html[data-surface="glass"] [data-slot="interactive-grid"] > [data-part="panel"] {
   border-radius: var(--radius-xl);
   overflow: clip;
 }
@@ -480,7 +496,7 @@ html[data-surface="clay"] [data-part="shape"] {
   filter: drop-shadow(0 10px 12px var(--puff));
 }
 
-html[data-surface="clay"] [data-slot="highlight-grid"] > [data-part="panel"] {
+html[data-surface="clay"] [data-slot="interactive-grid"] > [data-part="panel"] {
   border-radius: var(--radius-xl);
   overflow: clip;
 }
@@ -507,7 +523,7 @@ html[data-surface="skeuo"] [data-part="shape"] {
   filter: drop-shadow(0 1px 1px var(--drop)) drop-shadow(0 7px 8px var(--drop));
 }
 
-html[data-surface="skeuo"] [data-slot="highlight-grid"] > [data-part="panel"] {
+html[data-surface="skeuo"] [data-slot="interactive-grid"] > [data-part="panel"] {
   border-radius: var(--radius-xl);
   overflow: clip;
 }
@@ -520,7 +536,7 @@ html[data-surface="flat"] [data-part="shape"] {
   filter: none;
 }
 
-html[data-surface="flat"] [data-slot="highlight-grid"] > [data-part="panel"] {
+html[data-surface="flat"] [data-slot="interactive-grid"] > [data-part="panel"] {
   border-radius: var(--radius-xl);
   overflow: clip;
 }
@@ -535,7 +551,7 @@ html[data-surface="material"] [data-part="shape"] {
   filter: drop-shadow(0 3px 6px var(--lift));
 }
 
-html[data-surface="material"] [data-slot="highlight-grid"] > [data-part="panel"] {
+html[data-surface="material"] [data-slot="interactive-grid"] > [data-part="panel"] {
   border-radius: var(--radius-xl);
   overflow: clip;
 }
@@ -579,4 +595,14 @@ html[data-surface="sketch"] [data-part="shape"] {
 
 html[data-surface="sketch"] :is([data-part="picture"], [data-part="action"], [data-part="well"]) {
   border-radius: var(--wobble);
+}
+
+/*
+ * A style gives controls a shadow of its own, which hides a focus ring drawn as a shadow.
+ * Here the same ring is an outline, so people who use a keyboard always see where they are.
+ */
+html[data-surface] [class*="focus-visible:ring-"]:focus-visible,
+html[data-surface] [class*="has-focus-visible:ring-"]:has(:focus-visible) {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
 }

@@ -1,0 +1,28 @@
+name: Improvement
+description: Make a component that already exists better.
+labels: [enhancement]
+body:
+  - type: input
+    id: item
+    attributes:
+      label: Which component?
+    validations:
+      required: true
+  - type: textarea
+    id: need
+    attributes:
+      label: What are you trying to do?
+      description: The problem matters more than the solution.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: How could it work?
+      description: A prop, an example or a picture from elsewhere.
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Would you like to build it?
+      options:
+        - label: Yes, I can open a pull request.

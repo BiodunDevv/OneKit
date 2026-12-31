@@ -109,8 +109,8 @@ void main(){at=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.)
 
 const fragment = `
 uniform sampler2D map;
-uniform float shape,radius,frost,edge,fade,sheen,seed,opacity,rim;
-uniform vec3 ink,from0,to0,from1,to1;
+uniform float shape,radius,frost,edge,fade,sheen,seed,opacity,rim,filled;
+uniform vec3 ink,blank,from0,to0,from1,to1;
 uniform vec2 swaps;
 varying vec2 at;
 float near(vec3 a,vec3 b){
@@ -138,6 +138,7 @@ void main(){
  }
  colour=mix(colour,to0,near(colour,from0)*swaps.x);
  colour=mix(colour,to1,near(colour,from1)*swaps.y);
+ colour=mix(blank,colour,filled);
  float line=1.-smoothstep(0.,.012,-d);
  colour=mix(colour,vec3(1.),sheen*(mask*.12+line*(.3+.7*smoothstep(.3,1.,at.y))));
  if(rim>0.)colour=mix(colour,ink,smoothstep(-rim-soft,-rim+soft,d));
@@ -226,9 +227,11 @@ function scene(options: Options, controls: Controls): StageBuild {
     };
     const load = (src: string) => loader.loadAsync(src).then(prepare);
     let live = controls.look();
-    const textures: Texture[] = live.sources.length
-      ? await Promise.all(live.sources.slice(0, options.count).map(load))
-      : swatches.map((swatch) => prepare(swatch.texture));
+    const empty = new kit.DataTexture(new Uint8Array([255, 255, 255, 255]), 1, 1);
+    empty.needsUpdate = true;
+    const textures: Texture[] = swatches.length
+      ? swatches.map((swatch) => prepare(swatch.texture))
+      : [empty];
 
     const world = new kit.Scene();
     world.add(new kit.AmbientLight(undefined, 1.8));
@@ -279,6 +282,7 @@ function scene(options: Options, controls: Controls): StageBuild {
     };
 
     const backs: { value: Color }[] = [];
+    const blanks: { value: Color }[] = [];
     const cards = Array.from({ length: options.count }, (_, index) => {
       const texture = textures[index % textures.length] as Texture;
       const image = texture.image as { width: number; height: number };
@@ -286,6 +290,8 @@ function scene(options: Options, controls: Controls): StageBuild {
       // Each card can carry its own shade of the first swapped colour.
       const back = { value: new kit.Color() };
       backs.push(back);
+      const blank = { value: new kit.Color() };
+      blanks.push(blank);
       const face = () =>
         new kit.ShaderMaterial({
           vertexShader: vertex,
@@ -303,6 +309,8 @@ function scene(options: Options, controls: Controls): StageBuild {
             seed: { value: seed },
             opacity: { value: 0 },
             rim: { value: 0 },
+            filled: { value: swatches.length ? 1 : 0 },
+            blank,
             ...colours,
             to0: back,
           },
@@ -335,7 +343,18 @@ function scene(options: Options, controls: Controls): StageBuild {
       holder.add(turned);
       world.add(holder);
       const source = index % Math.max(1, live.sources.length);
-      return { holder, body, hit, faces, wall: walls[index], slab, lift: 0, at: -1, source };
+      return {
+        holder,
+        body,
+        hit,
+        faces,
+        wall: walls[index],
+        slab,
+        lift: 0,
+        at: -1,
+        source,
+        seen: 0,
+      };
     });
 
     const hits: Mesh[] = cards.map((card) => card.hit);
@@ -456,7 +475,16 @@ function scene(options: Options, controls: Controls): StageBuild {
       view.wake();
     };
 
-    const stagger = Math.min(0.07, 1.6 / options.count);
+    const spot = new kit.Vector3();
+    const near = cards
+      .map((_, index) => ({
+        index,
+        away: read(index / options.count, spot).distanceTo(camera.position),
+      }))
+      .sort((a, b) => a.away - b.away)
+      .map(({ index }) => index);
+    const turn = new Map(near.map((index, place) => [index, place]));
+    const stagger = Math.min(0.04, 0.8 / options.count);
     let next = options.count;
     let gone = false;
     const show = (faces: ShaderMaterial[], texture: Texture) => {
@@ -475,7 +503,10 @@ function scene(options: Options, controls: Controls): StageBuild {
       show(faces, texture);
       old?.dispose();
       const card = cards.find((item) => item.faces === faces);
-      if (card) card.source = source;
+      if (card) {
+        card.source = source;
+        card.seen ||= 1;
+      }
       view.wake();
     };
 
@@ -495,6 +526,9 @@ function scene(options: Options, controls: Controls): StageBuild {
         const tint = tints.colours[index % Math.max(1, tints.colours.length)];
         if (tint) back.value.lerp(view.colour(tint), tints.amount);
       });
+      blanks.forEach((blank, index) => {
+        blank.value.copy(first ? (backs[index]?.value ?? blank.value) : view.colour(edge));
+      });
       for (const card of cards) {
         // Square walls would stick out past rounded corners.
         if (card.slab) card.slab.visible = !roundness;
@@ -511,6 +545,40 @@ function scene(options: Options, controls: Controls): StageBuild {
         texture.needsUpdate = true;
       }
       for (const wall of walls) wall.color.copy(view.colour(edge));
+    };
+
+    const landed: { texture: Texture; src: string; source: number }[] = [];
+    const place = () => {
+      const began = performance.now();
+      while (landed.length && performance.now() - began < 5) {
+        const { texture, src, source } = landed.shift() as (typeof landed)[number];
+        const waiting = cards.filter((card) => card.source === source && !card.seen);
+        if (!waiting.length || asked.sources[source] !== src) {
+          texture.dispose();
+          continue;
+        }
+        view.renderer.initTexture(texture);
+        for (const card of waiting) {
+          card.seen = 1;
+          show(card.faces, texture);
+        }
+      }
+    };
+    const fetchAll = async () => {
+      const queue = [...new Set(near.map((index) => cards[index]?.source ?? 0))];
+      const worker = async () => {
+        for (let source = queue.shift(); source !== undefined; source = queue.shift()) {
+          const src = live.sources[source];
+          if (gone || !src) return;
+          const texture = await load(src).catch(() => null);
+          if (!texture) continue;
+          await (texture.image as HTMLImageElement).decode?.().catch(() => {});
+          if (gone) return texture.dispose();
+          landed.push({ texture, src, source });
+          view.wake();
+        }
+      };
+      await Promise.all(Array.from({ length: 24 }, worker));
     };
 
     let asked = live;
@@ -544,6 +612,7 @@ function scene(options: Options, controls: Controls): StageBuild {
         const texture = fresh.get(next.sources[card.source % next.sources.length] ?? '');
         if (!texture) continue;
         old.add(card.faces[0]?.uniforms.map?.value as Texture);
+        card.seen ||= 1;
         show(card.faces, texture);
       }
       for (const texture of old) texture.dispose();
@@ -551,6 +620,8 @@ function scene(options: Options, controls: Controls): StageBuild {
       paint();
       view.wake();
     };
+
+    if (live.sources.length) void fetchAll();
 
     return {
       scene: world,
@@ -571,6 +642,7 @@ function scene(options: Options, controls: Controls): StageBuild {
       paint,
       frame(delta) {
         void refresh();
+        place();
         clock += delta;
         const settings = options.hover;
         let over = -1;
@@ -604,14 +676,18 @@ function scene(options: Options, controls: Controls): StageBuild {
         }
         let settling = Math.abs(sway - acrossTo) + Math.abs(rise - upTo) > 0.002;
         cards.forEach((card, index) => {
-          const delay = (options.count - 1 - index) * stagger;
+          const delay = (turn.get(index) ?? 0) * stagger;
           const t =
-            view.still || !options.intro ? 1 : Math.max(0, Math.min(1, (clock - delay) / 1.1));
+            view.still || !options.intro ? 1 : Math.max(0, Math.min(1, (clock - delay) / 0.7));
           if (t < 1) settling = true;
           const shown = 1 - (1 - t) ** 3;
-          for (const face of card.faces) {
-            const uniform = face.uniforms.opacity;
-            if (uniform) uniform.value = shown;
+          if (card.seen && card.seen < 2) {
+            card.seen = view.still ? 2 : Math.min(2, card.seen + delta * 3.5);
+            settling = true;
+          }
+          for (const { uniforms } of card.faces) {
+            if (uniforms.opacity) uniforms.opacity.value = shown;
+            if (uniforms.filled && card.seen) uniforms.filled.value = card.seen - 1;
           }
           if (card.wall) card.wall.opacity = shown;
           const progress = wrap(phase + index / options.count);
@@ -627,10 +703,12 @@ function scene(options: Options, controls: Controls): StageBuild {
           if (Math.abs(card.lift - lift) > 0.001) settling = true;
           card.body.position.y = card.lift / options.cardSize;
         });
-        return Boolean(playing || held || velocity || boost || settling);
+        return Boolean(playing || held || velocity || boost || settling || landed.length);
       },
       dispose() {
         gone = true;
+        empty.dispose();
+        for (const { texture } of landed) texture.dispose();
         host.removeEventListener('pointerdown', down);
         host.removeEventListener('pointermove', move);
         host.removeEventListener('pointerup', up);

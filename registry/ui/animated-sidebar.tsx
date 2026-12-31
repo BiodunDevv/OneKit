@@ -16,7 +16,7 @@ import {
 import { cn } from '@/lib/utils';
 import { SPRING_LAYOUT } from '@/registry/lib/ease';
 import { useMessages } from '@/registry/lib/i18n';
-import { SharedLayoutBg } from '@/registry/ui/shared-layout-bg';
+import { HoverHighlight } from '@/registry/ui/hover-highlight';
 import {
   AnimatedSidebarContext,
   type AnimatedSidebarMessages,
@@ -118,7 +118,7 @@ export function AnimatedSidebarProvider({
   useEffect(() => {
     const handleShortcut = (event: KeyboardEvent) => {
       if (
-        event.key.toLowerCase() === SIDEBAR_KEYBOARD_SHORTCUT &&
+        event.key?.toLowerCase() === SIDEBAR_KEYBOARD_SHORTCUT &&
         (event.metaKey || event.ctrlKey)
       ) {
         event.preventDefault();
@@ -435,8 +435,8 @@ export const AnimatedSidebarGroupLabel = forwardRef<HTMLDivElement, HTMLAttribut
         aria-hidden={collapsed}
         data-slot="sidebar-group-label"
         className={cn(
-          'mb-1 h-7 overflow-hidden px-2 text-[11px] font-medium uppercase tracking-[0.14em] text-muted-foreground transition-opacity',
-          collapsed ? 'opacity-0' : 'opacity-100',
+          'mb-1 h-7 overflow-hidden px-2 text-[11px] font-medium uppercase tracking-[0.14em] text-muted-foreground transition-[height,margin,background-color] duration-200 motion-reduce:transition-none',
+          collapsed && 'mx-2 mb-2.5 h-px select-none bg-border text-transparent',
           className,
         )}
       >
@@ -471,7 +471,7 @@ export const AnimatedSidebarMenu = forwardRef<HTMLUListElement, AnimatedSidebarM
     forwardedRef,
   ) {
     return (
-      <SharedLayoutBg
+      <HoverHighlight
         {...props}
         ref={forwardedRef as React.Ref<HTMLElement>}
         as="ul"
@@ -482,7 +482,7 @@ export const AnimatedSidebarMenu = forwardRef<HTMLUListElement, AnimatedSidebarM
         className={cn('flex w-full min-w-0 list-none flex-col gap-0.5', className)}
       >
         {children}
-      </SharedLayoutBg>
+      </HoverHighlight>
     );
   },
 );

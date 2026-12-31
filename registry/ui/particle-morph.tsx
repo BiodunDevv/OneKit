@@ -375,7 +375,7 @@ export function ParticleMorph({
     const observer = new MutationObserver(render);
     observer.observe(document.documentElement, {
       attributes: true,
-      attributeFilter: ['class', 'style', 'data-theme'],
+      attributeFilter: ['class', 'style', 'data-theme', 'data-preset', 'data-surface'],
     });
     const onEnd = (event: TransitionEvent) => {
       const canvas = canvasRef.current;

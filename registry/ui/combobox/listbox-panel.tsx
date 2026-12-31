@@ -41,7 +41,7 @@ export function ListboxPanel({
   avoidCollisions = true,
   className,
 }: ListboxPanelPlacement & {
-  name: 'combobox' | 'multi-select';
+  name: string;
   open: boolean;
   reduce: boolean;
   triggerRef: RefObject<HTMLDivElement | null>;
@@ -131,7 +131,7 @@ export function ListboxPanel({
         } as CSSProperties
       }
       className={cn(
-        'fixed z-[9999] w-(--listbox-trigger-width) overflow-hidden rounded-2xl border border-border bg-background text-popover-foreground outline-none will-change-[clip-path,transform]',
+        'fixed z-[var(--floating-layer,9999)] w-(--listbox-trigger-width) overflow-hidden rounded-2xl border border-border bg-background text-popover-foreground outline-none will-change-[clip-path,transform]',
         className,
       )}
     >

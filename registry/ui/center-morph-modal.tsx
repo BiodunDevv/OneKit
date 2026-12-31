@@ -12,6 +12,7 @@ import {
   useContext,
   useEffect,
   useId,
+  useLayoutEffect,
   useMemo,
   useRef,
   useState,
@@ -152,6 +153,7 @@ export interface CenterMorphModalContentProps {
   dismissible?: boolean;
   closeOnBackdrop?: boolean;
   placement?: 'center' | 'bottom-left';
+  opening?: 'unfold' | 'grow';
   showCloseButton?: boolean;
   closeButtonLabel?: string;
   className?: string;
@@ -171,6 +173,10 @@ const CENTER_FOLD_TRANSITION = {
   ease: CENTER_UNFOLD_EASE,
 } as const;
 
+const GROW_OPEN = { duration: 0.4, ease: [0.34, 1.25, 0.64, 1] } as const;
+const GROW_CLOSE = { duration: 0.28, ease: [0.22, 1, 0.36, 1] } as const;
+const GROW_SCALE = 0.4;
+
 export function CenterMorphModalContent({
   children,
   ariaLabel,
@@ -178,6 +184,7 @@ export function CenterMorphModalContent({
   dismissible = true,
   closeOnBackdrop = true,
   placement = 'center',
+  opening = 'unfold',
   showCloseButton = true,
   closeButtonLabel,
   className,
@@ -192,6 +199,9 @@ export function CenterMorphModalContent({
   const reduce = useReducedMotion() ?? false;
   const [mounted, setMounted] = useState(false);
   const panelRef = useRef<HTMLDivElement>(null);
+  const grow = opening === 'grow' && !reduce;
+  const slide = placement === 'center' ? { y: 24 } : { x: -40 };
+  const away = { opacity: 0, scale: 0.97, filter: 'blur(2px)', ...slide };
 
   useEffect(() => setMounted(true), []);
 
@@ -201,6 +211,21 @@ export function CenterMorphModalContent({
     onEscape: dismissible ? close : undefined,
   });
   useScrollLock(open);
+
+  useLayoutEffect(() => {
+    const panel = panelRef.current;
+    if (!grow || !open || !mounted || !panel) return;
+    const opener = document.activeElement;
+    if (placement !== 'center' || !opener || opener === document.body) {
+      panel.style.transformOrigin = placement === 'center' ? '50% 50%' : '0% 100%';
+      return;
+    }
+    const box = panel.getBoundingClientRect();
+    const from = opener.getBoundingClientRect();
+    const left = box.left + box.width / 2 - panel.offsetWidth / 2;
+    const top = box.top + box.height / 2 - panel.offsetHeight / 2;
+    panel.style.transformOrigin = `${from.left + from.width / 2 - left}px ${from.top + from.height / 2 - top}px`;
+  }, [grow, open, mounted, placement]);
 
   if (!mounted) return null;
 
@@ -259,34 +284,53 @@ export function CenterMorphModalContent({
                     initial={
                       reduce
                         ? { opacity: 0, clipPath: CENTER_OPEN_CLIP }
-                        : { opacity: 1, clipPath: CENTER_FOLDED_CLIP }
+                        : grow
+                          ? { opacity: 0, scale: GROW_SCALE }
+                          : { opacity: 1, clipPath: CENTER_FOLDED_CLIP }
                     }
-                    animate={{
-                      opacity: 1,
-                      clipPath: CENTER_OPEN_CLIP,
-                    }}
+                    animate={
+                      grow ? { opacity: 1, scale: 1 } : { opacity: 1, clipPath: CENTER_OPEN_CLIP }
+                    }
                     exit={
                       reduce
                         ? {
                             opacity: 0,
                             clipPath: CENTER_OPEN_CLIP,
                           }
-                        : {
-                            opacity: 1,
-                            clipPath: CENTER_FOLDED_CLIP,
-                            transition: CENTER_FOLD_TRANSITION,
-                          }
+                        : grow
+                          ? { opacity: 0, scale: GROW_SCALE, transition: GROW_CLOSE }
+                          : {
+                              opacity: 1,
+                              clipPath: CENTER_FOLDED_CLIP,
+                              transition: CENTER_FOLD_TRANSITION,
+                            }
                     }
                     {...gate}
                     transition={
-                      reduce ? { duration: 0.14, ease: EASE_OUT } : CENTER_UNFOLD_TRANSITION
+                      reduce
+                        ? { duration: 0.14, ease: EASE_OUT }
+                        : grow
+                          ? { ...GROW_OPEN, opacity: { duration: 0.18 } }
+                          : CENTER_UNFOLD_TRANSITION
                     }
                     className={cn(
-                      'pointer-events-auto relative w-full max-w-[26rem] origin-center overflow-hidden rounded-2xl border border-border bg-background will-change-[clip-path]',
+                      'pointer-events-auto relative w-full max-w-[26rem] overflow-hidden rounded-2xl border border-border bg-background',
+                      grow ? 'will-change-transform' : 'origin-center will-change-[clip-path]',
                       className,
                     )}
                   >
-                    {children}
+                    {grow ? (
+                      <motion.div
+                        initial={away}
+                        animate={{ opacity: 1, x: 0, y: 0, scale: 1, filter: 'blur(0px)' }}
+                        exit={away}
+                        transition={{ ...GROW_CLOSE, duration: 0.4, opacity: { duration: 0.22 } }}
+                      >
+                        {children}
+                      </motion.div>
+                    ) : (
+                      children
+                    )}
 
                     {showCloseButton ? (
                       <motion.button

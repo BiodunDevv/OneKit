@@ -254,7 +254,7 @@ export function GlassBadge({
   return (
     <span
       data-glass-host=""
-      className={`pointer-events-none inline-flex h-[22px] w-16 items-center overflow-visible rounded-full bg-(--glass-accent,var(--info)) text-xs leading-none font-semibold tracking-[-0.01em] [:where(&)]:text-(--glass-light,white) ${className}`}
+      className={`pointer-events-none inline-flex h-[22px] w-16 items-center overflow-visible rounded-full bg-(--glass-accent,var(--info)) text-xs leading-none font-semibold tracking-[-0.01em] [:where(&)]:text-(--glass-light,var(--info-foreground)) ${className}`}
     >
       <GlassStyles />
       <canvas

@@ -469,7 +469,7 @@ function MorphPopoverSurface({
       // A drop-shadow follows the clipped surface; box-shadow would be cut
       // off by its own clip. Caller surface classes retain their old target.
       className={cn(
-        'fixed z-[9999]',
+        'fixed z-[var(--floating-layer,9999)]',
         shadow && '[filter:drop-shadow(0_10px_18px_rgba(0,0,0,0.14))]',
       )}
     >

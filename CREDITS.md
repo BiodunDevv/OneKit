@@ -26,8 +26,8 @@ The 3D art in `apps/www/public/art/` is from the Metallic style on
 The two React Native page pictures in `apps/www/public/art/native/` are from the
 3D Casual Life style. It is site artwork, not part of any component.
 
-The five pictures in `apps/www/public/art/empty/`, for lists with nothing in them,
-are from the 3D Fluency style on
+The seven pictures in `apps/www/public/art/empty/`, for lists with nothing in them
+and the small 3D icons, are from the 3D Fluency style on
 [Icons8 Illustrations](https://icons8.com/illustrations), resized.
 
 The three pictures in `apps/www/public/kit/` (browser window, phone screen and
@@ -93,7 +93,7 @@ The iPhone frame is adapted from [Magic UI](https://magicui.design) (MIT).
 
 ## beUI motion components
 
-- Message, Message bubble, Message scroller, Prompt input, Center morph modal, Adaptive stepper, Arc picker, Color picker, Date range picker, Animated sidebar, Bounce sidebar, Breadcrumb, File tree, Preview rail, Context menu, Toast stack, Aspect ratio, Bookshelf, Marquee, Pull to refresh, Shared highlight, Timeline, Volvelle, Particle morph, Split flap, Wave reveal and their helpers in `registry/` are copied from
+- Message, Message bubble, Message scroller, Prompt input, Center morph modal, Adaptive stepper, Arc picker, Color picker, Date range picker, Animated sidebar, Bounce sidebar, Breadcrumb, File tree, Preview rail, Context menu, Toast stack, Aspect ratio, Bookshelf, Marquee, Pull to refresh, Shared highlight, Timeline, DialMenu, Particle morph, Split flap, Wave reveal and their helpers in `registry/` are copied from
   [beUI](https://github.com/starc007/ui-components) (MIT, Saurabh Chauhan) with
   import paths and colours changed. Their demos are the examples.
 
@@ -144,6 +144,15 @@ The iPhone frame is adapted from [Magic UI](https://magicui.design) (MIT).
   Calvo): strict types, theme colours and our own tooltip. Flex reel uses Motion
   in place of GSAP.
 
+- Knob, Notched option, Ripple logo, Shape pile, Particle sculpture, Cloth
+  shirt, Card pocket, Caffeine chart, Orb face, Agent avatar, Meadow text,
+  Holographic pass, Swinging badge and Parcel stack are adapted from SmoothUI
+  (MIT, Eduardo Calvo): new names, theme colours, our own artwork and words,
+  and a still view for reduced motion where 3D is used.
+- Swinging badge and Parcel stack use [Rapier](https://rapier.rs)
+  (`@dimforge/rapier3d-compat`, Apache-2.0, Dimforge) for physics. It is
+  installed as a package, not copied.
+
 ## Liquid Glass
 
 - The Liquid glass pieces in `registry/ui/liquid-glass` are adapted from
@@ -176,6 +185,27 @@ The iPhone frame is adapted from [Magic UI](https://magicui.design) (MIT).
 
 The web, mobile and Node pictures on the installation page are from
 [Icons8](https://icons8.com/illustrations) (free licence, used with a link).
+
+## Cult UI
+
+- Ideas for the kanban board, the dithering, colour panels, heatmap, liquid metal and radial
+  gradient heroes, the live and launch globes, the circuit board, the slim keyboard, the
+  desktop display and the squiggle arrow:
+  [Cult UI](https://github.com/nolly-studio/cult-ui) (MIT, Jordan Gilliam). The code and
+  shaders are written for OneKit and use none of its packages.
+
+## Everyday parts, sidebars and sign in
+
+- Ideas for the calendar, date picker, searchable select, data table, form, sidebars, settings
+  dialog and Auth: [shadcn/ui](https://github.com/shadcn-ui/ui) and its blocks (MIT, shadcn).
+  The code is written for OneKit.
+- These libraries are installed beside the pieces that need them, each with its own licence:
+  [TanStack Table](https://github.com/TanStack/table) (MIT, Tanner Linsley) for the data table,
+  [React Day Picker](https://github.com/gpbl/react-day-picker) (MIT, Giampaolo Bellavite) for the
+  calendar, [React Hook Form](https://github.com/react-hook-form/react-hook-form) (MIT, Bill Luo)
+  for forms, [libphonenumber-js](https://gitlab.com/catamphetamine/libphonenumber-js) (MIT,
+  catamphetamine, with number data from Google's libphonenumber, Apache-2.0) for phone numbers,
+  and [Tiptap](https://github.com/ueberdosis/tiptap) (MIT, Tiptap GmbH) for the text editor.
 
 ## 3D kit
 

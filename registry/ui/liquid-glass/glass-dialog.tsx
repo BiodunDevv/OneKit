@@ -90,7 +90,7 @@ const ACTION =
 const LOOK = {
   quiet: 'bg-current/10 hover:bg-current/15',
   solid:
-    'bg-(--glass-accent,var(--info)) text-(--glass-light,white) hover:brightness-95 group-data-[glass-tone=dark]/glass:bg-(--glass-accent,var(--info)) group-data-[glass-tone=dark]/glass:hover:brightness-110',
+    'bg-(--glass-accent,var(--info)) text-(--glass-light,var(--info-foreground)) hover:brightness-95 group-data-[glass-tone=dark]/glass:bg-(--glass-accent,var(--info)) group-data-[glass-tone=dark]/glass:hover:brightness-110',
   destructive:
     'bg-(--glass-ink,black)/10 text-destructive hover:bg-(--glass-ink,black)/15 group-data-[glass-tone=dark]/glass:bg-(--glass-light,white)/10 group-data-[glass-tone=dark]/glass:text-destructive group-data-[glass-tone=dark]/glass:hover:bg-(--glass-light,white)/15',
 };

@@ -434,7 +434,7 @@ export function FeedbackWidget({
                             value={email}
                             onChange={(e) => setEmail(e.target.value)}
                             disabled={busy}
-                            className="h-10 w-full rounded-full bg-border/60 px-4 text-base text-foreground outline-none placeholder:text-muted-foreground/60 focus-visible:outline-2 focus-visible:outline-ring md:text-sm"
+                            className="h-10 w-full rounded-full bg-border/60 px-4 text-base text-foreground outline-none placeholder:text-muted-foreground/60 focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-ring md:text-sm"
                           />
                           {wrong ? (
                             <p id={emailErrorId} className="px-4 pt-1 text-destructive text-xs">

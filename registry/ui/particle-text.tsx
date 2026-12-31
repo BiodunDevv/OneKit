@@ -28,6 +28,8 @@ export function ParticleText({ text, gap = 5, className, ...props }: ParticleTex
     let width = 0;
     let height = 0;
 
+    let before = 0;
+
     function paint() {
       if (!context) return;
       context.clearRect(0, 0, width, height);
@@ -43,25 +45,29 @@ export function ParticleText({ text, gap = 5, className, ...props }: ParticleTex
       }
     }
 
-    function step() {
+    function step(now: number) {
+      const pace = before ? Math.min(2.5, (now - before) / (1000 / 60)) : 1;
+      const drag = 0.82 ** pace;
+      before = now;
       let moving = false;
       for (const dot of dots) {
         const dx = dot.x - pointer.x;
         const dy = dot.y - pointer.y;
         const distance = Math.hypot(dx, dy) || 1;
         if (distance < 60) {
-          const push = ((60 - distance) / 60) * 3;
+          const push = ((60 - distance) / 60) * 3 * pace;
           dot.vx += (dx / distance) * push;
           dot.vy += (dy / distance) * push;
         }
-        dot.vx = (dot.vx + (dot.hx - dot.x) * 0.06) * 0.82;
-        dot.vy = (dot.vy + (dot.hy - dot.y) * 0.06) * 0.82;
-        dot.x += dot.vx;
-        dot.y += dot.vy;
+        dot.vx = (dot.vx + (dot.hx - dot.x) * 0.06 * pace) * drag;
+        dot.vy = (dot.vy + (dot.hy - dot.y) * 0.06 * pace) * drag;
+        dot.x += dot.vx * pace;
+        dot.y += dot.vy * pace;
         if (Math.abs(dot.vx) + Math.abs(dot.vy) > 0.05) moving = true;
       }
       paint();
       frame = moving ? requestAnimationFrame(step) : 0;
+      if (!moving) before = 0;
     }
 
     function colours() {

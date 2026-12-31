@@ -89,7 +89,7 @@ export function SearchBar({
             onClick={() => setOpen(true)}
             transition={morph}
             style={{ borderRadius: 16 }}
-            className="inline-flex h-8 w-8 items-center justify-center rounded-full text-muted-foreground outline-none transition-colors hover:bg-muted hover:text-foreground"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-full text-muted-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring transition-colors hover:bg-muted hover:text-foreground"
           >
             <Search className="h-4 w-4" />
           </motion.button>
@@ -154,7 +154,7 @@ export function SearchBar({
                         submit(term);
                       }}
                       className={cn(
-                        'flex h-8 w-full items-center gap-2.5 rounded-full px-2 text-left text-sm text-muted-foreground outline-none transition-colors',
+                        'flex h-8 w-full items-center gap-2.5 rounded-full px-2 text-left text-sm text-muted-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring transition-colors',
                         armed && 'hover:bg-muted hover:text-foreground',
                       )}
                     >

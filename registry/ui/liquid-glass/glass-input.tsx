@@ -196,7 +196,7 @@ export function GlassInput({
       ref={host}
       data-glass-host=""
       style={{ height: s.h, paddingLeft: s.pad, paddingRight: s.pad }}
-      className={`group/glass relative inline-flex shrink-0 cursor-text items-center gap-2 rounded-full has-[input:disabled]:cursor-not-allowed has-[input:disabled]:opacity-40 ${s.text} ${s.icon} ${width} ${fallback[material]} ${className}`}
+      className={`group/glass relative inline-flex shrink-0 cursor-text items-center gap-2 rounded-full has-[input:focus-visible]:outline-2 has-[input:focus-visible]:outline-ring has-[input:focus-visible]:outline-offset-2 has-[input:disabled]:cursor-not-allowed has-[input:disabled]:opacity-40 ${s.text} ${s.icon} ${width} ${fallback[material]} ${className}`}
     >
       <GlassLayer
         material={material}

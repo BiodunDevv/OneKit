@@ -254,7 +254,7 @@ export function PromptInput({
     <form
       onSubmit={submit}
       className={cn(
-        'relative w-full rounded-3xl border border-input bg-card p-2 shadow-sm transition-colors focus-within:border-foreground/25',
+        'relative w-full rounded-3xl border border-input bg-card p-2 shadow-sm transition-colors focus-within:border-foreground/25 has-[textarea:focus-visible]:outline-2 has-[textarea:focus-visible]:outline-ring',
         disabled && 'opacity-60',
         className,
       )}

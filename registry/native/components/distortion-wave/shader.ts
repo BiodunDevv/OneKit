@@ -553,7 +553,7 @@ half4 main(vec2 pos) {
 
 export const WAVE_EFFECT = (() => {
   const effect = Skia.RuntimeEffect.Make(SKSL);
-  if (!effect) throw new Error('distortion-waves: the wave shader did not compile');
+  if (!effect) throw new Error('distortion-wave: the wave shader did not compile');
   return effect;
 })();
 

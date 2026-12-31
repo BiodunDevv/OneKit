@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Ask for a component
+    url: https://onekitui.com/docs/requests
+    about: Ask for something new, or vote for what others asked for.
+  - name: Read the docs
+    url: https://onekitui.com/docs
+    about: How to install, theme and use OneKit.
+  - name: Report a security problem
+    url: https://github.com/BiodunDevv/OneKit/security
+    about: Please keep it private until there is a fix.

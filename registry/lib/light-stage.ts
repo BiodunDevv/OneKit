@@ -34,6 +34,7 @@ uniform float grain;
 uniform float reverse;
 uniform vec3 brandRGB;
 uniform vec3 successRGB;
+uniform vec3 paperRGB;
 out vec4 pixel;
 float sat(float v){return clamp(v,0.,1.);}
 float hash(vec2 p){
@@ -117,6 +118,7 @@ function createStage(
     detail: uniform('detail'),
     grain: uniform('grain'),
     origin: uniform('originPoint'),
+    paper: uniform('paperRGB'),
     pointer: uniform('pointer'),
     reverse: uniform('reverse'),
     size: uniform('size'),
@@ -131,7 +133,7 @@ function createStage(
   let last = 0;
   let elapsed = 0;
   let current = initial.amount;
-  const swatch = u.brand || u.success ? document.createElement('canvas') : undefined;
+  const swatch = u.brand || u.success || u.paper ? document.createElement('canvas') : undefined;
   if (swatch) {
     swatch.width = 1;
     swatch.height = 1;
@@ -145,6 +147,7 @@ function createStage(
     for (const [location, token] of [
       [u.brand, '--color-ember-via'],
       [u.success, '--color-success'],
+      [u.paper, '--card'],
     ] as const) {
       if (location) {
         swatchContext.fillStyle = style.getPropertyValue(token).trim() || style.color;
@@ -276,7 +279,7 @@ function createStage(
       })
     : undefined;
   theme?.observe(document.documentElement, {
-    attributeFilter: ['class', 'data-theme', 'style'],
+    attributeFilter: ['class', 'data-theme', 'style', 'data-preset', 'data-surface'],
   });
   viewport.observe(canvas);
   bounds.observe(canvas);

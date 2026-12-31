@@ -53,6 +53,7 @@ export function FlipText({
           line-height: 1.2em;
           vertical-align: middle;
           transform-style: preserve-3d;
+          will-change: transform;
           animation: ok-flip var(--flip-duration, 2.2s) var(--flip-delay, 0s) var(--flip-iteration, infinite) ease;
         }
         .flip-char::before, .flip-char::after {
@@ -68,6 +69,7 @@ export function FlipText({
           align-items: center;
           justify-content: center;
           backface-visibility: hidden;
+          will-change: opacity;
           animation: ok-flip-fade var(--flip-duration, 2.2s) var(--flip-delay, 0s) var(--flip-iteration, infinite) ease;
         }
         .flip-char::after { transform: translate(-50%, -50%) translateZ(0.6em); }

@@ -552,7 +552,7 @@ export function SelectContent({ className, children }: SelectContentProps) {
         } as MotionStyle
       }
       className={cn(
-        'fixed z-[100] flex w-(--select-trigger-width) max-w-[calc(100vw-16px)] flex-col overflow-hidden border border-border bg-background shadow-[0_8px_24px_-8px_rgb(0_0_0/0.16)]',
+        'fixed z-[var(--floating-layer,100)] flex w-(--select-trigger-width) max-w-[calc(100vw-16px)] flex-col overflow-hidden border border-border bg-background shadow-[0_8px_24px_-8px_rgb(0_0_0/0.16)]',
         className,
       )}
     >

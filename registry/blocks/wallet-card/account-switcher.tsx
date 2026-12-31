@@ -125,7 +125,10 @@ export function AccountSwitcher({
             <button
               type="button"
               onClick={() => setOpen(false)}
-              className={cn(HEAD, 'w-full outline-none')}
+              className={cn(
+                HEAD,
+                'w-full outline-none focus-visible:ring-2 focus-visible:ring-ring',
+              )}
             >
               {activeAccount ? <AccountAvatar account={activeAccount} /> : null}
               <motion.span
@@ -174,7 +177,7 @@ export function AccountSwitcher({
                         onSelect(account.id);
                         setOpen(false);
                       }}
-                      className="flex min-w-0 flex-1 items-center gap-2.5 rounded-full px-2 py-2 text-left outline-none"
+                      className="flex min-w-0 flex-1 items-center gap-2.5 rounded-full px-2 py-2 text-left outline-none focus-visible:ring-2 focus-visible:ring-ring"
                     >
                       <AccountAvatar account={account} />
                       <span className="flex min-w-0 flex-1 flex-col">

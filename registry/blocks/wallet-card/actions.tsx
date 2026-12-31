@@ -49,7 +49,7 @@ export function WalletActions({
           onClick={onClick}
           whileTap={reduce ? undefined : { scale: 0.94 }}
           transition={SPRING_PRESS}
-          className="flex flex-1 flex-col items-center gap-2 outline-none"
+          className="flex flex-1 flex-col items-center gap-2 rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
           <span className="flex h-12 w-12 items-center justify-center rounded-full bg-muted text-foreground">
             <Icon className="h-5 w-5" />

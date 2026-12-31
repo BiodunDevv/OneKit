@@ -139,7 +139,7 @@
       "type": "registry:ui",
       "title": "Metallic button",
       "description": "A button with a drifting chrome rim and a reflection on hover.",
-      "dependencies": ["motion"],
+      "dependencies": ["motion", "radix-ui"],
       "registryDependencies": ["@onekit/theme", "@onekit/utils", "@onekit/licenses"],
       "files": [
         {
@@ -846,9 +846,9 @@
       ]
     },
     {
-      "name": "liquid-action-menu",
+      "name": "floating-actions",
       "type": "registry:ui",
-      "title": "Liquid action menu",
+      "title": "Floating actions",
       "description": "Actions that bud off like drops.",
       "dependencies": ["lucide-react", "motion"],
       "registryDependencies": [
@@ -862,7 +862,7 @@
       ],
       "files": [
         {
-          "path": "registry/ui/liquid-action-menu.tsx",
+          "path": "registry/ui/floating-actions.tsx",
           "type": "registry:ui"
         }
       ]
@@ -979,7 +979,7 @@
       ]
     },
     {
-      "name": "password-reveal",
+      "name": "password-field",
       "type": "registry:ui",
       "title": "Password field",
       "description": "Shows text letter by letter.",
@@ -994,7 +994,7 @@
       ],
       "files": [
         {
-          "path": "registry/ui/password-reveal.tsx",
+          "path": "registry/ui/password-field.tsx",
           "type": "registry:ui"
         }
       ]
@@ -4475,10 +4475,10 @@
       "registryDependencies": ["@onekit/licenses"]
     },
     {
-      "name": "iphone",
+      "name": "iphone-17-pro",
       "type": "registry:ui",
-      "title": "iPhone",
-      "description": "A responsive iPhone frame for screenshots, videos and live content.",
+      "title": "iPhone 17 Pro",
+      "description": "A phone frame for your screens.",
       "registryDependencies": [
         "@onekit/theme",
         "@onekit/utils",
@@ -4491,7 +4491,7 @@
           "type": "registry:ui"
         },
         {
-          "path": "registry/ui/iphone.tsx",
+          "path": "registry/ui/iphone-17-pro.tsx",
           "type": "registry:ui"
         }
       ]
@@ -4940,7 +4940,7 @@
       ]
     },
     {
-      "name": "slide-action-button",
+      "name": "slide-button",
       "type": "registry:ui",
       "title": "Slide button",
       "description": "Slide to confirm an action.",
@@ -4955,7 +4955,7 @@
       ],
       "files": [
         {
-          "path": "registry/ui/slide-action-button.tsx",
+          "path": "registry/ui/slide-button.tsx",
           "type": "registry:ui"
         }
       ]
@@ -5299,31 +5299,9 @@
       ]
     },
     {
-      "name": "sign-in",
-      "type": "registry:block",
-      "title": "Sign in",
-      "description": "Email, password or an email link.",
-      "registryDependencies": [
-        "@onekit/theme",
-        "@onekit/utils",
-        "@onekit/button",
-        "@onekit/input",
-        "@onekit/password-reveal",
-        "@onekit/licenses"
-      ],
-      "files": [
-        {
-          "path": "registry/blocks/sign-in.tsx",
-          "type": "registry:block",
-          "target": "components/blocks/sign-in.tsx"
-        }
-      ],
-      "dependencies": ["lucide-react"]
-    },
-    {
       "name": "pricing",
       "type": "registry:block",
-      "title": "Pricing",
+      "title": "Pricing plans",
       "description": "Three plans with monthly and yearly prices.",
       "dependencies": ["lucide-react"],
       "registryDependencies": [
@@ -5349,7 +5327,7 @@
     {
       "name": "settings",
       "type": "registry:block",
-      "title": "Settings panel",
+      "title": "Settings",
       "description": "Switches with one clear save.",
       "registryDependencies": [
         "@onekit/theme",
@@ -5394,42 +5372,42 @@
       ]
     },
     {
-      "name": "melt-text",
+      "name": "morphing-text",
       "type": "registry:ui",
-      "title": "Melt text",
+      "title": "Morphing text",
       "description": "One word flows into the next.",
       "dependencies": ["motion"],
       "registryDependencies": ["@onekit/theme", "@onekit/utils", "@onekit/licenses"],
       "files": [
         {
-          "path": "registry/ui/melt-text.tsx",
+          "path": "registry/ui/morphing-text.tsx",
           "type": "registry:ui"
         }
       ]
     },
     {
-      "name": "swell-text",
+      "name": "hover-weight-text",
       "type": "registry:ui",
-      "title": "Swell text",
+      "title": "Hover weight text",
       "description": "Letters grow heavier under the pointer.",
       "registryDependencies": ["@onekit/theme", "@onekit/utils", "@onekit/licenses"],
       "files": [
         {
-          "path": "registry/ui/swell-text.tsx",
+          "path": "registry/ui/hover-weight-text.tsx",
           "type": "registry:ui"
         }
       ]
     },
     {
-      "name": "ink-mark",
+      "name": "hand-drawn-marks",
       "type": "registry:ui",
-      "title": "Ink mark",
-      "description": "Hand-drawn marks that follow your theme.",
+      "title": "Hand-drawn marks",
+      "description": "Circles, lines and highlights that draw themselves.",
       "dependencies": ["motion"],
       "registryDependencies": ["@onekit/theme", "@onekit/utils", "@onekit/licenses"],
       "files": [
         {
-          "path": "registry/ui/ink-mark.tsx",
+          "path": "registry/ui/hand-drawn-marks.tsx",
           "type": "registry:ui"
         }
       ]
@@ -5449,69 +5427,69 @@
       ]
     },
     {
-      "name": "seal",
+      "name": "circular-text",
       "type": "registry:ui",
-      "title": "Seal",
+      "title": "Circular text",
       "description": "Words turning around your logo.",
       "registryDependencies": ["@onekit/theme", "@onekit/utils", "@onekit/licenses"],
       "files": [
         {
-          "path": "registry/ui/seal.tsx",
+          "path": "registry/ui/circular-text.tsx",
           "type": "registry:ui"
         }
       ]
     },
     {
-      "name": "beam-hub",
+      "name": "integration-hub",
       "type": "registry:ui",
-      "title": "Beam hub",
-      "description": "Light runs through your logo from one side to the other.",
+      "title": "Integration hub",
+      "description": "Light runs between your logo and your tools.",
       "dependencies": ["motion"],
       "registryDependencies": ["@onekit/theme", "@onekit/utils", "@onekit/licenses"],
       "files": [
         {
-          "path": "registry/ui/beam-hub.tsx",
+          "path": "registry/ui/integration-hub.tsx",
           "type": "registry:ui"
         }
       ]
     },
     {
-      "name": "live-pointer",
+      "name": "multiplayer-cursor",
       "type": "registry:ui",
-      "title": "Live pointer",
+      "title": "Multiplayer cursor",
       "description": "A pointer with a name tag, for shared spaces.",
       "dependencies": ["motion"],
       "registryDependencies": ["@onekit/theme", "@onekit/utils", "@onekit/licenses"],
       "files": [
         {
-          "path": "registry/ui/live-pointer.tsx",
+          "path": "registry/ui/multiplayer-cursor.tsx",
           "type": "registry:ui"
         }
       ]
     },
     {
-      "name": "glide-cursor",
+      "name": "smooth-cursor",
       "type": "registry:ui",
-      "title": "Glide cursor",
+      "title": "Smooth cursor",
       "description": "A cursor that leans the way you move.",
       "dependencies": ["motion"],
       "registryDependencies": ["@onekit/theme", "@onekit/utils", "@onekit/licenses"],
       "files": [
         {
-          "path": "registry/ui/glide-cursor.tsx",
+          "path": "registry/ui/smooth-cursor.tsx",
           "type": "registry:ui"
         }
       ]
     },
     {
-      "name": "android",
+      "name": "galaxy-s24-ultra",
       "type": "registry:ui",
-      "title": "Android",
-      "description": "A square-cornered Android phone with a pen.",
+      "title": "Galaxy S24 Ultra",
+      "description": "A square-cornered phone with its pen.",
       "registryDependencies": ["@onekit/theme", "@onekit/utils", "@onekit/licenses"],
       "files": [
         {
-          "path": "registry/ui/android.tsx",
+          "path": "registry/ui/galaxy-s24-ultra.tsx",
           "type": "registry:ui"
         }
       ]
@@ -5530,22 +5508,22 @@
       ]
     },
     {
-      "name": "globe",
+      "name": "city-globe",
       "type": "registry:block",
-      "title": "Globe",
+      "title": "City globe",
       "description": "A dotted world you can drag, with your cities.",
       "dependencies": ["lucide-react"],
       "registryDependencies": ["@onekit/theme", "@onekit/utils", "@onekit/licenses"],
       "files": [
         {
-          "path": "registry/blocks/globe.tsx",
+          "path": "registry/blocks/city-globe.tsx",
           "type": "registry:block",
-          "target": "components/blocks/globe.tsx"
+          "target": "components/blocks/city-globe.tsx"
         },
         {
-          "path": "registry/blocks/globe.data.ts",
+          "path": "registry/blocks/city-globe.data.ts",
           "type": "registry:lib",
-          "target": "components/blocks/globe.data.ts"
+          "target": "components/blocks/city-globe.data.ts"
         }
       ]
     },
@@ -5565,14 +5543,14 @@
       ]
     },
     {
-      "name": "laptop",
+      "name": "macbook",
       "type": "registry:ui",
-      "title": "Laptop",
-      "description": "A laptop frame for showing your app.",
+      "title": "MacBook",
+      "description": "A MacBook for showing your app.",
       "registryDependencies": ["@onekit/theme", "@onekit/utils", "@onekit/licenses"],
       "files": [
         {
-          "path": "registry/ui/laptop.tsx",
+          "path": "registry/ui/macbook.tsx",
           "type": "registry:ui"
         }
       ]
@@ -5741,34 +5719,9 @@
       ]
     },
     {
-      "name": "signup-form",
-      "type": "registry:block",
-      "title": "Sign up form",
-      "description": "A sign up form that checks as you type.",
-      "dependencies": ["lucide-react", "motion"],
-      "registryDependencies": [
-        "@onekit/motion-button",
-        "@onekit/theme",
-        "@onekit/button",
-        "@onekit/checkbox",
-        "@onekit/ease",
-        "@onekit/i18n",
-        "@onekit/input",
-        "@onekit/utils",
-        "@onekit/licenses"
-      ],
-      "files": [
-        {
-          "path": "registry/blocks/signup-form.tsx",
-          "type": "registry:block",
-          "target": "components/blocks/signup-form.tsx"
-        }
-      ]
-    },
-    {
       "name": "availability-scheduler",
       "type": "registry:block",
-      "title": "Availability scheduler",
+      "title": "Availability",
       "description": "Set the hours you are free.",
       "dependencies": ["lucide-react", "motion"],
       "registryDependencies": [
@@ -5873,7 +5826,7 @@
     {
       "name": "knockout-bracket",
       "type": "registry:block",
-      "title": "Knockout bracket",
+      "title": "Tournament bracket",
       "description": "Follow a tournament round by round.",
       "dependencies": ["lucide-react", "motion"],
       "registryDependencies": [
@@ -5893,9 +5846,9 @@
       ]
     },
     {
-      "name": "bloom-menu",
+      "name": "quick-actions",
       "type": "registry:block",
-      "title": "Bloom menu",
+      "title": "Quick actions",
       "description": "A button that opens into a menu.",
       "dependencies": ["lucide-react", "motion"],
       "registryDependencies": [
@@ -5910,9 +5863,9 @@
       ],
       "files": [
         {
-          "path": "registry/blocks/bloom-menu.tsx",
+          "path": "registry/blocks/quick-actions.tsx",
           "type": "registry:block",
-          "target": "components/blocks/bloom-menu.tsx"
+          "target": "components/blocks/quick-actions.tsx"
         }
       ]
     },
@@ -5960,9 +5913,9 @@
       ]
     },
     {
-      "name": "morphing-search",
+      "name": "quick-search",
       "type": "registry:block",
-      "title": "Morphing search",
+      "title": "Quick search",
       "description": "A button that becomes a search.",
       "dependencies": ["lucide-react", "motion"],
       "registryDependencies": [
@@ -5984,9 +5937,9 @@
           "target": "components/blocks/morphing-search-chips.tsx"
         },
         {
-          "path": "registry/blocks/morphing-search.tsx",
+          "path": "registry/blocks/quick-search.tsx",
           "type": "registry:block",
-          "target": "components/blocks/morphing-search.tsx"
+          "target": "components/blocks/quick-search.tsx"
         }
       ]
     },
@@ -6013,9 +5966,9 @@
       ]
     },
     {
-      "name": "card-dealer",
+      "name": "card-deck",
       "type": "registry:block",
-      "title": "Card dealer",
+      "title": "Card deck",
       "description": "Deal cards from a deck to a hand.",
       "dependencies": ["motion"],
       "registryDependencies": [
@@ -6027,9 +5980,9 @@
       ],
       "files": [
         {
-          "path": "registry/blocks/card-dealer.tsx",
+          "path": "registry/blocks/card-deck.tsx",
           "type": "registry:block",
-          "target": "components/blocks/card-dealer.tsx"
+          "target": "components/blocks/card-deck.tsx"
         }
       ]
     },
@@ -6082,7 +6035,7 @@
     {
       "name": "feedback-widget",
       "type": "registry:block",
-      "title": "Feedback widget",
+      "title": "Feedback",
       "description": "Collect a note from a corner button.",
       "dependencies": ["lucide-react", "motion"],
       "registryDependencies": [
@@ -6106,7 +6059,7 @@
     {
       "name": "notification-stack",
       "type": "registry:block",
-      "title": "Notification stack",
+      "title": "Notifications",
       "description": "Notices that stack and spread.",
       "dependencies": ["lucide-react", "motion"],
       "registryDependencies": [
@@ -6131,7 +6084,7 @@
     {
       "name": "wallet-card",
       "type": "registry:block",
-      "title": "Wallet card",
+      "title": "Wallet",
       "description": "Balance, accounts and quick actions.",
       "dependencies": ["lucide-react", "motion"],
       "registryDependencies": [
@@ -6204,7 +6157,7 @@
       ]
     },
     {
-      "name": "swap",
+      "name": "token-swap",
       "type": "registry:block",
       "title": "Token swap",
       "description": "Trade one token for another, as a screen.",
@@ -6221,59 +6174,59 @@
       ],
       "files": [
         {
-          "path": "registry/blocks/swap.tsx",
+          "path": "registry/blocks/token-swap.tsx",
           "type": "registry:block",
-          "target": "components/blocks/swap.tsx"
+          "target": "components/blocks/token-swap.tsx"
         },
         {
-          "path": "registry/blocks/swap/constants.ts",
+          "path": "registry/blocks/token-swap/constants.ts",
           "type": "registry:block",
-          "target": "components/blocks/swap/constants.ts"
+          "target": "components/blocks/token-swap/constants.ts"
         },
         {
-          "path": "registry/blocks/swap/controls.tsx",
+          "path": "registry/blocks/token-swap/controls.tsx",
           "type": "registry:block",
-          "target": "components/blocks/swap/controls.tsx"
+          "target": "components/blocks/token-swap/controls.tsx"
         },
         {
-          "path": "registry/blocks/swap/data.ts",
+          "path": "registry/blocks/token-swap/data.ts",
           "type": "registry:block",
-          "target": "components/blocks/swap/data.ts"
+          "target": "components/blocks/token-swap/data.ts"
         },
         {
-          "path": "registry/blocks/swap/field.tsx",
+          "path": "registry/blocks/token-swap/field.tsx",
           "type": "registry:block",
-          "target": "components/blocks/swap/field.tsx"
+          "target": "components/blocks/token-swap/field.tsx"
         },
         {
-          "path": "registry/blocks/swap/messages.ts",
+          "path": "registry/blocks/token-swap/messages.ts",
           "type": "registry:block",
-          "target": "components/blocks/swap/messages.ts"
+          "target": "components/blocks/token-swap/messages.ts"
         },
         {
-          "path": "registry/blocks/swap/quote-row.tsx",
+          "path": "registry/blocks/token-swap/quote-row.tsx",
           "type": "registry:block",
-          "target": "components/blocks/swap/quote-row.tsx"
+          "target": "components/blocks/token-swap/quote-row.tsx"
         },
         {
-          "path": "registry/blocks/swap/token-badges.tsx",
+          "path": "registry/blocks/token-swap/token-badges.tsx",
           "type": "registry:block",
-          "target": "components/blocks/swap/token-badges.tsx"
+          "target": "components/blocks/token-swap/token-badges.tsx"
         },
         {
-          "path": "registry/blocks/swap/token-picker.tsx",
+          "path": "registry/blocks/token-swap/token-picker.tsx",
           "type": "registry:block",
-          "target": "components/blocks/swap/token-picker.tsx"
+          "target": "components/blocks/token-swap/token-picker.tsx"
         },
         {
-          "path": "registry/blocks/swap/types.ts",
+          "path": "registry/blocks/token-swap/types.ts",
           "type": "registry:block",
-          "target": "components/blocks/swap/types.ts"
+          "target": "components/blocks/token-swap/types.ts"
         },
         {
-          "path": "registry/blocks/swap/utils.ts",
+          "path": "registry/blocks/token-swap/utils.ts",
           "type": "registry:block",
-          "target": "components/blocks/swap/utils.ts"
+          "target": "components/blocks/token-swap/utils.ts"
         }
       ]
     },
@@ -6317,7 +6270,7 @@
     {
       "name": "not-found-terminal",
       "type": "registry:block",
-      "title": "Terminal not found",
+      "title": "Terminal 404",
       "description": "A missing page as a terminal.",
       "registryDependencies": [
         "@onekit/theme",
@@ -6336,7 +6289,7 @@
     {
       "name": "not-found-spotlight",
       "type": "registry:block",
-      "title": "Spotlight not found",
+      "title": "Spotlight 404",
       "description": "A missing page you search with light.",
       "dependencies": ["motion"],
       "registryDependencies": [
@@ -6357,7 +6310,7 @@
     {
       "name": "not-found-glitch",
       "type": "registry:block",
-      "title": "Glitch not found",
+      "title": "Glitch 404",
       "description": "A missing page with a glitch.",
       "dependencies": ["motion"],
       "registryDependencies": ["@onekit/theme", "@onekit/not-found-shared", "@onekit/licenses"],
@@ -6586,7 +6539,7 @@
         "@onekit/ease",
         "@onekit/i18n",
         "@onekit/scroll-lock",
-        "@onekit/shared-layout-bg",
+        "@onekit/hover-highlight",
         "@onekit/use-focus-trap",
         "@onekit/utils",
         "@onekit/licenses"
@@ -6673,7 +6626,7 @@
         "@onekit/theme",
         "@onekit/ease",
         "@onekit/i18n",
-        "@onekit/shared-layout-bg",
+        "@onekit/hover-highlight",
         "@onekit/use-hydrated",
         "@onekit/utils",
         "@onekit/licenses"
@@ -6735,7 +6688,7 @@
       ]
     },
     {
-      "name": "animated-toast-stack",
+      "name": "toast-stack",
       "type": "registry:ui",
       "title": "Toast stack",
       "description": "Short messages that stack.",
@@ -6752,31 +6705,31 @@
       ],
       "files": [
         {
-          "path": "registry/ui/animated-toast-stack.tsx",
+          "path": "registry/ui/toast-stack.tsx",
           "type": "registry:ui"
         },
         {
-          "path": "registry/ui/animated-toast-stack/status-icon.tsx",
+          "path": "registry/ui/toast-stack/status-icon.tsx",
           "type": "registry:ui"
         },
         {
-          "path": "registry/ui/animated-toast-stack/toast-body.tsx",
+          "path": "registry/ui/toast-stack/toast-body.tsx",
           "type": "registry:ui"
         },
         {
-          "path": "registry/ui/animated-toast-stack/toast-store.ts",
+          "path": "registry/ui/toast-stack/toast-store.ts",
           "type": "registry:ui"
         },
         {
-          "path": "registry/ui/animated-toast-stack/types.ts",
+          "path": "registry/ui/toast-stack/types.ts",
           "type": "registry:ui"
         },
         {
-          "path": "registry/ui/animated-toast-stack/use-animated-toast-stack.ts",
+          "path": "registry/ui/toast-stack/use-animated-toast-stack.ts",
           "type": "registry:ui"
         },
         {
-          "path": "registry/ui/animated-toast-stack/use-toast-timers.ts",
+          "path": "registry/ui/toast-stack/use-toast-timers.ts",
           "type": "registry:ui"
         },
         {
@@ -6881,9 +6834,9 @@
       ]
     },
     {
-      "name": "shared-layout-bg",
+      "name": "hover-highlight",
       "type": "registry:ui",
-      "title": "Shared highlight",
+      "title": "Hover highlight",
       "description": "A highlight that glides between items.",
       "dependencies": ["motion"],
       "registryDependencies": [
@@ -6894,7 +6847,7 @@
       ],
       "files": [
         {
-          "path": "registry/ui/shared-layout-bg.tsx",
+          "path": "registry/ui/hover-highlight.tsx",
           "type": "registry:ui"
         }
       ]
@@ -6920,10 +6873,10 @@
       ]
     },
     {
-      "name": "volvelle",
+      "name": "dial-menu",
       "type": "registry:ui",
-      "title": "Volvelle",
-      "description": "A turning paper dial.",
+      "title": "Dial menu",
+      "description": "Drag round a dial to pick a tool.",
       "dependencies": ["motion"],
       "registryDependencies": [
         "@onekit/theme",
@@ -6935,23 +6888,23 @@
       ],
       "files": [
         {
-          "path": "registry/ui/volvelle.tsx",
+          "path": "registry/ui/dial-menu.tsx",
           "type": "registry:ui"
         },
         {
-          "path": "registry/ui/volvelle/geometry.ts",
+          "path": "registry/ui/dial-menu/geometry.ts",
           "type": "registry:ui"
         },
         {
-          "path": "registry/ui/volvelle/icons.ts",
+          "path": "registry/ui/dial-menu/icons.ts",
           "type": "registry:ui"
         },
         {
-          "path": "registry/ui/volvelle/styles.ts",
+          "path": "registry/ui/dial-menu/styles.ts",
           "type": "registry:ui"
         },
         {
-          "path": "registry/ui/volvelle/wheel.ts",
+          "path": "registry/ui/dial-menu/wheel.ts",
           "type": "registry:ui"
         }
       ]
@@ -6976,10 +6929,10 @@
       ]
     },
     {
-      "name": "split-flap",
+      "name": "departure-board",
       "type": "registry:ui",
-      "title": "Split flap",
-      "description": "Letters that flip like a board.",
+      "title": "Departure board",
+      "description": "Letters that flip like an airport board.",
       "dependencies": ["motion"],
       "registryDependencies": [
         "@onekit/audio-context",
@@ -6991,7 +6944,7 @@
       ],
       "files": [
         {
-          "path": "registry/ui/split-flap.tsx",
+          "path": "registry/ui/departure-board.tsx",
           "type": "registry:ui"
         },
         {
@@ -7112,27 +7065,27 @@
       ]
     },
     {
-      "name": "line-hover-link",
+      "name": "line-links",
       "type": "registry:ui",
       "title": "Line links",
       "description": "Links with drawn underlines.",
       "registryDependencies": ["@onekit/utils", "@onekit/theme", "@onekit/licenses"],
       "files": [
         {
-          "path": "registry/ui/line-hover-link.tsx",
+          "path": "registry/ui/line-links.tsx",
           "type": "registry:ui"
         }
       ]
     },
     {
-      "name": "highlight-grid",
+      "name": "interactive-grid",
       "type": "registry:ui",
-      "title": "Highlight grid",
+      "title": "Interactive grid",
       "description": "A grid that lights where you point.",
       "registryDependencies": ["@onekit/utils", "@onekit/theme", "@onekit/licenses"],
       "files": [
         {
-          "path": "registry/ui/highlight-grid.tsx",
+          "path": "registry/ui/interactive-grid.tsx",
           "type": "registry:ui"
         }
       ]
@@ -7151,27 +7104,27 @@
       ]
     },
     {
-      "name": "stacked-logos",
+      "name": "logo-wall",
       "type": "registry:ui",
-      "title": "Stacked logos",
+      "title": "Logo wall",
       "description": "Logos that take turns.",
       "registryDependencies": ["@onekit/utils", "@onekit/theme", "@onekit/licenses"],
       "files": [
         {
-          "path": "registry/ui/stacked-logos.tsx",
+          "path": "registry/ui/logo-wall.tsx",
           "type": "registry:ui"
         }
       ]
     },
     {
-      "name": "team-reveal-grid",
+      "name": "meet-the-team",
       "type": "registry:ui",
-      "title": "Team grid",
+      "title": "Meet the team",
       "description": "Faces that reveal who they are.",
       "registryDependencies": ["@onekit/utils", "@onekit/theme", "@onekit/licenses"],
       "files": [
         {
-          "path": "registry/ui/team-reveal-grid.tsx",
+          "path": "registry/ui/meet-the-team.tsx",
           "type": "registry:ui"
         }
       ]
@@ -7205,27 +7158,27 @@
       ]
     },
     {
-      "name": "interactive-keyboard",
+      "name": "magic-keyboard",
       "type": "registry:ui",
-      "title": "Interactive keyboard",
-      "description": "A keyboard that presses back.",
+      "title": "Magic Keyboard",
+      "description": "A full keyboard that presses back.",
       "registryDependencies": ["@onekit/utils", "@onekit/theme", "@onekit/licenses"],
       "files": [
         {
-          "path": "registry/ui/interactive-keyboard.tsx",
+          "path": "registry/ui/magic-keyboard.tsx",
           "type": "registry:ui"
         }
       ]
     },
     {
-      "name": "typing-keyboard",
+      "name": "mechanical-keyboard",
       "type": "registry:ui",
-      "title": "Typing keyboard",
-      "description": "A keyboard that types for you.",
+      "title": "Mechanical keyboard",
+      "description": "Types your words onto its screen.",
       "registryDependencies": ["@onekit/utils", "@onekit/theme", "@onekit/licenses"],
       "files": [
         {
-          "path": "registry/ui/typing-keyboard.tsx",
+          "path": "registry/ui/mechanical-keyboard.tsx",
           "type": "registry:ui"
         }
       ]
@@ -7378,34 +7331,34 @@
       ]
     },
     {
-      "name": "distortion-wave",
+      "name": "wave-transition",
       "type": "registry:ui",
-      "title": "Distortion wave",
-      "description": "A wave that bends one view into the next.",
+      "title": "Wave transition",
+      "description": "A wave into the next view.",
       "registryDependencies": ["@onekit/theme", "@onekit/licenses"],
       "files": [
         {
-          "path": "registry/ui/distortion-waves/DistortionWave.tsx",
+          "path": "registry/ui/wave-transition/wave-transition.tsx",
           "type": "registry:ui"
         },
         {
-          "path": "registry/ui/distortion-waves/capture.ts",
+          "path": "registry/ui/wave-transition/capture.ts",
           "type": "registry:ui"
         },
         {
-          "path": "registry/ui/distortion-waves/controller.ts",
+          "path": "registry/ui/wave-transition/controller.ts",
           "type": "registry:ui"
         },
         {
-          "path": "registry/ui/distortion-waves/index.ts",
+          "path": "registry/ui/wave-transition/index.ts",
           "type": "registry:ui"
         },
         {
-          "path": "registry/ui/distortion-waves/model.ts",
+          "path": "registry/ui/wave-transition/model.ts",
           "type": "registry:ui"
         },
         {
-          "path": "registry/ui/distortion-waves/renderer.ts",
+          "path": "registry/ui/wave-transition/renderer.ts",
           "type": "registry:ui"
         }
       ]
@@ -7424,37 +7377,37 @@
         {
           "path": "registry/native/components/distortion-wave/DistortionWave.tsx",
           "type": "registry:file",
-          "target": "src/components/distortion-wave/DistortionWave.tsx"
+          "target": "src/components/wave-transition/WaveTransition.tsx"
         },
         {
           "path": "registry/native/components/distortion-wave/index.ts",
           "type": "registry:file",
-          "target": "src/components/distortion-wave/index.ts"
+          "target": "src/components/wave-transition/index.ts"
         },
         {
           "path": "registry/native/components/distortion-wave/live.tsx",
           "type": "registry:file",
-          "target": "src/components/distortion-wave/live.tsx"
+          "target": "src/components/wave-transition/live.tsx"
         },
         {
           "path": "registry/native/components/distortion-wave/model.ts",
           "type": "registry:file",
-          "target": "src/components/distortion-wave/model.ts"
+          "target": "src/components/wave-transition/model.ts"
         },
         {
           "path": "registry/native/components/distortion-wave/pressure.ts",
           "type": "registry:file",
-          "target": "src/components/distortion-wave/pressure.ts"
+          "target": "src/components/wave-transition/pressure.ts"
         },
         {
           "path": "registry/native/components/distortion-wave/screens.ts",
           "type": "registry:file",
-          "target": "src/components/distortion-wave/screens.ts"
+          "target": "src/components/wave-transition/screens.ts"
         },
         {
           "path": "registry/native/components/distortion-wave/shader.ts",
           "type": "registry:file",
-          "target": "src/components/distortion-wave/shader.ts"
+          "target": "src/components/wave-transition/shader.ts"
         }
       ],
       "registryDependencies": ["@onekit/native-theme", "@onekit/licenses"]
@@ -7541,27 +7494,27 @@
       ]
     },
     {
-      "name": "ember-wave",
+      "name": "falling-embers",
       "type": "registry:ui",
-      "title": "Ember wave",
+      "title": "Falling embers",
       "description": "Press it and a wave runs through.",
       "registryDependencies": ["@onekit/theme", "@onekit/utils", "@onekit/licenses"],
       "files": [
         {
-          "path": "registry/ui/ember-wave/field.ts",
+          "path": "registry/ui/falling-embers/field.ts",
           "type": "registry:ui"
         },
         {
-          "path": "registry/ui/ember-wave/index.tsx",
+          "path": "registry/ui/falling-embers/index.tsx",
           "type": "registry:ui"
         }
       ],
       "dependencies": ["motion"]
     },
     {
-      "name": "peak-halo",
+      "name": "mountain-glow",
       "type": "registry:ui",
-      "title": "Peak halo",
+      "title": "Mountain glow",
       "description": "A lit ridge under a night sky.",
       "registryDependencies": [
         "@onekit/light-stage",
@@ -7571,16 +7524,16 @@
       ],
       "files": [
         {
-          "path": "registry/ui/peak-halo.tsx",
+          "path": "registry/ui/mountain-glow.tsx",
           "type": "registry:ui"
         }
       ],
       "dependencies": ["motion"]
     },
     {
-      "name": "silk-loom",
+      "name": "silk-waves",
       "type": "registry:ui",
-      "title": "Silk loom",
+      "title": "Silk waves",
       "description": "Folded silk that sways.",
       "registryDependencies": [
         "@onekit/light-stage",
@@ -7590,17 +7543,17 @@
       ],
       "files": [
         {
-          "path": "registry/ui/silk-loom.tsx",
+          "path": "registry/ui/silk-waves.tsx",
           "type": "registry:ui"
         }
       ],
       "dependencies": ["motion"]
     },
     {
-      "name": "signal-dunes",
+      "name": "particle-waves",
       "type": "registry:ui",
-      "title": "Signal dunes",
-      "description": "Rolling lines of dunes.",
+      "title": "Particle waves",
+      "description": "Rolling waves made of dots.",
       "registryDependencies": [
         "@onekit/light-stage",
         "@onekit/theme",
@@ -7609,17 +7562,17 @@
       ],
       "files": [
         {
-          "path": "registry/ui/signal-dunes.tsx",
+          "path": "registry/ui/particle-waves.tsx",
           "type": "registry:ui"
         }
       ],
       "dependencies": ["motion"]
     },
     {
-      "name": "velvet-orbit",
+      "name": "spiral-galaxy",
       "type": "registry:ui",
-      "title": "Velvet orbit",
-      "description": "A slow glowing ring.",
+      "title": "Spiral galaxy",
+      "description": "A slow turning galaxy of dust.",
       "registryDependencies": [
         "@onekit/light-stage",
         "@onekit/theme",
@@ -7628,17 +7581,17 @@
       ],
       "files": [
         {
-          "path": "registry/ui/velvet-orbit.tsx",
+          "path": "registry/ui/spiral-galaxy.tsx",
           "type": "registry:ui"
         }
       ],
       "dependencies": ["motion"]
     },
     {
-      "name": "radar-terrain",
+      "name": "contour-map",
       "type": "registry:ui",
-      "title": "Radar terrain",
-      "description": "A map swept by light.",
+      "title": "Contour map",
+      "description": "Map lines swept by light.",
       "registryDependencies": [
         "@onekit/light-stage",
         "@onekit/theme",
@@ -7647,7 +7600,7 @@
       ],
       "files": [
         {
-          "path": "registry/ui/radar-terrain.tsx",
+          "path": "registry/ui/contour-map.tsx",
           "type": "registry:ui"
         }
       ],
@@ -7719,10 +7672,10 @@
       "dependencies": ["motion"]
     },
     {
-      "name": "flex-reel",
+      "name": "curved-gallery",
       "type": "registry:ui",
-      "title": "Flex reel",
-      "description": "A curved film strip you can drag.",
+      "title": "Curved gallery",
+      "description": "A curved strip of pictures you can drag.",
       "registryDependencies": [
         "@onekit/motion-presets",
         "@onekit/theme",
@@ -7731,16 +7684,16 @@
       ],
       "files": [
         {
-          "path": "registry/ui/flex-reel.tsx",
+          "path": "registry/ui/curved-gallery.tsx",
           "type": "registry:ui"
         }
       ],
       "dependencies": ["motion"]
     },
     {
-      "name": "perforated-pass",
+      "name": "event-ticket",
       "type": "registry:ui",
-      "title": "Perforated pass",
+      "title": "Event ticket",
       "description": "A ticket you tear to redeem.",
       "registryDependencies": [
         "@onekit/motion-presets",
@@ -7750,16 +7703,16 @@
       ],
       "files": [
         {
-          "path": "registry/ui/perforated-pass.tsx",
+          "path": "registry/ui/event-ticket.tsx",
           "type": "registry:ui"
         }
       ],
       "dependencies": ["lucide-react", "motion"]
     },
     {
-      "name": "field-passport",
+      "name": "passport",
       "type": "registry:ui",
-      "title": "Field passport",
+      "title": "Passport",
       "description": "A passport that opens with stamps.",
       "registryDependencies": [
         "@onekit/theme",
@@ -7769,19 +7722,19 @@
       ],
       "files": [
         {
-          "path": "registry/ui/field-passport/index.tsx",
+          "path": "registry/ui/passport/index.tsx",
           "type": "registry:ui"
         },
         {
-          "path": "registry/ui/field-passport/material.module.css",
+          "path": "registry/ui/passport/material.module.css",
           "type": "registry:ui"
         },
         {
-          "path": "registry/ui/field-passport/stamps.tsx",
+          "path": "registry/ui/passport/stamps.tsx",
           "type": "registry:ui"
         },
         {
-          "path": "registry/ui/field-passport/ticket.tsx",
+          "path": "registry/ui/passport/ticket.tsx",
           "type": "registry:ui"
         }
       ],
@@ -12231,15 +12184,15 @@
       ]
     },
     {
-      "name": "image-collage",
+      "name": "photo-collage",
       "type": "registry:ui",
-      "title": "Image collage",
+      "title": "Photo collage",
       "description": "Scattered pictures that tidy up.",
       "dependencies": ["motion"],
       "registryDependencies": ["@onekit/utils", "@onekit/theme", "@onekit/licenses"],
       "files": [
         {
-          "path": "registry/ui/image-collage.tsx",
+          "path": "registry/ui/photo-collage.tsx",
           "type": "registry:ui"
         }
       ]
@@ -12287,15 +12240,15 @@
       ]
     },
     {
-      "name": "gooey-reveal",
+      "name": "scroll-headline",
       "type": "registry:ui",
-      "title": "Gooey reveal",
+      "title": "Scroll headline",
       "description": "Words that form as you scroll.",
       "dependencies": ["motion"],
       "registryDependencies": ["@onekit/utils", "@onekit/theme", "@onekit/licenses"],
       "files": [
         {
-          "path": "registry/ui/gooey-reveal.tsx",
+          "path": "registry/ui/scroll-headline.tsx",
           "type": "registry:ui"
         }
       ]
@@ -12315,15 +12268,15 @@
       ]
     },
     {
-      "name": "image-scatter",
+      "name": "photo-scatter",
       "type": "registry:ui",
-      "title": "Image scatter",
+      "title": "Photo scatter",
       "description": "Picture sets that fly in and out.",
       "dependencies": ["motion"],
       "registryDependencies": ["@onekit/utils", "@onekit/theme", "@onekit/licenses"],
       "files": [
         {
-          "path": "registry/ui/image-scatter.tsx",
+          "path": "registry/ui/photo-scatter.tsx",
           "type": "registry:ui"
         }
       ]
@@ -12371,9 +12324,9 @@
       ]
     },
     {
-      "name": "search-modal",
+      "name": "command-search",
       "type": "registry:ui",
-      "title": "Search modal",
+      "title": "Command search",
       "description": "Search people, actions and files.",
       "dependencies": ["motion", "lucide-react"],
       "registryDependencies": [
@@ -12387,7 +12340,7 @@
       ],
       "files": [
         {
-          "path": "registry/ui/search-modal.tsx",
+          "path": "registry/ui/command-search.tsx",
           "type": "registry:ui"
         }
       ]
@@ -12407,14 +12360,14 @@
       ]
     },
     {
-      "name": "animated-footer",
+      "name": "site-footer",
       "type": "registry:ui",
-      "title": "Animated footer",
+      "title": "Site footer",
       "description": "Pictures drawn in letters slide in.",
       "registryDependencies": ["@onekit/utils", "@onekit/theme", "@onekit/licenses"],
       "files": [
         {
-          "path": "registry/ui/animated-footer.tsx",
+          "path": "registry/ui/site-footer.tsx",
           "type": "registry:ui"
         }
       ]
@@ -12551,7 +12504,7 @@
     {
       "name": "model-viewer",
       "type": "registry:ui",
-      "title": "Model viewer",
+      "title": "3D viewer",
       "description": "A 3D model you can turn.",
       "dependencies": ["motion", "lucide-react", "three"],
       "registryDependencies": [
@@ -12569,9 +12522,9 @@
       "devDependencies": ["@types/three"]
     },
     {
-      "name": "ripple-slider",
+      "name": "ripple-gallery",
       "type": "registry:ui",
-      "title": "Ripple slider",
+      "title": "Ripple gallery",
       "description": "Pictures that change in a ripple.",
       "dependencies": ["motion", "lucide-react", "three"],
       "registryDependencies": [
@@ -12582,7 +12535,7 @@
       ],
       "files": [
         {
-          "path": "registry/ui/ripple-slider.tsx",
+          "path": "registry/ui/ripple-gallery.tsx",
           "type": "registry:ui"
         }
       ],
@@ -12609,9 +12562,9 @@
       "devDependencies": ["@types/three"]
     },
     {
-      "name": "book-showcase",
+      "name": "book-display",
       "type": "registry:ui",
-      "title": "3D books",
+      "title": "Book display",
       "description": "Books you can turn and open.",
       "dependencies": ["motion", "lucide-react", "three"],
       "registryDependencies": [
@@ -12622,22 +12575,22 @@
       ],
       "files": [
         {
-          "path": "registry/ui/book-showcase.tsx",
+          "path": "registry/ui/book-display.tsx",
           "type": "registry:ui"
         }
       ],
       "devDependencies": ["@types/three"]
     },
     {
-      "name": "voice-testimonials",
+      "name": "customer-voices",
       "type": "registry:ui",
-      "title": "Voice testimonials",
+      "title": "Customer voices",
       "description": "Quotes you can also hear.",
       "dependencies": ["lucide-react"],
       "registryDependencies": ["@onekit/utils", "@onekit/theme", "@onekit/licenses"],
       "files": [
         {
-          "path": "registry/ui/voice-testimonials.tsx",
+          "path": "registry/ui/customer-voices.tsx",
           "type": "registry:ui"
         }
       ]
@@ -12665,9 +12618,9 @@
       ]
     },
     {
-      "name": "magnetic-marquee",
+      "name": "moving-headline",
       "type": "registry:ui",
-      "title": "Magnetic marquee",
+      "title": "Moving headline",
       "description": "A moving row that follows you.",
       "dependencies": ["motion", "lucide-react"],
       "registryDependencies": [
@@ -12678,7 +12631,7 @@
       ],
       "files": [
         {
-          "path": "registry/ui/magnetic-marquee.tsx",
+          "path": "registry/ui/moving-headline.tsx",
           "type": "registry:ui"
         }
       ]
@@ -12807,6 +12760,927 @@
       "files": [
         {
           "path": "registry/ui/path-carousel.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "devDependencies": ["@types/three"]
+    },
+    {
+      "name": "kanban-board",
+      "type": "registry:block",
+      "title": "Kanban board",
+      "description": "Drag cards between columns, or move them with the keyboard.",
+      "dependencies": ["lucide-react", "motion"],
+      "registryDependencies": [
+        "@onekit/theme",
+        "@onekit/ease",
+        "@onekit/messages",
+        "@onekit/utils",
+        "@onekit/licenses"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/kanban-board.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/kanban-board.tsx"
+        }
+      ]
+    },
+    {
+      "name": "dithering-hero",
+      "type": "registry:block",
+      "title": "Dithering hero",
+      "description": "A photo drawn in dots of your own colours, with light that follows your pointer.",
+      "dependencies": ["motion", "three"],
+      "devDependencies": ["@types/three"],
+      "registryDependencies": [
+        "@onekit/theme",
+        "@onekit/utils",
+        "@onekit/hero-copy",
+        "@onekit/shader-panel",
+        "@onekit/licenses"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/dithering-hero.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/dithering-hero.tsx"
+        }
+      ]
+    },
+    {
+      "name": "color-panels-hero",
+      "type": "registry:block",
+      "title": "Colour panels hero",
+      "description": "Sheets of coloured glass that turn like pages.",
+      "dependencies": ["motion", "three"],
+      "devDependencies": ["@types/three"],
+      "registryDependencies": [
+        "@onekit/theme",
+        "@onekit/utils",
+        "@onekit/hero-copy",
+        "@onekit/shader-panel",
+        "@onekit/licenses"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/color-panels-hero.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/color-panels-hero.tsx"
+        }
+      ]
+    },
+    {
+      "name": "heatmap-hero",
+      "type": "registry:block",
+      "title": "Heatmap hero",
+      "description": "A word that glows with heat and stays warm where you touch.",
+      "dependencies": ["motion", "three"],
+      "devDependencies": ["@types/three"],
+      "registryDependencies": [
+        "@onekit/theme",
+        "@onekit/utils",
+        "@onekit/hero-copy",
+        "@onekit/shader-panel",
+        "@onekit/licenses"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/heatmap-hero.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/heatmap-hero.tsx"
+        }
+      ]
+    },
+    {
+      "name": "liquid-metal-hero",
+      "type": "registry:block",
+      "title": "Liquid metal hero",
+      "description": "Drops of chrome that join, part and reach for your pointer.",
+      "dependencies": ["motion", "three"],
+      "devDependencies": ["@types/three"],
+      "registryDependencies": [
+        "@onekit/theme",
+        "@onekit/utils",
+        "@onekit/hero-copy",
+        "@onekit/shader-panel",
+        "@onekit/licenses"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/liquid-metal-hero.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/liquid-metal-hero.tsx"
+        }
+      ]
+    },
+    {
+      "name": "radial-gradient-hero",
+      "type": "registry:block",
+      "title": "Radial gradient hero",
+      "description": "A lamp that comes on slowly, then rests.",
+      "dependencies": ["motion", "three"],
+      "devDependencies": ["@types/three"],
+      "registryDependencies": [
+        "@onekit/theme",
+        "@onekit/utils",
+        "@onekit/hero-copy",
+        "@onekit/shader-panel",
+        "@onekit/licenses"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/radial-gradient-hero.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/radial-gradient-hero.tsx"
+        }
+      ]
+    },
+    {
+      "name": "live-globe",
+      "type": "registry:block",
+      "title": "Live globe",
+      "description": "Day and night as they are now, with routes and local times.",
+      "dependencies": ["motion", "three"],
+      "devDependencies": ["@types/three"],
+      "registryDependencies": [
+        "@onekit/theme",
+        "@onekit/utils",
+        "@onekit/three-stage",
+        "@onekit/licenses"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/live-globe.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/live-globe.tsx"
+        },
+        {
+          "path": "registry/blocks/city-globe.data.ts",
+          "type": "registry:lib",
+          "target": "components/blocks/city-globe.data.ts"
+        }
+      ]
+    },
+    {
+      "name": "launch-globe",
+      "type": "registry:block",
+      "title": "Launch globe",
+      "description": "Routes that reach each city as you ship.",
+      "dependencies": ["lucide-react", "motion"],
+      "registryDependencies": [
+        "@onekit/theme",
+        "@onekit/ease",
+        "@onekit/utils",
+        "@onekit/licenses"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/launch-globe.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/launch-globe.tsx"
+        }
+      ]
+    },
+    {
+      "name": "circuit-board",
+      "type": "registry:block",
+      "title": "Circuit board",
+      "description": "A chip that sends light along its tracks to each part.",
+      "dependencies": ["motion"],
+      "registryDependencies": ["@onekit/theme", "@onekit/utils", "@onekit/licenses"],
+      "files": [
+        {
+          "path": "registry/blocks/circuit-board.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/circuit-board.tsx"
+        }
+      ]
+    },
+    {
+      "name": "macbook-keyboard",
+      "type": "registry:ui",
+      "title": "MacBook keyboard",
+      "description": "Types with you and marks shortcuts.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": ["@onekit/theme", "@onekit/utils", "@onekit/licenses"],
+      "files": [
+        {
+          "path": "registry/ui/macbook-keyboard.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "imac",
+      "type": "registry:ui",
+      "title": "iMac",
+      "description": "A large screen on a stand you can raise and lower.",
+      "registryDependencies": ["@onekit/theme", "@onekit/utils", "@onekit/licenses"],
+      "files": [
+        {
+          "path": "registry/ui/imac.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "squiggle-arrow",
+      "type": "registry:ui",
+      "title": "Squiggle arrow",
+      "description": "A hand-drawn arrow that draws itself.",
+      "dependencies": ["motion"],
+      "registryDependencies": ["@onekit/theme", "@onekit/utils", "@onekit/licenses"],
+      "files": [
+        {
+          "path": "registry/ui/squiggle-arrow.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "shader-panel",
+      "type": "registry:lib",
+      "title": "Shader panel helper",
+      "description": "Draws one shader in your theme colours.",
+      "dependencies": ["motion", "three"],
+      "devDependencies": ["@types/three"],
+      "registryDependencies": ["@onekit/utils", "@onekit/three-stage", "@onekit/licenses"],
+      "files": [
+        {
+          "path": "registry/lib/shader-panel.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "hero-copy",
+      "type": "registry:lib",
+      "title": "Hero copy helper",
+      "description": "The heading, words and buttons of a hero.",
+      "registryDependencies": ["@onekit/utils", "@onekit/licenses"],
+      "files": [
+        {
+          "path": "registry/lib/hero-copy.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "calendar",
+      "type": "registry:ui",
+      "title": "Calendar",
+      "description": "A month you can pick a day or a range from.",
+      "dependencies": ["lucide-react", "react-day-picker"],
+      "registryDependencies": ["@onekit/theme", "@onekit/utils", "@onekit/licenses"],
+      "files": [
+        {
+          "path": "registry/ui/calendar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "date-picker",
+      "type": "registry:ui",
+      "title": "Date picker",
+      "description": "A field that opens a calendar.",
+      "dependencies": ["lucide-react", "motion", "react-day-picker"],
+      "registryDependencies": [
+        "@onekit/calendar",
+        "@onekit/combobox",
+        "@onekit/i18n",
+        "@onekit/theme",
+        "@onekit/use-dismiss",
+        "@onekit/utils",
+        "@onekit/licenses"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/date-picker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "searchable-select",
+      "type": "registry:ui",
+      "title": "Searchable select",
+      "description": "Type to find one option in a long list.",
+      "dependencies": ["lucide-react", "motion"],
+      "registryDependencies": [
+        "@onekit/combobox",
+        "@onekit/ease",
+        "@onekit/i18n",
+        "@onekit/theme",
+        "@onekit/use-dismiss",
+        "@onekit/utils",
+        "@onekit/licenses"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/searchable-select.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tags-input",
+      "type": "registry:ui",
+      "title": "Tags input",
+      "description": "Type words and turn them into tags.",
+      "dependencies": ["lucide-react", "motion"],
+      "registryDependencies": [
+        "@onekit/ease",
+        "@onekit/i18n",
+        "@onekit/merge-refs",
+        "@onekit/theme",
+        "@onekit/utils",
+        "@onekit/licenses"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/tags-input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "phone-input",
+      "type": "registry:ui",
+      "title": "Phone input",
+      "description": "A phone number with its country, checked as you type.",
+      "dependencies": ["libphonenumber-js", "lucide-react", "motion"],
+      "registryDependencies": [
+        "@onekit/combobox",
+        "@onekit/i18n",
+        "@onekit/merge-refs",
+        "@onekit/theme",
+        "@onekit/use-dismiss",
+        "@onekit/utils",
+        "@onekit/licenses"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/phone-input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "form",
+      "type": "registry:ui",
+      "title": "Form",
+      "description": "Labels, hints and errors wired up for you.",
+      "dependencies": ["lucide-react", "motion", "react-hook-form"],
+      "registryDependencies": [
+        "@onekit/ease",
+        "@onekit/i18n",
+        "@onekit/motion-button",
+        "@onekit/theme",
+        "@onekit/utils",
+        "@onekit/licenses"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/form.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "rich-text-editor",
+      "type": "registry:ui",
+      "title": "Rich text editor",
+      "description": "Write with headings, lists, quotes and links.",
+      "dependencies": [
+        "@tiptap/pm",
+        "@tiptap/react",
+        "@tiptap/starter-kit",
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@onekit/dropdown-menu",
+        "@onekit/ease",
+        "@onekit/i18n",
+        "@onekit/theme",
+        "@onekit/utils",
+        "@onekit/licenses"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/rich-text-editor.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "data-table",
+      "type": "registry:ui",
+      "title": "Data table",
+      "description": "Search, sort, filter and select rows.",
+      "dependencies": ["@tanstack/react-table", "lucide-react", "motion"],
+      "registryDependencies": [
+        "@onekit/button",
+        "@onekit/checkbox",
+        "@onekit/dropdown-menu",
+        "@onekit/ease",
+        "@onekit/i18n",
+        "@onekit/pagination",
+        "@onekit/skeleton",
+        "@onekit/table",
+        "@onekit/theme",
+        "@onekit/utils",
+        "@onekit/licenses"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/data-table.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "auth",
+      "type": "registry:block",
+      "title": "Sign in and sign up",
+      "description": "One block with a toggle between the two.",
+      "dependencies": ["lucide-react", "motion"],
+      "registryDependencies": [
+        "@onekit/checkbox",
+        "@onekit/ease",
+        "@onekit/i18n",
+        "@onekit/input",
+        "@onekit/motion-button",
+        "@onekit/theme",
+        "@onekit/utils",
+        "@onekit/licenses"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/auth.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/auth.tsx"
+        }
+      ]
+    },
+    {
+      "name": "workspace-sidebar",
+      "type": "registry:block",
+      "title": "Workspace sidebar",
+      "description": "Teams, pages, projects and your account.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "@onekit/animated-sidebar",
+        "@onekit/dropdown-menu",
+        "@onekit/i18n",
+        "@onekit/theme",
+        "@onekit/utils",
+        "@onekit/licenses"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/workspace-sidebar.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/workspace-sidebar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "docs-sidebar",
+      "type": "registry:block",
+      "title": "Docs sidebar",
+      "description": "Versions, search and pages in groups.",
+      "dependencies": ["lucide-react", "motion"],
+      "registryDependencies": [
+        "@onekit/animated-sidebar",
+        "@onekit/dropdown-menu",
+        "@onekit/ease",
+        "@onekit/i18n",
+        "@onekit/theme",
+        "@onekit/utils",
+        "@onekit/licenses"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/docs-sidebar.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/docs-sidebar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "mail-sidebar",
+      "type": "registry:block",
+      "title": "Mail sidebar",
+      "description": "Folders, a list and the open message.",
+      "dependencies": ["lucide-react", "motion"],
+      "registryDependencies": [
+        "@onekit/ease",
+        "@onekit/i18n",
+        "@onekit/switch",
+        "@onekit/theme",
+        "@onekit/utils",
+        "@onekit/licenses"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/mail-sidebar.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/mail-sidebar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "calendar-sidebar",
+      "type": "registry:block",
+      "title": "Calendar sidebar",
+      "description": "A month, your calendars and the day.",
+      "dependencies": ["lucide-react", "motion"],
+      "registryDependencies": [
+        "@onekit/animated-sidebar",
+        "@onekit/button",
+        "@onekit/calendar",
+        "@onekit/checkbox",
+        "@onekit/ease",
+        "@onekit/i18n",
+        "@onekit/theme",
+        "@onekit/utils",
+        "@onekit/licenses"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/calendar-sidebar.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/calendar-sidebar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "settings-dialog",
+      "type": "registry:block",
+      "title": "Settings dialog",
+      "description": "Settings in a window, with a menu at the side.",
+      "dependencies": ["motion"],
+      "registryDependencies": [
+        "@onekit/center-morph-modal",
+        "@onekit/ease",
+        "@onekit/i18n",
+        "@onekit/theme",
+        "@onekit/utils",
+        "@onekit/licenses"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/settings-dialog.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/settings-dialog.tsx"
+        }
+      ]
+    },
+    {
+      "name": "theme-watch",
+      "type": "registry:lib",
+      "title": "Theme colour helper",
+      "description": "Reads theme colours for drawings.",
+      "registryDependencies": ["@onekit/licenses"],
+      "files": [
+        {
+          "path": "registry/lib/theme-watch.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "knob",
+      "type": "registry:ui",
+      "title": "Knob",
+      "description": "A round knob for setting a number.",
+      "dependencies": [],
+      "registryDependencies": ["@onekit/theme", "@onekit/utils", "@onekit/licenses"],
+      "files": [
+        {
+          "path": "registry/ui/knob.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "notched-option",
+      "type": "registry:ui",
+      "title": "Notched option",
+      "description": "A choice that cuts a notch for its tick.",
+      "dependencies": ["lucide-react", "motion"],
+      "registryDependencies": ["@onekit/theme", "@onekit/utils", "@onekit/licenses"],
+      "files": [
+        {
+          "path": "registry/ui/notched-option.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "ripple-logo",
+      "type": "registry:ui",
+      "title": "Ripple logo",
+      "description": "A drop that ripples into your logo.",
+      "dependencies": ["motion"],
+      "registryDependencies": [
+        "@onekit/messages",
+        "@onekit/theme",
+        "@onekit/utils",
+        "@onekit/licenses"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/ripple-logo.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "shape-pile",
+      "type": "registry:ui",
+      "title": "Shape pile",
+      "description": "Friendly shapes you can throw around.",
+      "dependencies": ["motion"],
+      "registryDependencies": [
+        "@onekit/messages",
+        "@onekit/theme",
+        "@onekit/theme-watch",
+        "@onekit/utils",
+        "@onekit/licenses"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/shape-pile.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "particle-sculpture",
+      "type": "registry:ui",
+      "title": "Particle sculpture",
+      "description": "Dots in 3D that you can spin and reshape.",
+      "dependencies": ["motion"],
+      "registryDependencies": [
+        "@onekit/messages",
+        "@onekit/theme",
+        "@onekit/theme-watch",
+        "@onekit/utils",
+        "@onekit/licenses"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/particle-sculpture.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "cloth-shirt",
+      "type": "registry:ui",
+      "title": "Cloth shirt",
+      "description": "A shirt made of cloth that you can tug.",
+      "dependencies": ["motion"],
+      "registryDependencies": [
+        "@onekit/messages",
+        "@onekit/theme",
+        "@onekit/theme-watch",
+        "@onekit/utils",
+        "@onekit/licenses"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/cloth-shirt.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "card-pocket",
+      "type": "registry:ui",
+      "title": "Card pocket",
+      "description": "Cards that slide out of a wallet.",
+      "dependencies": ["lucide-react", "motion"],
+      "registryDependencies": [
+        "@onekit/messages",
+        "@onekit/theme",
+        "@onekit/use-hover-capable",
+        "@onekit/utils",
+        "@onekit/licenses"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/card-pocket.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "caffeine-chart",
+      "type": "registry:ui",
+      "title": "Caffeine chart",
+      "description": "How much of each cup is left at bedtime.",
+      "dependencies": ["motion"],
+      "registryDependencies": [
+        "@onekit/messages",
+        "@onekit/theme",
+        "@onekit/utils",
+        "@onekit/licenses"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/caffeine-chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "orb-face",
+      "type": "registry:ui",
+      "title": "Orb face",
+      "description": "An assistant whose eyes show its mood.",
+      "dependencies": ["lucide-react", "motion"],
+      "registryDependencies": [
+        "@onekit/messages",
+        "@onekit/theme",
+        "@onekit/utils",
+        "@onekit/licenses"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/orb-face.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "agent-avatar",
+      "type": "registry:ui",
+      "title": "Agent avatar",
+      "description": "A character made from a name.",
+      "dependencies": ["motion"],
+      "registryDependencies": [
+        "@onekit/ease",
+        "@onekit/theme",
+        "@onekit/utils",
+        "@onekit/licenses"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/agent-avatar/avatar.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ui/agent-avatar/gaze.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ui/agent-avatar/index.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ui/agent-avatar/parts.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ui/agent-avatar/picker.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ui/agent-avatar/shapes.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ui/agent-avatar/styles.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "meadow-text",
+      "type": "registry:ui",
+      "title": "Meadow text",
+      "description": "Words grown out of grass.",
+      "dependencies": ["motion"],
+      "registryDependencies": [
+        "@onekit/theme",
+        "@onekit/theme-watch",
+        "@onekit/utils",
+        "@onekit/licenses"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/meadow-text/index.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ui/meadow-text/renderer.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ui/meadow-text/shaders.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "holo-pass",
+      "type": "registry:ui",
+      "title": "Holographic pass",
+      "description": "A member card that catches the light.",
+      "dependencies": ["lucide-react", "motion"],
+      "registryDependencies": [
+        "@onekit/ease",
+        "@onekit/light-stage",
+        "@onekit/messages",
+        "@onekit/theme",
+        "@onekit/utils",
+        "@onekit/licenses"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/holo-pass/diffraction.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ui/holo-pass/index.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "swinging-badge",
+      "type": "registry:ui",
+      "title": "Swinging badge",
+      "description": "A badge on a strap that you can swing.",
+      "dependencies": ["@dimforge/rapier3d-compat", "motion", "three"],
+      "registryDependencies": [
+        "@onekit/messages",
+        "@onekit/theme",
+        "@onekit/utils",
+        "@onekit/theme-watch",
+        "@onekit/licenses"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/swinging-badge/index.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ui/swinging-badge/model.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ui/swinging-badge/rig.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ui/swinging-badge/scene.ts",
+          "type": "registry:ui"
+        }
+      ],
+      "devDependencies": ["@types/three"]
+    },
+    {
+      "name": "parcel-stack",
+      "type": "registry:ui",
+      "title": "Parcel stack",
+      "description": "A stack of boxes you can knock over.",
+      "dependencies": ["@dimforge/rapier3d-compat", "motion", "three"],
+      "registryDependencies": [
+        "@onekit/messages",
+        "@onekit/theme",
+        "@onekit/theme-watch",
+        "@onekit/utils",
+        "@onekit/licenses"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/parcel-stack/art.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ui/parcel-stack/config.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ui/parcel-stack/face.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ui/parcel-stack/index.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ui/parcel-stack/scene.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ui/parcel-stack/still.tsx",
           "type": "registry:ui"
         }
       ],

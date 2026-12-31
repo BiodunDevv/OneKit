@@ -118,7 +118,7 @@ packages and theme variables. It asks before replacing a file.
 ```bash
 npx onekit-ui add button
 npx onekit-ui add button switch input
-npx onekit-ui add sign-in
+npx onekit-ui add auth
 npx onekit-ui add button --look clay-cobalt
 ```
 
@@ -159,9 +159,24 @@ your-app/
 └─ your stylesheet      the theme variables
 ```
 
-Folders follow your `components.json`. The files do not update by themselves.
-To take a newer version, run `add` again with `--overwrite` and check the
-changes before you keep them.
+Folders follow your `components.json`. The files never change by themselves.
+
+### Update and undo
+
+`update` brings the newest version of everything you added. It keeps your own
+edits. If you and OneKit changed the same lines, your file stays as it is and
+the new one is saved in `.onekit/new` to compare. Add `--dry-run` to look first,
+or `--overwrite` to take the new version whole.
+
+`undo` puts back what the last command changed. It remembers the last ten. It
+stops if you have edited those files since.
+
+Both use the `.onekit` folder in your project. Keep it in Git.
+
+### Coding assistants
+
+`ai` adds a short OneKit section to `AGENTS.md`, and to `CLAUDE.md` if you have
+one. The rest of the file is left alone. Run it again to refresh the section.
 
 The command uses the standard `shadcn` tool to copy files. Your package
 manager downloads it on first use.

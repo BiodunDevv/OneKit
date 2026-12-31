@@ -1,5 +1,7 @@
 import type { Ink } from './cli-banner.ts';
 import type { Item } from './cli-core.ts';
+import type { Outcome } from './cli-merge.ts';
+import type { Result } from './cli-track.ts';
 
 /** One line for each entry, with the second part lined up. */
 function table(rows: [string, string][], paint: Ink): string[] {
@@ -14,6 +16,9 @@ export function help(site: string, paint: Ink): string {
       [
         ['init', 'Set up your project with OneKit'],
         ['add <name...>', 'Copy components into your project'],
+        ['update [name...]', 'Bring newer versions, and keep your changes'],
+        ['undo', 'Put back what the last command changed'],
+        ['ai', 'Teach your coding assistant to use OneKit'],
         ['list [word]', 'Show what you can add'],
       ],
       paint,
@@ -50,6 +55,28 @@ export function failure(message: string, paint: Ink): string {
     ...advice.map((line) => `  ${line}`),
     '',
   ].join('\n');
+}
+
+const outcomes: Record<Exclude<Outcome, 'same'>, string> = {
+  new: 'New file',
+  updated: 'Updated',
+  merged: 'Updated, with your changes kept',
+  kept: 'Not updated. You changed the same lines',
+};
+
+/** What happened to each file, worst news last so it is read. */
+export function report(results: Result[], paint: Ink): string {
+  const order = ['new', 'updated', 'merged', 'kept'] as const;
+  return order
+    .flatMap((outcome) => {
+      const found = results.filter((result) => result.outcome === outcome);
+      if (!found.length) return [];
+      return [
+        `  ${outcome === 'kept' ? paint.amber(outcomes[outcome]) : paint.dim(outcomes[outcome])}`,
+        ...found.map(({ path }) => `    ${path}`),
+      ];
+    })
+    .join('\n');
 }
 
 const groups: [string, (item: Item) => boolean][] = [

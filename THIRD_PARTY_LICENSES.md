@@ -265,12 +265,38 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
+## Cult UI
+
+```
+MIT License
+
+Copyright (c) 2023 Jordan-Gilliam
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
 ## Libraries.dev
 
 Source: https://github.com/Jakubantalik/Libraries.dev
 
-Used in: `registry/ui/liquid-gooey`, `registry/ui/distortion-waves`,
-`registry/native/components/distortion-wave`.
+Used in: `registry/ui/liquid-gooey`, `registry/ui/wave-transition`,
+`registry/native/components/wave-transition`.
 
 ```
 MIT License
@@ -300,11 +326,16 @@ SOFTWARE.
 
 Source: https://github.com/educlopez/smoothui
 
-Used in: `registry/ui/ember-wave`, `registry/ui/field-passport`,
-`registry/ui/peak-halo.tsx`, `silk-loom.tsx`, `signal-dunes.tsx`,
-`velvet-orbit.tsx`, `radar-terrain.tsx`, `pixel-flow-field.tsx`,
-`rocker-switch.tsx`, `hover-expand.tsx`, `perforated-pass.tsx`, `flex-reel.tsx`,
-`registry/lib/light-stage.ts`, `motion-presets.ts`, `spring-tiers.ts`.
+Used in: `registry/ui/falling-embers`, `registry/ui/passport`,
+`registry/ui/mountain-glow.tsx`, `silk-waves.tsx`, `particle-waves.tsx`,
+`spiral-galaxy.tsx`, `contour-map.tsx`, `pixel-flow-field.tsx`,
+`rocker-switch.tsx`, `hover-expand.tsx`, `event-ticket.tsx`, `curved-gallery.tsx`,
+`registry/lib/light-stage.ts`, `motion-presets.ts`, `spring-tiers.ts`,
+`registry/ui/knob.tsx`, `notched-option.tsx`, `ripple-logo.tsx`,
+`shape-pile.tsx`, `particle-sculpture.tsx`, `cloth-shirt.tsx`,
+`card-pocket.tsx`, `caffeine-chart.tsx`, `orb-face.tsx`,
+`registry/ui/agent-avatar`, `meadow-text`, `holo-pass`, `swinging-badge`,
+`parcel-stack`.
 
 ```
 MIT License

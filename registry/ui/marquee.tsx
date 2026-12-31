@@ -1,4 +1,6 @@
-import { Children, type ReactNode } from 'react';
+'use client';
+
+import { Children, type ReactNode, useEffect, useRef } from 'react';
 import { cn } from '@/lib/utils';
 
 export interface MarqueeProps {
@@ -34,10 +36,47 @@ export function Marquee({
   const vertical = direction === 'up' || direction === 'down';
   const reverse = direction === 'right' || direction === 'down';
   const items = Children.toArray(children);
+  const row = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const element = row.current;
+    if (!element || !pauseOnHover) return;
+    let frame = 0;
+    let rate = 1;
+    let goal = 1;
+    let before = 0;
+    const tick = (now: number) => {
+      const delta = before ? Math.min(0.05, (now - before) / 1000) : 1 / 60;
+      before = now;
+      rate += (goal - rate) * (1 - Math.exp(-delta * 7));
+      const done = Math.abs(goal - rate) < 0.01;
+      if (done) rate = goal;
+      for (const track of element.querySelectorAll<HTMLElement>(':scope > [data-track]'))
+        for (const animation of track.getAnimations()) animation.updatePlaybackRate(rate);
+      frame = done ? 0 : requestAnimationFrame(tick);
+      if (done) before = 0;
+    };
+    const head = (next: number) => {
+      goal = next;
+      if (!frame) frame = requestAnimationFrame(tick);
+    };
+    const enter = (event: PointerEvent) => {
+      if (event.pointerType === 'mouse') head(0);
+    };
+    const leave = () => head(1);
+    element.addEventListener('pointerenter', enter);
+    element.addEventListener('pointerleave', leave);
+    return () => {
+      cancelAnimationFrame(frame);
+      element.removeEventListener('pointerenter', enter);
+      element.removeEventListener('pointerleave', leave);
+    };
+  }, [pauseOnHover]);
 
   return (
     // biome-ignore lint/a11y/useSemanticElements: A fieldset is for form controls.
     <div
+      ref={row}
       role="group"
       aria-label={label}
       // biome-ignore lint/a11y/noNoninteractiveTabindex: It scrolls by keyboard when motion is off.
@@ -61,6 +100,7 @@ export function Marquee({
       {[0, 1].map((dup) => (
         <div
           key={dup}
+          data-track
           aria-hidden={dup === 1}
           inert={dup === 1}
           style={{
@@ -75,7 +115,6 @@ export function Marquee({
           className={cn(
             'flex shrink-0 items-center',
             vertical ? 'flex-col' : 'flex-row',
-            pauseOnHover && 'group-hover:![animation-play-state:paused]',
             'motion-reduce:![animation:none]',
             dup === 1 && 'motion-reduce:hidden',
           )}

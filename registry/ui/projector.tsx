@@ -178,7 +178,7 @@ export function Projector({
               hover.current = window.setTimeout(() => pick(index), HOVER_DELAY);
             }}
             onPointerLeave={() => window.clearTimeout(hover.current)}
-            className="group/object flex h-32 min-w-24 flex-1 cursor-pointer flex-col items-center justify-end gap-2.5 rounded-t-2xl px-1.5 pt-6 pb-3 font-medium text-muted-foreground text-sm outline-none transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring focus-visible:-outline-offset-2 aria-selected:text-foreground"
+            className="group/object flex h-32 min-w-24 flex-1 cursor-pointer flex-col items-center justify-end gap-2.5 rounded-t-2xl px-1.5 pt-6 pb-3 font-medium text-muted-foreground text-sm outline-none transition-colors hover:text-foreground focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-ring focus-visible:-outline-offset-2 aria-selected:text-foreground"
           >
             <span
               aria-hidden="true"

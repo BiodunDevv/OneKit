@@ -32,23 +32,26 @@ export function AuroraHero({
     <section
       data-slot="aurora-hero"
       className={cn(
-        'relative isolate grid min-h-[31rem] w-full place-content-center overflow-hidden bg-background text-center text-foreground [container-type:inline-size]',
+        'dark relative isolate grid min-h-[31rem] w-full place-content-center overflow-hidden bg-background text-center text-foreground [container-type:inline-size]',
         className,
       )}
       {...props}
     >
       <div
         aria-hidden="true"
-        className="absolute inset-0 -z-10 mix-blend-multiply [--ink:black] [--void:black] dark:mix-blend-screen dark:[--ink:white] dark:[--void:white]"
+        className="absolute inset-0 -z-10 mix-blend-screen [--ink:white] [--void:white]"
       >
         <div
           className="absolute inset-0"
-          style={{ backgroundColor: 'var(--ink)', filter: `blur(7px) url(#${id}) invert(1)` }}
+          style={{
+            backgroundColor: 'var(--ink)',
+            filter: `blur(7px) url(#${id}) invert(1) hue-rotate(180deg)`,
+          }}
         >
           <LightBands
             colors={colors}
             seconds={seconds}
-            className="[filter:blur(10px)_opacity(50%)_saturate(200%)] dark:[filter:blur(10px)_invert(100%)]"
+            className="[filter:blur(10px)_invert(100%)]"
           />
         </div>
       </div>

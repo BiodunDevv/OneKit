@@ -17,7 +17,7 @@ import { cn } from '@/lib/utils';
 import { EASE_OUT, SPRING_LAYOUT, SPRING_SWAP } from '@/registry/lib/ease';
 import { useMessages } from '@/registry/lib/i18n';
 import { useHydratedReducedMotion } from '@/registry/lib/use-hydrated';
-import { SharedLayoutBg } from '@/registry/ui/shared-layout-bg';
+import { HoverHighlight } from '@/registry/ui/hover-highlight';
 
 type FileTreeItem = {
   value: string;
@@ -294,7 +294,7 @@ export function FileTree({
   );
 
   return (
-    <SharedLayoutBg
+    <HoverHighlight
       role="tree"
       aria-label={ariaLabel ?? t('label')}
       aria-multiselectable="false"
@@ -397,6 +397,6 @@ export function FileTree({
           </motion.div>
         );
       })}
-    </SharedLayoutBg>
+    </HoverHighlight>
   );
 }

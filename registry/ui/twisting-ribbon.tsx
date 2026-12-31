@@ -108,14 +108,17 @@ export function TwistingRibbon({
       draw();
     };
 
-    const tick = () => {
-      time += 0.018 * speed;
+    let before = 0;
+    const tick = (now: number) => {
+      time += (before ? Math.min(0.05, (now - before) / 1000) : 1 / 60) * 1.08 * speed;
+      before = now;
       draw();
       frame = requestAnimationFrame(tick);
     };
 
     const run = () => {
       cancelAnimationFrame(frame);
+      before = 0;
       if (seen && !still) frame = requestAnimationFrame(tick);
     };
 

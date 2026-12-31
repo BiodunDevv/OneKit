@@ -13,14 +13,17 @@ export function LightRays({ colors, seconds, className, children, ...props }: Li
   return (
     <div
       data-slot="light-rays"
-      className={cn('relative isolate size-full overflow-hidden bg-background', className)}
+      className={cn(
+        'dark relative isolate size-full overflow-hidden bg-background text-foreground',
+        className,
+      )}
       {...props}
     >
-      <div className="absolute inset-0 -z-10 mix-blend-multiply dark:mix-blend-screen">
+      <div className="absolute inset-0 -z-10 mix-blend-screen">
         <LightBands
           colors={colors}
           seconds={seconds}
-          className="[--void:white] [filter:blur(10px)_invert(100%)] dark:[--void:black] dark:[filter:blur(10px)_opacity(50%)_saturate(200%)]"
+          className="[--void:black] [filter:blur(10px)_opacity(50%)_saturate(200%)]"
         />
       </div>
       {children}

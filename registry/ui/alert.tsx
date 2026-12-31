@@ -254,7 +254,7 @@ export function AlertTitle({ className, ...props }: AlertTitleProps) {
     <div
       {...props}
       data-slot="alert-title"
-      className={cn('font-medium leading-5 text-pretty', className)}
+      className={cn('font-medium text-foreground leading-5 text-pretty', className)}
     />
   );
 }

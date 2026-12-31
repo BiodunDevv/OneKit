@@ -9,7 +9,7 @@ import Animated, {
   useAnimatedStyle,
   useSharedValue,
 } from 'react-native-reanimated';
-import { CinematicCarouselItemProps, CinematicCarouselProps } from './types';
+import type { CinematicCarouselItemProps, CinematicCarouselProps } from './types';
 
 const AnimatedBlurView = Animated.createAnimatedComponent(
   BlurView as ComponentType<ComponentProps<typeof BlurView>>,
@@ -140,4 +140,4 @@ const styles = StyleSheet.create({
   },
 });
 
-export { CinematicCarousel, CinematicCarouselItemProps, CinematicCarouselProps };
+export { CinematicCarousel, type CinematicCarouselItemProps, type CinematicCarouselProps };

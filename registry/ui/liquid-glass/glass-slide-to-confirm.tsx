@@ -172,7 +172,7 @@ export function GlassSlideToConfirm({
   shimmer = true,
   icon,
   size = 'md',
-  fillClassName = 'bg-(--glass-accent,var(--info)) text-(--glass-light,white)',
+  fillClassName = 'bg-(--glass-accent,var(--info)) text-(--glass-light,var(--info-foreground))',
   fill = true,
   mirror = false,
   disabled = false,

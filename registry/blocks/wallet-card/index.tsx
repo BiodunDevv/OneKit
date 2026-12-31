@@ -118,7 +118,7 @@ export function WalletCard({
             onClick={() => setBalanceHidden((h) => !h)}
             aria-label={t(balanceHidden ? 'showBalance' : 'hideBalance')}
             aria-pressed={balanceHidden}
-            className="text-muted-foreground outline-none transition-colors hover:text-foreground"
+            className="text-muted-foreground rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-ring transition-colors hover:text-foreground"
           >
             {balanceHidden ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />}
           </button>
