@@ -14153,7 +14153,15 @@
           "type": "registry:component",
           "target": "components/portfolios/casebook/work.tsx"
         }
-      ]
+      ],
+      "css": {
+        "@layer base": {
+          "body": {
+            "background-color": "var(--background)",
+            "color": "var(--foreground)"
+          }
+        }
+      }
     },
     {
       "name": "casebook-next",

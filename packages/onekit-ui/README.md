@@ -15,6 +15,7 @@
   <a href="https://onekitui.com/docs/installation"><b>Get started</b></a> ·
   <a href="https://onekitui.com/docs/components"><b>Components</b></a> ·
   <a href="https://onekitui.com/docs/blocks"><b>Blocks</b></a> ·
+  <a href="https://onekitui.com/docs/portfolios"><b>Portfolios</b></a> ·
   <a href="https://onekitui.com/docs/native"><b>React Native</b></a> ·
   <a href="https://github.com/BiodunDevv/OneKit"><b>GitHub</b></a>
 </p>
@@ -54,12 +55,10 @@ that copies them, plus the colour tokens they use.
 In your project's folder:
 
 ```bash
-npx onekit-ui init
-```
-
-```bash
 npx onekit-ui add button
 ```
+
+That is all. A new project is set up on the way.
 
 <p align="center">
   <img src="https://onekitui.com/npm/terminal.png" alt="The onekit-ui command adding a button and a switch to a project." width="100%">
@@ -99,7 +98,8 @@ to get `.jsx` and `.js` files.
 
 ### `init`
 
-Sets a project up once. It creates `components.json` if there is none, saves
+Sets a project up without adding anything. `add` does this for you in a new web
+project. It creates `components.json` if there is none, saves
 the OneKit address in it and adds the theme. Your project needs Tailwind CSS 4
 and the `@/*` path alias first. If you write your own `components.json`, use
 the `new-york` style. The theme replaces colour
@@ -119,10 +119,13 @@ packages and theme variables. It asks before replacing a file.
 npx onekit-ui add button
 npx onekit-ui add button switch input
 npx onekit-ui add auth
+npx onekit-ui add casebook-next
 npx onekit-ui add button --look clay-cobalt
 ```
 
-A name is the last part of a page's address on the website.
+A name is the last part of a page's address on the website. A portfolio is a
+whole website, so its name also says where it goes: `casebook-next` for Next.js,
+`casebook-vite` for Vite. It replaces your home page, and asks first.
 
 ### `list`
 
