@@ -285,6 +285,20 @@
       "registryDependencies": ["@onekit/licenses"]
     },
     {
+      "name": "use-radius",
+      "type": "registry:lib",
+      "title": "Use radius",
+      "description": "Use radius, part of OneKit.",
+      "dependencies": [],
+      "registryDependencies": ["@onekit/theme", "@onekit/licenses"],
+      "files": [
+        {
+          "path": "registry/lib/use-radius.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "shimmer-styles",
       "type": "registry:lib",
       "title": "Shimmer styles",
@@ -12301,7 +12315,12 @@
       "title": "Notch navbar",
       "description": "A top bar that dips in the middle.",
       "dependencies": ["motion", "lucide-react"],
-      "registryDependencies": ["@onekit/utils", "@onekit/theme", "@onekit/licenses"],
+      "registryDependencies": [
+        "@onekit/utils",
+        "@onekit/theme",
+        "@onekit/licenses",
+        "@onekit/use-radius"
+      ],
       "files": [
         {
           "path": "registry/ui/notch-navbar.tsx",
@@ -13588,6 +13607,58 @@
       ]
     },
     {
+      "name": "gel-type",
+      "type": "registry:ui",
+      "title": "Gel type",
+      "description": "Soft letters you can pull, stretch and bounce.",
+      "dependencies": ["motion"],
+      "registryDependencies": [
+        "@onekit/licenses",
+        "@onekit/messages",
+        "@onekit/theme",
+        "@onekit/theme-watch",
+        "@onekit/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/gel-type/glyphs.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ui/gel-type/index.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ui/gel-type/material.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ui/gel-type/motion.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "signal-wires",
+      "type": "registry:ui",
+      "title": "Signal wires",
+      "description": "Cards joined by wires that carry a signal.",
+      "dependencies": ["motion"],
+      "registryDependencies": [
+        "@onekit/color",
+        "@onekit/licenses",
+        "@onekit/messages",
+        "@onekit/theme",
+        "@onekit/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/signal-wires.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "holo-pass",
       "type": "registry:ui",
       "title": "Holographic pass",
@@ -13685,6 +13756,469 @@
         }
       ],
       "devDependencies": ["@types/three"]
+    },
+    {
+      "name": "ai-chat",
+      "type": "registry:block",
+      "title": "AI chat",
+      "description": "A full chat screen or a whole workspace: streaming replies, steps, sources, voice, files and code changes.",
+      "dependencies": ["lucide-react", "motion"],
+      "registryDependencies": [
+        "@onekit/button",
+        "@onekit/copy-button",
+        "@onekit/drawer",
+        "@onekit/dropdown-menu",
+        "@onekit/ease",
+        "@onekit/licenses",
+        "@onekit/message",
+        "@onekit/message-bubble",
+        "@onekit/message-scroller",
+        "@onekit/messages",
+        "@onekit/prompt-input",
+        "@onekit/tabs",
+        "@onekit/text-shimmer",
+        "@onekit/theme",
+        "@onekit/tooltip",
+        "@onekit/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/ai-chat/chat.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/ai-chat/chat.tsx"
+        },
+        {
+          "path": "registry/blocks/ai-chat/composer.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/ai-chat/composer.tsx"
+        },
+        {
+          "path": "registry/blocks/ai-chat/files.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/ai-chat/files.tsx"
+        },
+        {
+          "path": "registry/blocks/ai-chat/index.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/ai-chat/index.tsx"
+        },
+        {
+          "path": "registry/blocks/ai-chat/messages.ts",
+          "type": "registry:lib",
+          "target": "components/blocks/ai-chat/messages.ts"
+        },
+        {
+          "path": "registry/blocks/ai-chat/reply-text.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/ai-chat/reply-text.tsx"
+        },
+        {
+          "path": "registry/blocks/ai-chat/reply.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/ai-chat/reply.tsx"
+        },
+        {
+          "path": "registry/blocks/ai-chat/types.ts",
+          "type": "registry:lib",
+          "target": "components/blocks/ai-chat/types.ts"
+        },
+        {
+          "path": "registry/blocks/ai-chat/use-ai-chat.ts",
+          "type": "registry:lib",
+          "target": "components/blocks/ai-chat/use-ai-chat.ts"
+        },
+        {
+          "path": "registry/blocks/ai-chat/use-recorder.ts",
+          "type": "registry:lib",
+          "target": "components/blocks/ai-chat/use-recorder.ts"
+        },
+        {
+          "path": "registry/blocks/ai-chat/workspace-panel.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/ai-chat/workspace-panel.tsx"
+        },
+        {
+          "path": "registry/blocks/ai-chat/workspace.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/ai-chat/workspace.tsx"
+        }
+      ]
+    },
+    {
+      "name": "checkout",
+      "type": "registry:block",
+      "title": "Checkout",
+      "description": "A basket, an address form and a total that stay in step.",
+      "dependencies": ["lucide-react", "motion"],
+      "registryDependencies": [
+        "@onekit/button",
+        "@onekit/digit-swap",
+        "@onekit/ease",
+        "@onekit/input",
+        "@onekit/licenses",
+        "@onekit/messages",
+        "@onekit/radio-group",
+        "@onekit/select",
+        "@onekit/theme",
+        "@onekit/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/checkout.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/checkout.tsx"
+        },
+        {
+          "path": "registry/blocks/checkout.data.ts",
+          "type": "registry:lib",
+          "target": "components/blocks/checkout.data.ts"
+        }
+      ]
+    },
+    {
+      "name": "onboarding",
+      "type": "registry:block",
+      "title": "Onboarding",
+      "description": "A few short questions, one at a time.",
+      "dependencies": ["lucide-react", "motion"],
+      "registryDependencies": [
+        "@onekit/button",
+        "@onekit/ease",
+        "@onekit/input",
+        "@onekit/licenses",
+        "@onekit/messages",
+        "@onekit/tags-input",
+        "@onekit/theme",
+        "@onekit/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/onboarding.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/onboarding.tsx"
+        },
+        {
+          "path": "registry/blocks/onboarding.data.ts",
+          "type": "registry:lib",
+          "target": "components/blocks/onboarding.data.ts"
+        }
+      ]
+    },
+    {
+      "name": "invoice",
+      "type": "registry:block",
+      "title": "Invoice",
+      "description": "A bill that adds itself up and prints cleanly.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "@onekit/button",
+        "@onekit/licenses",
+        "@onekit/messages",
+        "@onekit/theme",
+        "@onekit/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/invoice.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/invoice.tsx"
+        },
+        {
+          "path": "registry/blocks/invoice.data.ts",
+          "type": "registry:lib",
+          "target": "components/blocks/invoice.data.ts"
+        }
+      ]
+    },
+    {
+      "name": "profile",
+      "type": "registry:block",
+      "title": "Profile",
+      "description": "Someone’s page, which they can edit in place.",
+      "dependencies": ["lucide-react", "motion"],
+      "registryDependencies": [
+        "@onekit/avatar-group",
+        "@onekit/button",
+        "@onekit/ease",
+        "@onekit/input",
+        "@onekit/licenses",
+        "@onekit/messages",
+        "@onekit/textarea",
+        "@onekit/theme",
+        "@onekit/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/profile.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/profile.tsx"
+        }
+      ]
+    },
+    {
+      "name": "team-permissions",
+      "type": "registry:block",
+      "title": "Team and permissions",
+      "description": "Invite people, give them a role and choose what it can do.",
+      "dependencies": ["lucide-react", "motion"],
+      "registryDependencies": [
+        "@onekit/avatar-group",
+        "@onekit/button",
+        "@onekit/checkbox",
+        "@onekit/ease",
+        "@onekit/input",
+        "@onekit/licenses",
+        "@onekit/messages",
+        "@onekit/select",
+        "@onekit/tabs",
+        "@onekit/theme",
+        "@onekit/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/team-permissions.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/team-permissions.tsx"
+        },
+        {
+          "path": "registry/blocks/team-permissions.data.ts",
+          "type": "registry:lib",
+          "target": "components/blocks/team-permissions.data.ts"
+        }
+      ]
+    },
+    {
+      "name": "faq",
+      "type": "registry:block",
+      "title": "Questions and answers",
+      "description": "Common questions, with search and topics.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "@onekit/bouncy-accordion",
+        "@onekit/button",
+        "@onekit/input",
+        "@onekit/licenses",
+        "@onekit/messages",
+        "@onekit/theme",
+        "@onekit/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/faq.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/faq.tsx"
+        },
+        {
+          "path": "registry/blocks/faq.data.ts",
+          "type": "registry:lib",
+          "target": "components/blocks/faq.data.ts"
+        }
+      ]
+    },
+    {
+      "name": "contact",
+      "type": "registry:block",
+      "title": "Contact",
+      "description": "A message form with other ways to reach you beside it.",
+      "dependencies": ["lucide-react", "motion"],
+      "registryDependencies": [
+        "@onekit/button",
+        "@onekit/ease",
+        "@onekit/input",
+        "@onekit/licenses",
+        "@onekit/messages",
+        "@onekit/textarea",
+        "@onekit/theme",
+        "@onekit/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/contact.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/contact.tsx"
+        }
+      ]
+    },
+    {
+      "name": "casebook",
+      "type": "registry:block",
+      "title": "Casebook",
+      "description": "A designer's portfolio: home, cases, about and a page for each case.",
+      "dependencies": ["lucide-react", "motion"],
+      "registryDependencies": [
+        "@onekit/before-after-slider",
+        "@onekit/button",
+        "@onekit/contact",
+        "@onekit/faq",
+        "@onekit/licenses",
+        "@onekit/notch-navbar",
+        "@onekit/theme",
+        "@onekit/theme-toggle",
+        "@onekit/utils",
+        "@onekit/use-radius"
+      ],
+      "files": [
+        {
+          "path": "registry/portfolios/casebook/about.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/casebook/about.tsx"
+        },
+        {
+          "path": "registry/portfolios/casebook/case-index.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/casebook/case-index.tsx"
+        },
+        {
+          "path": "registry/portfolios/casebook/case-page.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/casebook/case-page.tsx"
+        },
+        {
+          "path": "registry/portfolios/casebook/content.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/casebook/content.tsx"
+        },
+        {
+          "path": "registry/portfolios/casebook/contents.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/casebook/contents.tsx"
+        },
+        {
+          "path": "registry/portfolios/casebook/cutout.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/casebook/cutout.tsx"
+        },
+        {
+          "path": "registry/portfolios/casebook/drawings.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/casebook/drawings.tsx"
+        },
+        {
+          "path": "registry/portfolios/casebook/elsewhere.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/casebook/elsewhere.tsx"
+        },
+        {
+          "path": "registry/portfolios/casebook/hello.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/casebook/hello.tsx"
+        },
+        {
+          "path": "registry/portfolios/casebook/home.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/casebook/home.tsx"
+        },
+        {
+          "path": "registry/portfolios/casebook/index.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/casebook/index.tsx"
+        },
+        {
+          "path": "registry/portfolios/casebook/rise.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/casebook/rise.tsx"
+        },
+        {
+          "path": "registry/portfolios/casebook/shell.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/casebook/shell.tsx"
+        },
+        {
+          "path": "registry/portfolios/casebook/sketches.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/casebook/sketches.tsx"
+        },
+        {
+          "path": "registry/portfolios/casebook/theme-button.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/casebook/theme-button.tsx"
+        },
+        {
+          "path": "registry/portfolios/casebook/theme-script.ts",
+          "type": "registry:component",
+          "target": "components/portfolios/casebook/theme-script.ts"
+        },
+        {
+          "path": "registry/portfolios/casebook/types.ts",
+          "type": "registry:component",
+          "target": "components/portfolios/casebook/types.ts"
+        },
+        {
+          "path": "registry/portfolios/casebook/weekly.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/casebook/weekly.tsx"
+        },
+        {
+          "path": "registry/portfolios/casebook/work.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/casebook/work.tsx"
+        }
+      ]
+    },
+    {
+      "name": "casebook-next",
+      "type": "registry:block",
+      "title": "Casebook for Next.js",
+      "description": "The Casebook portfolio as pages in a Next.js app.",
+      "registryDependencies": ["@onekit/casebook", "@onekit/licenses"],
+      "docs": "Your words go in components/portfolios/casebook/content.tsx.",
+      "files": [
+        {
+          "path": "registry/portfolios/casebook/next/layout.tsx",
+          "type": "registry:page",
+          "target": "app/layout.tsx"
+        },
+        {
+          "path": "registry/portfolios/casebook/next/page.tsx",
+          "type": "registry:page",
+          "target": "app/page.tsx"
+        },
+        {
+          "path": "registry/portfolios/casebook/next/about.tsx",
+          "type": "registry:page",
+          "target": "app/about/page.tsx"
+        },
+        {
+          "path": "registry/portfolios/casebook/next/work.tsx",
+          "type": "registry:page",
+          "target": "app/work/page.tsx"
+        },
+        {
+          "path": "registry/portfolios/casebook/next/case.tsx",
+          "type": "registry:page",
+          "target": "app/work/[slug]/page.tsx"
+        },
+        {
+          "path": "registry/portfolios/casebook/next/not-found.tsx",
+          "type": "registry:page",
+          "target": "app/not-found.tsx"
+        },
+        {
+          "path": "registry/portfolios/casebook/next/link.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/casebook/next-link.tsx"
+        },
+        {
+          "path": "registry/portfolios/casebook/next/theme.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/casebook/next-theme.tsx"
+        }
+      ]
+    },
+    {
+      "name": "casebook-vite",
+      "type": "registry:block",
+      "title": "Casebook for Vite",
+      "description": "The Casebook portfolio as a Vite app.",
+      "registryDependencies": ["@onekit/casebook", "@onekit/licenses"],
+      "docs": "Your words go in src/components/portfolios/casebook/content.tsx.",
+      "files": [
+        {
+          "path": "registry/portfolios/casebook/vite/app.tsx",
+          "type": "registry:file",
+          "target": "~/src/App.tsx"
+        }
+      ]
     }
   ]
 }

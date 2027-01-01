@@ -142,7 +142,11 @@ async function add(folder: string, options: Options): Promise<void> {
   }
   const titles = options.names.map((name) => known.get(name)?.title ?? name);
   if (options.look) titles.push(`The ${options.look} look`);
+  // A new project is set up on the way, so one command is enough.
+  const fresh =
+    !existsSync(config) && existsSync(join(folder, 'package.json')) && !isNative(folder);
   const work = async () => {
+    if (fresh && !options.dryRun) configure(folder);
     for (const [index, args] of addArgs(base, options).entries()) {
       const title = titles[index] ?? '';
       const name = options.names[index];

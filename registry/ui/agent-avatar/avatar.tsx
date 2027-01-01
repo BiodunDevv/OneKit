@@ -4,7 +4,15 @@ import { useInView, useReducedMotion } from 'motion/react';
 import { type ComponentPropsWithoutRef, type CSSProperties, useId, useRef, useState } from 'react';
 import { cn } from '@/registry/lib/utils';
 import { useGaze } from './gaze';
-import { ACCESSORY_BACK, ACCESSORY_FRONT, ACCESSORY_SHADE, Gummy, Layer } from './parts';
+import {
+  ACCESSORY_BACK,
+  ACCESSORY_FRONT,
+  ACCESSORY_SHADE,
+  CupLid,
+  Gummy,
+  Layer,
+  Straw,
+} from './parts';
 import {
   type AvatarAccessory,
   type AvatarBody,
@@ -73,7 +81,8 @@ export const AgentAvatar = ({
   const picked = getAvatar(seed);
   const bodyName = body ?? picked.body;
   const paletteName = palette ?? picked.palette;
-  const accessoryName = accessory ?? picked.accessory;
+  const isCup = bodyName === 'cup';
+  const accessoryName = isCup ? 'none' : (accessory ?? picked.accessory);
   const look = `${bodyName}-${paletteName}-${accessoryName}`;
   const [shown, setShown] = useState({ changes: 0, look });
   if (shown.look !== look) {
@@ -161,6 +170,7 @@ export const AgentAvatar = ({
         key={shown.changes}
       >
         <span className="absolute inset-0 block" data-part="squash">
+          {isCup ? <Straw id={id} tones={trim} /> : null}
           {Back ? <Back {...accessoryProps} /> : null}
           <Layer>
             <defs>
@@ -172,6 +182,7 @@ export const AgentAvatar = ({
               </filter>
             </defs>
             <Gummy box={shape.box} d={shape.d} id={`${id}-body`} tones={tones}>
+              {isCup ? <CupLid id={id} tones={tones} /> : null}
               {shade ? (
                 <path
                   d={shade}

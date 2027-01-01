@@ -146,9 +146,10 @@ The iPhone frame is adapted from [Magic UI](https://magicui.design) (MIT).
 
 - Knob, Notched option, Ripple logo, Shape pile, Particle sculpture, Cloth
   shirt, Card pocket, Caffeine chart, Orb face, Agent avatar, Meadow text,
-  Holographic pass, Swinging badge and Parcel stack are adapted from SmoothUI
-  (MIT, Eduardo Calvo): new names, theme colours, our own artwork and words,
+  Holographic pass, Swinging badge, Parcel stack, Signal wires and Gel type are
+  adapted from SmoothUI (MIT, Eduardo Calvo): new names, theme colours, our own artwork and words,
   and a still view for reduced motion where 3D is used.
+- Agent avatar's drink cup is our own drawing.
 - Swinging badge and Parcel stack use [Rapier](https://rapier.rs)
   (`@dimforge/rapier3d-compat`, Apache-2.0, Dimforge) for physics. It is
   installed as a package, not copied.

@@ -1,5 +1,9 @@
 export { AgentAvatar, type AgentAvatarProps, type AvatarState } from './avatar';
-export { AgentAvatarPicker, type AgentAvatarPickerProps } from './picker';
+export {
+  AgentAvatarPicker,
+  type AgentAvatarPickerOption,
+  type AgentAvatarPickerProps,
+} from './picker';
 export {
   AVATAR_ACCESSORIES,
   AVATAR_BODIES,

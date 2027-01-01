@@ -10,9 +10,11 @@ export type AvatarBody =
   | 'wobble'
   | 'onigiri'
   | 'capsule'
-  | 'cookie';
+  | 'cookie'
+  | 'cup';
 
-export type AvatarPalette = 'ember' | 'clay' | 'gold' | 'teal' | 'leaf' | 'sun' | 'rose';
+export type AvatarPalette =
+  'ember' | 'clay' | 'gold' | 'teal' | 'leaf' | 'sun' | 'rose' | 'ocean' | 'mint' | 'ice';
 
 export type AvatarAccessory =
   'none' | 'scarf' | 'wings' | 'party-hat' | 'bow-tie' | 'horns' | 'halo';
@@ -60,6 +62,9 @@ const teal = tones('color-mix(in oklab, var(--primary) 65%, var(--ember-to))');
 const leaf = tones('color-mix(in oklab, var(--ember-from) 55%, var(--primary))');
 const sun = tones('color-mix(in oklab, var(--ember-to) 60%, var(--ember-via))');
 const rose = tones('var(--destructive)');
+const ocean = tones('color-mix(in oklab, var(--info) 88%, white)');
+const mint = tones('color-mix(in oklab, var(--success) 72%, white)');
+const ice = tones('color-mix(in oklab, var(--info) 48%, white)');
 
 export const PALETTES: Record<AvatarPalette, Palette> = {
   ember: { eye: 'white', tones: ember, trim: teal },
@@ -69,6 +74,9 @@ export const PALETTES: Record<AvatarPalette, Palette> = {
   leaf: { eye: 'white', tones: leaf, trim: sun },
   sun: { eye: 'black', tones: sun, trim: teal },
   rose: { eye: 'white', tones: rose, trim: gold },
+  ocean: { eye: 'white', tones: ocean, trim: ember },
+  mint: { eye: 'black', tones: mint, trim: rose },
+  ice: { eye: 'black', tones: ice, trim: gold },
 };
 
 type Point = readonly [number, number];
@@ -135,6 +143,14 @@ const shape = (points: Point[], face: readonly [number, number]): BodyShape => {
   };
 };
 
+const CUP: BodyShape = {
+  box: [48, 46, 104, 122],
+  d: 'M58 46H142C149 46 152 50 152 56V62C152 67 149 70 144 70L136 154C135 164 129 168 120 168H80C71 168 65 164 64 154L56 70C51 70 48 67 48 62V56C48 50 51 46 58 46Z',
+  face: [-4, 22],
+  halfAt: () => 42,
+  topAt: () => 46,
+};
+
 export const BODIES: Record<AvatarBody, BodyShape> = {
   bean: shape(
     trace((angle) => {
@@ -154,6 +170,7 @@ export const BODIES: Record<AvatarBody, BodyShape> = {
     radial(107, (angle) => 58 + 2.8 * Math.cos(12 * angle)),
     [0, 8],
   ),
+  cup: CUP,
   cushion: shape(blob(59, 57, 4, 0.02, 111), [2, 8]),
   egg: shape(blob(56, 66, 2.25, 0.13, 102), [0, -12]),
   gumdrop: shape(blob(58, 60, 2.9, 0.2, 108), [0, 4]),
@@ -183,6 +200,7 @@ export const AVATAR_BODIES = [
   'onigiri',
   'capsule',
   'cookie',
+  'cup',
 ] as const satisfies readonly AvatarBody[];
 
 export const AVATAR_PALETTES = [
@@ -193,6 +211,9 @@ export const AVATAR_PALETTES = [
   'leaf',
   'sun',
   'rose',
+  'ocean',
+  'mint',
+  'ice',
 ] as const satisfies readonly AvatarPalette[];
 
 export const AVATAR_ACCESSORIES = [
@@ -205,6 +226,8 @@ export const AVATAR_ACCESSORIES = [
   'halo',
 ] as const satisfies readonly AvatarAccessory[];
 
+const SEEDED_BODIES = 12;
+const SEEDED_PALETTES = 7;
 const HASH_BASE = 131;
 const HASH_PRIME = 1_000_000_007;
 const MIX = 48_271;
@@ -221,8 +244,8 @@ export const hashSeed = (seed: string) => {
 
 export const getAvatar = (seed: string): AvatarConfig => {
   const hash = hashSeed(seed);
-  const bodies = AVATAR_BODIES.length;
-  const palettes = AVATAR_PALETTES.length;
+  const bodies = SEEDED_BODIES;
+  const palettes = SEEDED_PALETTES;
   return {
     accessory:
       AVATAR_ACCESSORIES[Math.floor(hash / (bodies * palettes)) % AVATAR_ACCESSORIES.length]!,

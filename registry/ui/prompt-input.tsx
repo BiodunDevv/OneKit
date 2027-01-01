@@ -95,6 +95,7 @@ export interface PromptInputProps
   minRows?: number;
   maxRows?: number;
   leadingAction?: ReactNode;
+  attachments?: ReactNode;
   labels?: Partial<PromptInputMessages>;
   className?: string;
 }
@@ -117,6 +118,7 @@ export function PromptInput({
   minRows = 2,
   maxRows = 8,
   leadingAction,
+  attachments,
   labels,
   className,
   disabled,
@@ -178,11 +180,12 @@ export function PromptInput({
     if (!textarea || !measurement || textarea.value !== currentValue) return;
 
     const lineHeight = 24;
+    const topPadding = 6;
     const nextHeight = Math.min(
       Math.max(measurement.scrollHeight, minRows * lineHeight),
       maxRows * lineHeight,
     );
-    const height = `${nextHeight}px`;
+    const height = `${nextHeight + topPadding}px`;
     if (textarea.style.height !== height) textarea.style.height = height;
   }, [currentValue, maxRows, minRows]);
 
@@ -347,6 +350,7 @@ export function PromptInput({
           </motion.div>
         ) : null}
       </AnimatePresence>
+      {attachments}
       <textarea
         ref={textareaRef}
         value={currentValue}

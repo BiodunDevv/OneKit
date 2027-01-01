@@ -326,7 +326,8 @@ SOFTWARE.
 
 Source: https://github.com/educlopez/smoothui
 
-Used in: `registry/ui/falling-embers`, `registry/ui/passport`,
+Used in: `registry/ui/falling-embers`, `registry/ui/gel-type`,
+`registry/ui/signal-wires.tsx`, `registry/ui/passport`,
 `registry/ui/mountain-glow.tsx`, `silk-waves.tsx`, `particle-waves.tsx`,
 `spiral-galaxy.tsx`, `contour-map.tsx`, `pixel-flow-field.tsx`,
 `rocker-switch.tsx`, `hover-expand.tsx`, `event-ticket.tsx`, `curved-gallery.tsx`,

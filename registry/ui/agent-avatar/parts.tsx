@@ -330,3 +330,37 @@ export const ACCESSORY_SHADE: Partial<Record<AvatarAccessory, string>> = {
   'bow-tie': 'M68 146Q100 158 132 146L132 160Q100 172 68 160Z',
   scarf: 'M20 128Q100 164 180 128L180 148Q100 184 20 148Z',
 };
+
+export const CupLid = ({ id, tones }: { id: string; tones: Tones }) => (
+  <>
+    <path
+      d="M50 74Q100 79 150 74"
+      fill="none"
+      filter={`url(#${id}-soft)`}
+      opacity=".7"
+      style={{ stroke: tones[0] }}
+      strokeWidth="6"
+    />
+    <path
+      d="M54 68Q100 73 146 68"
+      fill="none"
+      filter={`url(#${id}-line)`}
+      opacity=".6"
+      style={{ stroke: tones[3] }}
+      strokeWidth="2.2"
+    />
+  </>
+);
+
+export const Straw = ({ id, tones }: { id: string; tones: Tones }) => (
+  <Layer part="straw">
+    <Gummy
+      blur={0.38}
+      box={[110, 9, 22, 41]}
+      d="M110 50L120 14C121 10.5 124 9 127 9.8C130.5 10.8 132.3 13.6 131.4 17L122 50Z"
+      id={`${id}-straw`}
+      shine={0}
+      tones={tones}
+    />
+  </Layer>
+);

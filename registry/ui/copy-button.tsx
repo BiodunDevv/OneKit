@@ -82,7 +82,7 @@ export function CopyButton({
           timer.current = setTimeout(() => setCopied(false), timeout);
         }}
         className={cn(
-          'inline-flex h-8 items-center rounded-full border px-2 text-sm font-medium transition-colors duration-200',
+          'inline-flex h-8 items-center justify-center rounded-full border px-2 text-sm font-medium transition-colors duration-200',
           'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50',
           'disabled:pointer-events-none disabled:opacity-50',
           copied

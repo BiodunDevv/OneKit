@@ -254,7 +254,7 @@ html[data-surface="brutal"]
   box-shadow: 4px 4px 0 var(--foreground);
 }
 
-html[data-surface="brutal"] :is(button, a).rounded-full {
+html[data-surface="brutal"] :is(button, a, [data-part="action"]).rounded-full {
   border-radius: 0.3rem;
 }
 
@@ -385,7 +385,7 @@ html[data-surface="retro"] :is(button, a):is(.bg-card, .bg-primary, [data-part="
     inset -2px -2px 0 var(--hi);
 }
 
-html[data-surface="retro"] :is(button, a).rounded-full {
+html[data-surface="retro"] :is(button, a, [data-part="action"]).rounded-full {
   border-radius: 0;
 }
 
@@ -595,6 +595,62 @@ html[data-surface="sketch"] [data-part="shape"] {
 
 html[data-surface="sketch"] :is([data-part="picture"], [data-part="action"], [data-part="well"]) {
   border-radius: var(--wobble);
+}
+
+/* A cut-out panel: the line runs along its edge, notch included. */
+html[data-surface="paper"] [data-part="line"] {
+  stroke: color-mix(in oklab, var(--foreground) 8%, transparent);
+}
+
+html[data-surface="clay"] [data-part="line"] {
+  stroke: color-mix(in oklab, var(--foreground) 8%, transparent);
+}
+
+html[data-surface="material"] [data-part="line"] {
+  stroke: color-mix(in oklab, var(--foreground) 8%, transparent);
+}
+
+html[data-surface="brutal"] [data-part="line"] {
+  stroke: var(--foreground);
+  stroke-width: 2px;
+}
+
+html[data-surface="sketch"] [data-part="line"] {
+  stroke: var(--ink);
+  stroke-width: 2px;
+}
+
+html[data-surface="outline"] [data-part="line"] {
+  stroke: color-mix(in oklab, var(--foreground) 34%, transparent);
+}
+
+html[data-surface="minimal"] [data-part="line"] {
+  stroke: var(--border);
+}
+
+html[data-surface="glass"] [data-part="line"] {
+  stroke: color-mix(in oklab, var(--foreground) 16%, transparent);
+}
+
+html[data-surface="glass"] [data-part="pane"] {
+  fill: var(--pane);
+}
+
+html[data-surface="neumorph"] [data-part="line"] {
+  stroke: var(--rim);
+}
+
+html[data-surface="retro"] [data-part="line"] {
+  stroke: var(--lo);
+  stroke-width: 2px;
+}
+
+html[data-surface="skeuo"] [data-part="line"] {
+  stroke: var(--drop);
+}
+
+html[data-surface="flat"] [data-part="line"] {
+  stroke: none;
 }
 
 /*

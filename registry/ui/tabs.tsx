@@ -229,7 +229,9 @@ export function TabsList({
     const root = rootRef.current;
     const viewport = viewportRef.current;
     if (!root || !viewport) return;
-    const overflow = viewport.scrollWidth > root.clientWidth + 1;
+    const overflow =
+      viewport.scrollWidth > root.clientWidth + 1 &&
+      (listRef.current?.offsetWidth || viewport.scrollWidth) > root.clientWidth + 1;
     const max = Math.max(0, viewport.scrollWidth - viewport.clientWidth);
     const rtl = getComputedStyle(viewport).direction === 'rtl';
     const fromLeft = Math.max(
