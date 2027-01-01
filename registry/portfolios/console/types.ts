@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import type { Detail } from '../shared/detail';
 import type { OutsideLink } from '../shared/elsewhere';
 
 export interface ConsoleProject {
@@ -10,6 +11,7 @@ export interface ConsoleProject {
   about: string;
   picture: ReactNode;
   demo?: ReactNode;
+  detail: Detail;
   why: string[];
   code?: { file: string; text: string; about: string };
   choices: { chose: string; over: string; because: string }[];
@@ -38,9 +40,12 @@ export interface ConsoleContent {
   links: OutsideLink[];
   note?: string;
   words: {
+    pauseScreens: string;
+    playScreens: string;
     skip: string;
     home: string;
     main: string;
+    menu: string;
     projects: string;
     projectsAbout: string;
     about: string;

@@ -4,7 +4,7 @@ import { Button } from '@/registry/ui/button';
 import { Rise } from '../shared/rise';
 import { CaseIndex } from './case-index';
 import { Hello } from './hello';
-import { at, page } from './shell';
+import { at, page } from './paths';
 import type { CasebookContent } from './types';
 import { Weekly } from './weekly';
 

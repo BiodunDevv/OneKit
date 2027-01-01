@@ -65,7 +65,7 @@ export function CopyButton({
       <motion.button
         type="button"
         aria-label={showLabel ? undefined : t('copy')}
-        whileTap={reduce ? undefined : { scale: 0.95 }}
+        whileTap={{ scale: reduce ? 1 : 0.95 }}
         transition={SPRING_PRESS}
         onClick={async (event) => {
           onClick?.(event);

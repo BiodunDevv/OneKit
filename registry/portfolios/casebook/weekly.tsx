@@ -1,10 +1,11 @@
 'use client';
 
 import { ArrowDown, ArrowLeft, ArrowRight, Undo2, WandSparkles } from 'lucide-react';
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { AnimatePresence, motion } from 'motion/react';
 import { type ElementType, useEffect, useState } from 'react';
 import { cn } from '@/lib/utils';
 import { Button } from '@/registry/ui/button';
+import { useStill } from '../shared/still';
 import { Cutout } from './cutout';
 import type { CasebookContent } from './types';
 
@@ -26,7 +27,7 @@ export function Weekly({ content, link: Link }: WeeklyProps) {
   const [at, setAt] = useState(0);
   const [right, setRight] = useState(false);
   const [ready, setReady] = useState(false);
-  const still = useReducedMotion();
+  const still = useStill();
   const now = messages[at];
 
   useEffect(() => {
@@ -92,61 +93,71 @@ export function Weekly({ content, link: Link }: WeeklyProps) {
               {now.where}
               {right ? <del className="ms-3 opacity-80">{now.bad}</del> : null}
             </p>
-            <div className="grid *:col-start-1 *:row-start-1">
+            <div className="grid *:col-start-1 *:row-start-1 max-sm:min-h-[6.9rem]">
               <AnimatePresence initial={false}>
-                <motion.p
-                  key={`${at}-${right}-${ready}`}
-                  aria-hidden="true"
-                  initial="away"
-                  animate="here"
-                  exit="gone"
-                  className={cn(
-                    'font-semibold tracking-tight',
-                    right
-                      ? 'max-w-6xl text-3xl leading-[1.12] sm:text-6xl xl:text-7xl'
-                      : 'text-[clamp(3rem,10vw,8.5rem)] leading-[1.15] sm:leading-[1.06]',
-                  )}
-                >
-                  {shown.split(' ').map((word, index) => {
-                    const tilt = tilts[(index + at) % tilts.length] ?? 0;
-                    const drop = drops[(index + at) % drops.length] ?? 0;
-                    return (
-                      <motion.span
-                        // biome-ignore lint/suspicious/noArrayIndexKey: the same word can come twice
-                        key={index}
-                        className="me-[0.24em] inline-block"
-                        variants={{
-                          away: still
-                            ? { opacity: 0, rotate: right ? 0 : tilt, y: right ? 0 : drop }
-                            : { opacity: 0, rotate: right ? tilt : tilt * 3, y: right ? 44 : -70 },
-                          here: {
-                            opacity: 1,
-                            rotate: right ? 0 : tilt,
-                            y: right ? 0 : drop,
-                            transition: still
-                              ? rest
+                {ready ? (
+                  <motion.p
+                    key={`${at}-${right}`}
+                    aria-hidden="true"
+                    initial="away"
+                    animate="here"
+                    exit="gone"
+                    className={cn(
+                      'font-semibold tracking-tight',
+                      right
+                        ? 'max-w-6xl text-3xl leading-[1.12] sm:text-6xl xl:text-7xl'
+                        : 'text-[clamp(3rem,10vw,8.5rem)] leading-[1.15] sm:leading-[1.06]',
+                    )}
+                  >
+                    {shown.split(' ').map((word, index) => {
+                      const tilt = tilts[(index + at) % tilts.length] ?? 0;
+                      const drop = drops[(index + at) % drops.length] ?? 0;
+                      return (
+                        <motion.span
+                          // biome-ignore lint/suspicious/noArrayIndexKey: the same word can come twice
+                          key={index}
+                          className="me-[0.24em] inline-block"
+                          variants={{
+                            away: still
+                              ? { opacity: 0, rotate: right ? 0 : tilt, y: right ? 0 : drop }
                               : {
-                                  type: 'spring',
-                                  duration: 0.7,
-                                  bounce: right ? 0.1 : 0.42,
-                                  delay: (right ? 0.28 : 0.1) + index * 0.045,
+                                  opacity: 0,
+                                  rotate: right ? tilt : tilt * 3,
+                                  y: right ? 44 : -70,
                                 },
-                          },
-                          gone: still
-                            ? { opacity: 0, transition: rest }
-                            : {
-                                opacity: 0,
-                                rotate: right ? 0 : tilt * 5,
-                                y: right ? -24 : 90,
-                                transition: { duration: 0.24, delay: index * 0.02, ease: 'easeIn' },
-                              },
-                        }}
-                      >
-                        {word}
-                      </motion.span>
-                    );
-                  })}
-                </motion.p>
+                            here: {
+                              opacity: 1,
+                              rotate: right ? 0 : tilt,
+                              y: right ? 0 : drop,
+                              transition: still
+                                ? rest
+                                : {
+                                    type: 'spring',
+                                    duration: 0.7,
+                                    bounce: right ? 0.1 : 0.42,
+                                    delay: (right ? 0.28 : 0.1) + index * 0.045,
+                                  },
+                            },
+                            gone: still
+                              ? { opacity: 0, transition: rest }
+                              : {
+                                  opacity: 0,
+                                  rotate: right ? 0 : tilt * 5,
+                                  y: right ? -24 : 90,
+                                  transition: {
+                                    duration: 0.24,
+                                    delay: index * 0.02,
+                                    ease: 'easeIn',
+                                  },
+                                },
+                          }}
+                        >
+                          {word}
+                        </motion.span>
+                      );
+                    })}
+                  </motion.p>
+                ) : null}
               </AnimatePresence>
             </div>
             <p

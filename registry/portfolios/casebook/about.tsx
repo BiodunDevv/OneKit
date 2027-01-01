@@ -3,7 +3,7 @@ import { Elsewhere } from '../shared/elsewhere';
 import { Rise } from '../shared/rise';
 import { Cutout } from './cutout';
 import { Hello } from './hello';
-import { page } from './shell';
+import { page } from './paths';
 import type { CasebookContent } from './types';
 
 const heading = 'text-balance font-semibold text-3xl leading-tight tracking-tight';

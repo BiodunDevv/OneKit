@@ -2,11 +2,17 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, Check, X } from 'lucide-react';
 import type { ElementType, ReactNode } from 'react';
 import { cn } from '@/lib/utils';
 import { BeforeAfterSlider } from '@/registry/ui/before-after-slider';
+import { Endless } from '../shared/endless';
+import { Opening, Peek } from '../shared/overview';
 import { Rise } from '../shared/rise';
 import { Contents } from './contents';
 import { Cutout } from './cutout';
-import { at, caseOf, focus, page } from './shell';
+import { at, caseOf, focus, page } from './paths';
+import { Sideways } from './sideways';
 import type { CasebookCase, CasebookContent } from './types';
+
+const heading =
+  'max-w-4xl text-balance font-semibold text-3xl leading-[1.05] tracking-tight sm:text-6xl';
 
 export interface CasePageProps {
   content: CasebookContent;
@@ -38,6 +44,7 @@ function Paragraphs({ texts }: { texts: string[] }) {
 
 export function CasePage({ content, item, base, link: Link }: CasePageProps) {
   const { cases, words } = content;
+  const { detail } = item;
   const index = cases.indexOf(item);
   const next = cases.length > 1 ? cases[(index + 1) % cases.length] : undefined;
   const parts = [
@@ -83,6 +90,8 @@ export function CasePage({ content, item, base, link: Link }: CasePageProps) {
           </Cutout>
         </div>
       </header>
+
+      <Opening detail={detail} className={`${page} pt-24 pb-16 lg:pt-40 lg:pb-24`} />
 
       <div className={`${page} grid gap-12 py-16 lg:grid-cols-[14rem_minmax(0,1fr)] lg:py-24`}>
         <Contents label={words.contents} parts={parts} />
@@ -194,6 +203,36 @@ export function CasePage({ content, item, base, link: Link }: CasePageProps) {
         </div>
       </div>
 
+      <section aria-labelledby="desk-title" className="pt-12 lg:pt-20">
+        <div className={page}>
+          <h2 id="desk-title" className={heading}>
+            {detail.desk.title}
+          </h2>
+          <p className="mt-6 max-w-2xl text-pretty text-lg text-muted-foreground">
+            {detail.desk.text}
+          </p>
+        </div>
+        <Sideways desk={detail.desk} />
+      </section>
+
+      <section aria-labelledby="phones-title" className="pt-16 pb-24 lg:pt-24 lg:pb-32">
+        <div className={`${page} pb-12`}>
+          <h2 id="phones-title" className={heading}>
+            {detail.phones.title}
+          </h2>
+          <p className="mt-6 max-w-2xl text-pretty text-lg text-muted-foreground">
+            {detail.phones.text}
+          </p>
+        </div>
+        <Endless
+          shape="columns"
+          views={detail.phones.views}
+          label={detail.phones.title}
+          words={words}
+          className="[--tilt:-9deg]"
+        />
+      </section>
+
       {next ? (
         <nav aria-label={words.nextCase} className="border-border border-t">
           <Link
@@ -213,6 +252,9 @@ export function CasePage({ content, item, base, link: Link }: CasePageProps) {
               <ArrowRight aria-hidden="true" className="size-5" />
             </span>
           </Link>
+          <div className={`${page} pb-16 sm:pb-24`}>
+            <Peek className="mt-0">{next.cover}</Peek>
+          </div>
         </nav>
       ) : null}
     </article>

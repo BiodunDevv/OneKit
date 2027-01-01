@@ -25,15 +25,15 @@ const small = '[rx:var(--radius-xl,0.75rem)]';
 export function Appointment() {
   return (
     <Scene label="Three large choices: Friday at 09:40, Monday at 14:00, or a call">
-      <rect x="70" y="62" width="900" height="112" className={`fill-primary ${pill}`} />
+      <rect x="70" y="62" width="660" height="112" className={`fill-primary ${pill}`} />
       <text x="118" y="134" fontSize="46" className={`${onPrimary} ${strong}`}>
         Friday 09:40
       </text>
-      <rect x="70" y="194" width="900" height="112" className={`fill-card ${pill}`} />
+      <rect x="70" y="194" width="660" height="112" className={`fill-card ${pill}`} />
       <text x="118" y="266" fontSize="46" className={strong}>
         Monday 14:00
       </text>
-      <rect x="70" y="326" width="900" height="112" className={`fill-card ${pill}`} />
+      <rect x="70" y="326" width="660" height="112" className={`fill-card ${pill}`} />
       <text x="118" y="398" fontSize="46" className={strong}>
         Call me instead
       </text>

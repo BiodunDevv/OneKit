@@ -1,7 +1,7 @@
 'use client';
 
 import { Check } from 'lucide-react';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { cn } from '@/lib/utils';
 import { AnimatedNumber } from '@/registry/ui/animated-number';
 import { Button } from '@/registry/ui/button';
@@ -41,10 +41,23 @@ export function CompareCard({
   const [matters, setMatters] = useState<string | null>(first ?? null);
   const [at, setAt] = useState(() => rows.find((row) => row.id === first)?.best ?? 0);
   const [chosen, setChosen] = useState<string | null>(null);
+  const action = useRef<HTMLButtonElement>(null);
+  const swapped = useRef(false);
   const item = items[at] ?? items[0];
   const reason = rows.find((row) => row.id === matters)?.why ?? 'Your choice';
   const columns = {
     gridTemplateColumns: `var(--label) repeat(${items.length}, minmax(3.75rem, 1fr))`,
+  };
+
+  useEffect(() => {
+    if (!swapped.current) return;
+    swapped.current = false;
+    action.current?.focus({ preventScroll: true });
+  });
+
+  const choose = (id: string | null) => {
+    swapped.current = true;
+    setChosen(id);
   };
 
   if (!item) return null;
@@ -65,7 +78,7 @@ export function CompareCard({
         <p role="status" className="min-w-0 flex-1 truncate font-medium text-sm">
           You chose {items.find((entry) => entry.id === chosen)?.name}
         </p>
-        <Button variant="ghost" size="sm" onClick={() => setChosen(null)}>
+        <Button ref={action} variant="ghost" size="sm" onClick={() => choose(null)}>
           Change
         </Button>
       </div>
@@ -74,7 +87,7 @@ export function CompareCard({
 
   const text = (index: number) =>
     cn(
-      'pointer-events-none relative min-w-0 break-words px-2 text-xs leading-tight transition-colors sm:px-3 sm:text-sm',
+      'pointer-events-none relative min-w-0 break-words px-1 text-xs leading-tight transition-colors @md:px-3 @md:text-sm',
       index === at && ready ? 'text-foreground' : 'text-muted-foreground',
     );
   const bar = (
@@ -90,7 +103,7 @@ export function CompareCard({
       data-part="surface"
       aria-busy={!ready}
       className={cn(
-        'relative isolate w-full select-none overflow-hidden rounded-3xl border bg-card p-3 text-card-foreground',
+        '@container relative isolate w-full select-none overflow-hidden rounded-3xl border bg-card p-3 text-card-foreground',
         className,
       )}
     >
@@ -106,7 +119,7 @@ export function CompareCard({
         <p className="text-muted-foreground text-sm">{ready ? reason : 'This takes a moment.'}</p>
       </div>
 
-      <div className="relative [--label:5rem] sm:[--label:8rem]">
+      <div className="relative [--label:4.5rem] @md:[--label:8rem]">
         <div className="absolute inset-y-0 right-0 left-(--label) flex">
           {items.map((entry, index) => (
             <button
@@ -151,7 +164,7 @@ export function CompareCard({
                 setAt(row.best);
               }}
               className={cn(
-                'pointer-events-auto mr-1 h-9 min-w-0 cursor-pointer rounded-xl px-2 text-left text-xs leading-tight sm:px-3 sm:text-sm transition-colors focus-visible:outline-2 focus-visible:outline-ring disabled:cursor-default',
+                'pointer-events-auto mr-1 h-9 min-w-0 cursor-pointer rounded-xl px-2 text-left text-xs leading-tight transition-colors @md:px-3 @md:text-sm focus-visible:outline-2 focus-visible:outline-ring disabled:cursor-default',
                 row.id === matters
                   ? 'font-semibold text-foreground'
                   : 'text-muted-foreground enabled:hover:bg-muted enabled:hover:text-foreground',
@@ -183,9 +196,11 @@ export function CompareCard({
           ) : null}
         </p>
         <Button
+          ref={action}
           disabled={!ready}
+          className="shrink-0"
           onClick={() => {
-            setChosen(item.id);
+            choose(item.id);
             onChoose?.(item.id);
           }}
         >

@@ -2,7 +2,7 @@ import { ArrowRight } from 'lucide-react';
 import type { ElementType } from 'react';
 import { Rise } from '../shared/rise';
 import { Cutout } from './cutout';
-import { caseOf, focus, page } from './shell';
+import { caseOf, focus, page } from './paths';
 import type { CasebookContent } from './types';
 
 export interface WorkProps {

@@ -127,6 +127,17 @@ A name is the last part of a page's address on the website. A portfolio is a
 whole website, so its name also says where it goes: `casebook-next` for Next.js,
 `casebook-vite` for Vite. It replaces your home page, and asks first.
 
+| Portfolio     | Made for              | Next.js              | Vite                 |
+| ------------- | --------------------- | -------------------- | -------------------- |
+| Casebook      | Product designers     | `casebook-next`      | `casebook-vite`      |
+| Console       | Developers            | `console-next`       | `console-vite`       |
+| Daybreak      | Product designers     | `daybreak-next`      | `daybreak-vite`      |
+| Pixel Yard    | Full-stack developers | `pixel-yard-next`    | `pixel-yard-vite`    |
+| Fifty-two     | App developers        | `fifty-two-next`     | `fifty-two-vite`     |
+| Contact Sheet | Photo studios         | `contact-sheet-next` | `contact-sheet-vite` |
+| Round Trip    | Full stack developers | `round-trip-next`    | `round-trip-vite`    |
+| Night Shift   | AI designers          | `night-shift-next`   | `night-shift-vite`   |
+
 ### `list`
 
 Shows every name you can add. Give it a word to narrow the list.

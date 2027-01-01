@@ -7,6 +7,7 @@ import {
   useState,
 } from 'react';
 import { flushSync } from 'react-dom';
+import { Glide } from './glide';
 import { themeKey } from './theme-script';
 
 const readPath = () => location.pathname.replace(/(.)\/$/, '$1');
@@ -69,6 +70,9 @@ export function PageRouter({ title, children }: PageRouterProps) {
   return (
     // biome-ignore lint/a11y/useKeyWithClickEvents: pressing Enter on a link is also a click
     // biome-ignore lint/a11y/noStaticElementInteractions: it only follows links inside it
-    <div onClick={follow}>{children(path)}</div>
+    <div onClick={follow}>
+      <Glide />
+      {children(path)}
+    </div>
   );
 }

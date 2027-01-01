@@ -24,6 +24,7 @@ export interface LiveGlobeProps {
   label?: string;
   hint?: string;
   onPlace?: (place: LiveGlobePlace | null) => void;
+  early?: boolean;
   className?: string;
 }
 
@@ -170,6 +171,7 @@ export function LiveGlobe({
   label = 'A globe showing where it is day and night now',
   hint = 'Pick a city to bring it round, or drag the globe.',
   onPlace,
+  early,
   className,
 }: LiveGlobeProps) {
   const still = useReducedMotion() ?? false;
@@ -427,7 +429,7 @@ export function LiveGlobe({
       },
     };
   };
-  const { state, wake } = useThreeStage(canvas, build, { still, version: `${still}` });
+  const { state, wake } = useThreeStage(canvas, build, { still, version: `${still}`, early });
   // biome-ignore lint/correctness/useExhaustiveDependencies: Each of these needs a new drawing.
   useEffect(wake, [wake, picked, at, places, routes]);
 

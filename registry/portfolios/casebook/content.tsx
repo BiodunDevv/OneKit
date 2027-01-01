@@ -1,3 +1,5 @@
+import { Inset, Scene } from '../shared/scene';
+import { details } from './details';
 import * as draw from './drawings';
 import * as sketch from './sketches';
 import type { CasebookContent } from './types';
@@ -19,13 +21,25 @@ export const casebook: CasebookContent = {
       year: '2026',
       summary:
         'People who missed a visit were too embarrassed to book again. We stopped telling them off and offered a new time.',
-      cover: <draw.Appointment />,
+      cover: (
+        <Scene
+          photo={{
+            src: 'photo-1758654860024-9e352f70d1f9',
+            about: 'People on chairs along both walls of a long clinic hallway',
+          }}
+        >
+          <Inset>
+            <draw.Appointment />
+          </Inset>
+        </Scene>
+      ),
       facts: [
         { label: 'My part', value: 'Research and design' },
         { label: 'With', value: 'Two nurses, one developer' },
         { label: 'Length', value: 'Ten weeks' },
         { label: 'Made for', value: 'Phones' },
       ],
+      detail: details['missed-appointment'],
       problem: [
         'When someone missed a visit, the clinic sent a letter. It listed the rules, warned about the next time and gave a phone number that was often busy.',
         'Nurses told us the letter worked too well. People felt ashamed and did not come back, even when they needed to.',
@@ -77,13 +91,25 @@ export const casebook: CasebookContent = {
       year: '2025',
       summary:
         'The sign said cancelled and nothing else. Now it says how to get home, and that your ticket still works.',
-      cover: <draw.Ferry />,
+      cover: (
+        <Scene
+          photo={{
+            src: 'photo-1781786438702-cdc788dcb5c8',
+            about: 'A passenger ferry crossing a calm blue sea',
+          }}
+        >
+          <Inset>
+            <draw.Ferry />
+          </Inset>
+        </Scene>
+      ),
       facts: [
         { label: 'My part', value: 'Lead designer' },
         { label: 'With', value: 'The harbour crew' },
         { label: 'Length', value: 'One winter' },
         { label: 'Made for', value: 'Signs and phones' },
       ],
+      detail: details['cancelled-ferry'],
       problem: [
         'In bad weather the boat stops. The sign on the quay changed one word, and everyone walked to the same small window to ask the same question.',
         'The crew already knew the answer. It was on a sheet of paper behind the glass.',
@@ -134,13 +160,25 @@ export const casebook: CasebookContent = {
       year: '2024',
       summary:
         'A lost parcel meant a form, a photo and a wait. We asked what would happen if the shop simply believed people.',
-      cover: <draw.Parcel />,
+      cover: (
+        <Scene
+          photo={{
+            src: 'photo-1631010231931-d2c396b444ec',
+            about: 'Two cardboard parcels with blank labels',
+          }}
+        >
+          <Inset>
+            <draw.Parcel />
+          </Inset>
+        </Scene>
+      ),
       facts: [
         { label: 'My part', value: 'Design and prototype' },
         { label: 'With', value: 'The support team' },
         { label: 'Length', value: 'Six weeks' },
         { label: 'Made for', value: 'Web' },
       ],
+      detail: details['lost-parcel'],
       problem: [
         'The form asked for a receipt, a photo of the doorstep and a reason. Most of it was already known, and nobody read the rest.',
         'People who had lost one thing were being asked to prove it.',
@@ -185,13 +223,25 @@ export const casebook: CasebookContent = {
       year: '2023',
       summary:
         'The display said F22. It now says the water pressure is low, and which tap to open.',
-      cover: <draw.Boiler />,
+      cover: (
+        <Scene
+          photo={{
+            src: 'photo-1599028274511-e02a767949a3',
+            about: 'An old white radiator under a window',
+          }}
+        >
+          <Inset>
+            <draw.Boiler />
+          </Inset>
+        </Scene>
+      ),
       facts: [
         { label: 'My part', value: 'Words and screens' },
         { label: 'With', value: 'Three engineers' },
         { label: 'Length', value: 'Four months' },
         { label: 'Made for', value: 'A small display' },
       ],
+      detail: details['cold-boiler'],
       problem: [
         'A cold house, a code and a manual nobody can find. Most faults on this boiler can be fixed by the person standing in front of it.',
       ],
@@ -368,6 +418,8 @@ export const casebook: CasebookContent = {
   },
 
   words: {
+    pauseScreens: 'Stop the moving screens',
+    playScreens: 'Let the screens move',
     skip: 'Skip to the content',
     home: 'home',
     menu: 'Main',

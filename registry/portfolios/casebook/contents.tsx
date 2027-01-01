@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { cn } from '@/lib/utils';
-import { focus } from './shell';
+import { focus } from './paths';
 
 export interface ContentsProps {
   label: string;

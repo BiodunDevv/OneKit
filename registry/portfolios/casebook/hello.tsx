@@ -4,7 +4,7 @@ import { ArrowUpRight, Mail } from 'lucide-react';
 import { Contact } from '@/registry/blocks/contact';
 import { hostOf } from '../shared/elsewhere';
 import { Rise } from '../shared/rise';
-import { page } from './shell';
+import { page } from './paths';
 import type { CasebookContent } from './types';
 
 export function Hello({ content }: { content: CasebookContent }) {

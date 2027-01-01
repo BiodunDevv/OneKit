@@ -610,3 +610,10 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
+
+## Unsplash photos
+
+The portfolios in `registry/portfolios` link to photos on Unsplash. The photographers are named in
+`CREDITS.md`. The [Unsplash License](https://unsplash.com/license) lets people download, copy, change and
+use the photos for free, for paid work too, without asking. They may not be sold without real changes, or
+collected to build a similar service.

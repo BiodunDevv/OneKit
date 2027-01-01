@@ -3,12 +3,16 @@
 import { type ReactNode, useEffect, useRef, useState } from 'react';
 import { cn } from '@/lib/utils';
 
+export const enter =
+  'transition-[opacity,translate] duration-1000 ease-[cubic-bezier(0.16,1,0.3,1)] motion-safe:starting:translate-y-6 motion-safe:starting:opacity-0';
+
 export interface RiseProps {
   children: ReactNode;
+  delay?: number;
   className?: string;
 }
 
-export function Rise({ children, className }: RiseProps) {
+export function Rise({ children, delay, className }: RiseProps) {
   const box = useRef<HTMLDivElement>(null);
   const [waits, setWaits] = useState(false);
 
@@ -37,9 +41,10 @@ export function Rise({ children, className }: RiseProps) {
   return (
     <div
       ref={box}
+      style={waits || !delay ? undefined : { transitionDelay: `${delay}ms` }}
       className={cn(
-        'transition-[opacity,translate] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]',
-        waits && 'translate-y-8 opacity-0',
+        'transition-[opacity,translate] duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)]',
+        waits && 'translate-y-10 opacity-0',
         className,
       )}
     >

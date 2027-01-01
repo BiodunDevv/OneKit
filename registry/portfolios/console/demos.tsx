@@ -1,10 +1,11 @@
 'use client';
 
 import { Play, Plug } from 'lucide-react';
-import { LayoutGroup, motion, useReducedMotion } from 'motion/react';
+import { LayoutGroup, motion } from 'motion/react';
 import { useEffect, useId, useState } from 'react';
 import { cn } from '@/lib/utils';
 import { Button } from '@/registry/ui/button';
+import { useStill } from '../shared/still';
 import {
   type Bucket,
   type Change,
@@ -25,7 +26,7 @@ const field =
 const full: Queue = { waiting: [1, 2, 3, 4, 5, 6], held: null, done: [] };
 
 function Job({ id, look }: { id: number; look: 'waiting' | 'held' | 'done' }) {
-  const still = useReducedMotion();
+  const still = useStill();
   return (
     <motion.li
       layoutId={`job-${id}`}

@@ -3,12 +3,18 @@ import type { ElementType } from 'react';
 import { Button } from '@/registry/ui/button';
 import { CopyButton } from '@/registry/ui/copy-button';
 import { hostOf } from '../shared/elsewhere';
+import { Endless } from '../shared/endless';
+import { Opening, Peek } from '../shared/overview';
 import { Rise } from '../shared/rise';
 import { focus, page, projectOf } from './paths';
+import { Tour } from './tour';
 import type { ConsoleContent, ConsoleProject } from './types';
 
 const heading = 'text-balance font-semibold text-3xl leading-tight tracking-tight';
 const row = 'grid gap-x-12 gap-y-8 pt-20 lg:grid-cols-[minmax(0,17rem)_minmax(0,1fr)] lg:pt-28';
+
+const large =
+  'max-w-4xl text-balance font-semibold text-3xl leading-[1.08] tracking-tight sm:text-5xl';
 
 export interface ProjectPageProps {
   content: ConsoleContent;
@@ -19,6 +25,7 @@ export interface ProjectPageProps {
 
 export function ProjectPage({ content, item, base, link: Link }: ProjectPageProps) {
   const { projects, words } = content;
+  const { detail } = item;
   const next = projects[(projects.indexOf(item) + 1) % projects.length];
   return (
     <article className={page}>
@@ -62,6 +69,18 @@ export function ProjectPage({ content, item, base, link: Link }: ProjectPageProp
       >
         {item.demo ?? item.picture}
       </div>
+
+      <Opening detail={detail} className="py-24 lg:py-36" />
+
+      <section aria-labelledby="desk-title">
+        <h2 id="desk-title" className={large}>
+          {detail.desk.title}
+        </h2>
+        <p className="mt-5 max-w-2xl text-pretty text-lg text-muted-foreground leading-relaxed">
+          {detail.desk.text}
+        </p>
+        <Tour desk={detail.desk} />
+      </section>
 
       <section aria-labelledby="why-title">
         <Rise className={row}>
@@ -129,6 +148,22 @@ export function ProjectPage({ content, item, base, link: Link }: ProjectPageProp
         </Rise>
       </section>
 
+      <section aria-labelledby="phones-title" className="pt-28 lg:pt-40">
+        <h2 id="phones-title" className={large}>
+          {detail.phones.title}
+        </h2>
+        <p className="mt-5 max-w-2xl text-pretty text-lg text-muted-foreground leading-relaxed">
+          {detail.phones.text}
+        </p>
+        <Endless
+          shape="columns"
+          views={detail.phones.views}
+          label={detail.phones.title}
+          words={words}
+          className="mx-[calc(50%-50vw)] mt-12"
+        />
+      </section>
+
       <section aria-labelledby="limits-title">
         <Rise className={row}>
           <h2 id="limits-title" className={heading}>
@@ -159,6 +194,7 @@ export function ProjectPage({ content, item, base, link: Link }: ProjectPageProp
               className="size-8 transition-transform duration-300 group-hover:translate-x-1.5 motion-reduce:transition-none rtl:rotate-180"
             />
           </Link>
+          <Peek className="mt-0 mb-20">{next.picture}</Peek>
         </nav>
       ) : null}
     </article>

@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import type { Detail } from '../shared/detail';
 
 export interface CasebookLink {
   label: string;
@@ -25,6 +26,7 @@ export interface CasebookCase {
   summary: string;
   cover: ReactNode;
   facts: { label: string; value: string }[];
+  detail: Detail;
   problem: string[];
   attempts: CasebookAttempt[];
   steps: CasebookStep[];
@@ -66,6 +68,8 @@ export interface CasebookContent {
   links: CasebookLink[];
   note?: string;
   words: {
+    pauseScreens: string;
+    playScreens: string;
     skip: string;
     home: string;
     menu: string;

@@ -4,7 +4,7 @@ import { ArrowRight } from 'lucide-react';
 import { type ElementType, useState } from 'react';
 import { cn } from '@/lib/utils';
 import { Cutout } from './cutout';
-import { caseOf, focus } from './shell';
+import { caseOf, focus } from './paths';
 import type { CasebookContent } from './types';
 
 export interface CaseIndexProps {

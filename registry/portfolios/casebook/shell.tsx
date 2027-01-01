@@ -2,17 +2,8 @@ import { ArrowUp, ArrowUpRight } from 'lucide-react';
 import type { ElementType, ReactNode } from 'react';
 import { NotchNavbar } from '@/registry/ui/notch-navbar';
 import { ThemeButton } from '../shared/theme-button';
+import { at, focus, homeOf, page } from './paths';
 import type { CasebookContent } from './types';
-
-export const focus =
-  'rounded-sm focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-offset-4';
-
-export const page = 'mx-auto w-full max-w-7xl px-5 sm:px-8';
-
-export const homeOf = (base: string) => (base === '/' ? '/' : base.replace(/\/$/, ''));
-export const at = (base: string, name: string) => `${base.replace(/\/$/, '')}/${name}`;
-export const caseOf = (base: string, slug: string) =>
-  `${base.replace(/\/$/, '')}/work/${encodeURIComponent(slug)}`;
 
 export interface ShellProps {
   content: CasebookContent;

@@ -253,6 +253,7 @@ function start(
   build: StageBuild,
   still: () => boolean,
   report: (state: StageState) => void,
+  early: boolean,
 ) {
   const host = canvas.parentElement as HTMLElement;
   const paper = canvas.getContext('2d');
@@ -273,14 +274,14 @@ function start(
 
   const runner: Runner = {
     wake() {
-      if (stage && visible && !document.hidden) rouse(runner);
+      if (stage && (visible || !shown) && !document.hidden) rouse(runner);
     },
     refit() {
       resized = true;
       runner.wake();
     },
     step(now) {
-      if (gone || !stage || !opened || !paper || !visible || document.hidden) {
+      if (gone || !stage || !opened || !paper || (!visible && shown) || document.hidden) {
         last = 0;
         return false;
       }
@@ -342,7 +343,7 @@ function start(
         shown = true;
         report('ready');
       }
-      if (more) return true;
+      if (more && visible) return true;
       last = 0;
       return false;
     },
@@ -419,6 +420,17 @@ function start(
     runner.wake();
   };
 
+  const ahead = early
+    ? setTimeout(() => {
+        const ready = () => {
+          if (begun || gone) return;
+          near.disconnect();
+          begin();
+        };
+        if ('requestIdleCallback' in window) requestIdleCallback(ready, { timeout: 2000 });
+        else ready();
+      }, 1800)
+    : undefined;
   near.observe(canvas);
   seen.observe(canvas);
   bounds.observe(canvas);
@@ -434,6 +446,7 @@ function start(
       gone = true;
       runners.delete(runner);
       awake.delete(runner);
+      clearTimeout(ahead);
       near.disconnect();
       seen.disconnect();
       bounds.disconnect();
@@ -454,7 +467,11 @@ function start(
 export function useThreeStage(
   canvas: RefObject<HTMLCanvasElement | null>,
   build: StageBuild,
-  { still = false, version = '' }: { still?: boolean; version?: string } = {},
+  {
+    still = false,
+    version = '',
+    early = false,
+  }: { still?: boolean; version?: string; early?: boolean } = {},
 ) {
   const [state, setState] = useState<StageState>('waiting');
   const latest = useRef(build);
@@ -477,6 +494,7 @@ export function useThreeStage(
       (view) => latest.current(view),
       () => quiet.current,
       setState,
+      early,
     );
     running.current = stage;
     return () => {

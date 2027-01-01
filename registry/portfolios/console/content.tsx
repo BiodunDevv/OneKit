@@ -1,4 +1,6 @@
+import { Inset, Scene } from '../shared/scene';
 import { NextupDemo, PlainlyDemo, RelayDemo, TurnstileDemo } from './demos';
+import { details } from './details';
 import {
   NextupPicture,
   PlainlyPicture,
@@ -24,8 +26,20 @@ export const consoleContent: ConsoleContent = {
       line: 'A job line that survives a power cut.',
       about:
         'Relay runs small jobs one after another. If the machine stops in the middle of one, that job goes back to the front of the line.',
-      picture: <RelayPicture />,
+      picture: (
+        <Scene
+          photo={{
+            src: 'photo-1683322499436-f4383dd59f5a',
+            about: 'Blue network cables coming together in the dark',
+          }}
+        >
+          <Inset>
+            <RelayPicture />
+          </Inset>
+        </Scene>
+      ),
       demo: <RelayDemo />,
+      detail: details.relay,
       why: [
         'The first job line I wrote removed a job as soon as it started. When the machine stopped, that job was gone and nobody knew.',
         'Relay keeps hold of a job until it is finished. Starting and finishing are two separate moments, and that is the whole idea.',
@@ -64,8 +78,20 @@ export const consoleContent: ConsoleContent = {
       line: 'Says what changed in a settings file, in words.',
       about:
         'Give Plainly two versions of a settings file. It tells you what was added, removed and changed, in sentences anyone can read.',
-      picture: <PlainlyPicture />,
+      picture: (
+        <Scene
+          photo={{
+            src: 'photo-1763568258191-4095520e045b',
+            about: 'A laptop, a notebook and a mug on a wooden desk',
+          }}
+        >
+          <Inset>
+            <PlainlyPicture />
+          </Inset>
+        </Scene>
+      ),
       demo: <PlainlyDemo />,
+      detail: details.plainly,
       why: [
         'Red and green lines are fine for people who read them all day. Everyone else has to ask what they mean.',
         'I wanted the person who approves a change to understand it without asking me.',
@@ -105,8 +131,20 @@ export const consoleContent: ConsoleContent = {
       line: 'Lets a crowd in without breaking the door.',
       about:
         'Turnstile slows down anyone who asks for too much at once. Everybody gets a few passes, and a new one arrives every moment.',
-      picture: <TurnstilePicture />,
+      picture: (
+        <Scene
+          photo={{
+            src: 'photo-1785444817360-56e4b40da98d',
+            about: 'A row of ticket gates in a bright station',
+          }}
+        >
+          <Inset>
+            <TurnstilePicture />
+          </Inset>
+        </Scene>
+      ),
       demo: <TurnstileDemo />,
+      detail: details.turnstile,
       why: [
         'One busy script can slow a service down for everyone. Blocking it is unfair when it only made a short burst.',
         'With passes, a short burst is fine. Only asking too much for too long has to wait.',
@@ -145,8 +183,20 @@ export const consoleContent: ConsoleContent = {
       line: 'Write a schedule the way you would say it.',
       about:
         'Type “every friday at 4:30 pm” and Nextup gives you the real dates. You see them before anything is saved.',
-      picture: <NextupPicture />,
+      picture: (
+        <Scene
+          photo={{
+            src: 'photo-1606327054476-256fc9690fe2',
+            about: 'A printed calendar of the year on a white desk',
+          }}
+        >
+          <Inset>
+            <NextupPicture />
+          </Inset>
+        </Scene>
+      ),
       demo: <NextupDemo />,
+      detail: details.nextup,
       why: [
         'Schedules are often written as five numbers and stars. I have got them wrong more than once, and only found out on the day.',
         'Showing the next dates at once means a mistake is seen while you are still typing.',
@@ -280,9 +330,12 @@ export const consoleContent: ConsoleContent = {
   ],
   note: 'Sample text. Noor and these projects are made up.',
   words: {
+    pauseScreens: 'Stop the moving screens',
+    playScreens: 'Let the screens move',
     skip: 'Skip to the page',
     home: 'home',
     main: 'Main',
+    menu: 'Menu',
     projects: 'Projects',
     projectsAbout: 'Small parts that do one thing. Each one runs on its own page.',
     about: 'About',

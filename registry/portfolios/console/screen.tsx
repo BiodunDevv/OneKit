@@ -1,11 +1,12 @@
 'use client';
 
 import { ArrowRight, Mail } from 'lucide-react';
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { AnimatePresence, motion } from 'motion/react';
 import { type ElementType, useEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { cn } from '@/lib/utils';
 import { Button } from '@/registry/ui/button';
+import { useStill } from '../shared/still';
 import { type Answer, answer } from './command';
 import { CommandLine } from './command-line';
 import { addressOf } from './go';
@@ -162,7 +163,7 @@ export interface ScreenProps {
 
 export function Screen({ content, base, link: Link }: ScreenProps) {
   const { projects, start, words } = content;
-  const still = useReducedMotion();
+  const still = useStill();
   const [text, setText] = useState(start);
   const [ran, setRan] = useState(() => ({ id: 0, answer: answer(start, content) }));
   const [goal, setGoal] = useState(homeOf(base));

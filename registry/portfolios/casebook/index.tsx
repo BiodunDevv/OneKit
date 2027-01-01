@@ -4,7 +4,8 @@ import { About } from './about';
 import { CasePage } from './case-page';
 import { casebook } from './content';
 import { Home } from './home';
-import { at, page, Shell } from './shell';
+import { at, page } from './paths';
+import { Shell } from './shell';
 import type { CasebookContent } from './types';
 import { Work } from './work';
 

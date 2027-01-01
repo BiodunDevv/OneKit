@@ -1,0 +1,27 @@
+export const basicWords = {
+  skip: 'Skip to the page',
+  home: 'home',
+  main: 'Main',
+  menu: 'Menu',
+  close: 'Close',
+  contact: 'Contact',
+  email: 'Email',
+  top: 'Back to the top',
+  opens: 'Opens {site} in a new tab',
+  newTab: 'opens in a new tab',
+  ask: 'Say hello',
+  askAbout: 'Tell me about it. A few lines are enough.',
+  write: 'Write the email',
+  subject: 'Hello from your website',
+  opened: 'Your email app is open',
+  openedAbout: 'The message is filled in. Press send there and it is on its way.',
+  again: 'Write another',
+  next: 'Next',
+  missing: 'This page is not here',
+  missingAbout: 'The link may be old, or there may be a small mistake in the address.',
+  pauseScreens: 'Stop the moving screens',
+  playScreens: 'Let the screens move',
+  backHome: 'Go to the home page',
+};
+
+export type BasicWords = typeof basicWords;

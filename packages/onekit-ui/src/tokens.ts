@@ -173,6 +173,7 @@ export type PresetName =
 type Accent = { primary: string; ring: string; onPrimary?: string; destructive?: string };
 
 const onDeep = 'oklch(0.975 0.008 85)';
+const onPale = 'oklch(0.141 0.006 71)';
 
 function accent(
   light: Accent,
@@ -207,7 +208,7 @@ export const presets: Record<PresetName, Record<Mode, Partial<Theme>>> = {
   ember: { light: {}, dark: {} },
   navy: accent(
     { primary: 'oklch(0.255 0.059 267)', ring: 'oklch(0.499 0.155 38)' },
-    { primary: 'oklch(0.953 0.016 86)', ring: 'oklch(0.798 0.13 52)' },
+    { primary: 'oklch(0.953 0.016 86)', onPrimary: onPale, ring: 'oklch(0.798 0.13 52)' },
     emberStops['ember-from'],
     emberStops['ember-via'],
     emberStops['ember-to'],
@@ -256,7 +257,7 @@ export const presets: Record<PresetName, Record<Mode, Partial<Theme>>> = {
   ),
   graphite: accent(
     { primary: 'oklch(0.24 0.008 260)', ring: 'oklch(0.47 0.13 135)' },
-    { primary: 'oklch(0.94 0.004 260)', ring: 'oklch(0.87 0.2 125)' },
+    { primary: 'oklch(0.94 0.004 260)', onPrimary: onPale, ring: 'oklch(0.87 0.2 125)' },
     'oklch(0.72 0.17 135)',
     'oklch(0.85 0.21 125)',
     'oklch(0.93 0.17 110)',
@@ -296,7 +297,7 @@ export const presets: Record<PresetName, Record<Mode, Partial<Theme>>> = {
   ),
   onyx: accent(
     { primary: 'oklch(0.22 0.006 80)', ring: 'oklch(0.48 0.095 80)' },
-    { primary: 'oklch(0.93 0.008 85)', ring: 'oklch(0.83 0.12 85)' },
+    { primary: 'oklch(0.93 0.008 85)', onPrimary: onPale, ring: 'oklch(0.83 0.12 85)' },
     'oklch(0.64 0.11 75)',
     'oklch(0.77 0.125 82)',
     'oklch(0.9 0.09 92)',

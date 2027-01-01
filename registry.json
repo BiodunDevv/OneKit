@@ -14043,9 +14043,10 @@
       "name": "portfolio-shared",
       "type": "registry:block",
       "title": "Portfolio parts",
-      "description": "The parts every portfolio uses: the theme button, outside links and sections that rise into view.",
-      "dependencies": ["lucide-react"],
+      "description": "The parts every portfolio uses: smooth scrolling, photos, the theme button and sections that rise into view.",
+      "dependencies": ["lenis", "lucide-react", "motion"],
       "registryDependencies": [
+        "@onekit/iphone-17-pro",
         "@onekit/licenses",
         "@onekit/theme",
         "@onekit/theme-toggle",
@@ -14053,14 +14054,44 @@
       ],
       "files": [
         {
+          "path": "registry/portfolios/shared/drift.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/shared/drift.tsx"
+        },
+        {
           "path": "registry/portfolios/shared/elsewhere.tsx",
           "type": "registry:component",
           "target": "components/portfolios/shared/elsewhere.tsx"
         },
         {
+          "path": "registry/portfolios/shared/glide.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/shared/glide.tsx"
+        },
+        {
+          "path": "registry/portfolios/shared/lit.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/shared/lit.tsx"
+        },
+        {
+          "path": "registry/portfolios/shared/photo.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/shared/photo.tsx"
+        },
+        {
           "path": "registry/portfolios/shared/rise.tsx",
           "type": "registry:component",
           "target": "components/portfolios/shared/rise.tsx"
+        },
+        {
+          "path": "registry/portfolios/shared/scene.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/shared/scene.tsx"
+        },
+        {
+          "path": "registry/portfolios/shared/still.ts",
+          "type": "registry:component",
+          "target": "components/portfolios/shared/still.ts"
         },
         {
           "path": "registry/portfolios/shared/theme-button.tsx",
@@ -14081,6 +14112,27 @@
           }
         }
       }
+    },
+    {
+      "name": "portfolio-ripples",
+      "type": "registry:block",
+      "title": "Portfolio ripples",
+      "description": "Water that moves over a photo, part of OneKit.",
+      "dependencies": ["three"],
+      "registryDependencies": [
+        "@onekit/licenses",
+        "@onekit/portfolio-shared",
+        "@onekit/theme",
+        "@onekit/three-stage"
+      ],
+      "files": [
+        {
+          "path": "registry/portfolios/shared/ripples.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/shared/ripples.tsx"
+        }
+      ],
+      "devDependencies": ["@types/three"]
     },
     {
       "name": "portfolio-next",
@@ -14131,7 +14183,8 @@
         "@onekit/portfolio-shared",
         "@onekit/theme",
         "@onekit/use-radius",
-        "@onekit/utils"
+        "@onekit/utils",
+        "@onekit/portfolio-details"
       ],
       "files": [
         {
@@ -14165,6 +14218,11 @@
           "target": "components/portfolios/casebook/cutout.tsx"
         },
         {
+          "path": "registry/portfolios/casebook/details.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/casebook/details.tsx"
+        },
+        {
           "path": "registry/portfolios/casebook/drawings.tsx",
           "type": "registry:component",
           "target": "components/portfolios/casebook/drawings.tsx"
@@ -14185,9 +14243,19 @@
           "target": "components/portfolios/casebook/index.tsx"
         },
         {
+          "path": "registry/portfolios/casebook/paths.ts",
+          "type": "registry:component",
+          "target": "components/portfolios/casebook/paths.ts"
+        },
+        {
           "path": "registry/portfolios/casebook/shell.tsx",
           "type": "registry:component",
           "target": "components/portfolios/casebook/shell.tsx"
+        },
+        {
+          "path": "registry/portfolios/casebook/sideways.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/casebook/sideways.tsx"
         },
         {
           "path": "registry/portfolios/casebook/sketches.tsx",
@@ -14281,7 +14349,9 @@
         "@onekit/portfolio-shared",
         "@onekit/theme",
         "@onekit/theme-toggle",
-        "@onekit/utils"
+        "@onekit/utils",
+        "@onekit/portfolio-details",
+        "@onekit/portfolio-pages"
       ],
       "files": [
         {
@@ -14308,6 +14378,11 @@
           "path": "registry/portfolios/console/demos.tsx",
           "type": "registry:component",
           "target": "components/portfolios/console/demos.tsx"
+        },
+        {
+          "path": "registry/portfolios/console/details.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/console/details.tsx"
         },
         {
           "path": "registry/portfolios/console/go.ts",
@@ -14375,6 +14450,11 @@
           "target": "components/portfolios/console/shell.tsx"
         },
         {
+          "path": "registry/portfolios/console/tour.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/console/tour.tsx"
+        },
+        {
           "path": "registry/portfolios/console/types.ts",
           "type": "registry:component",
           "target": "components/portfolios/console/types.ts"
@@ -14431,6 +14511,1182 @@
       "files": [
         {
           "path": "registry/portfolios/console/vite/app.tsx",
+          "type": "registry:file",
+          "target": "~/src/App.tsx"
+        }
+      ]
+    },
+    {
+      "name": "portfolio-pages",
+      "type": "registry:block",
+      "title": "Portfolio pages",
+      "description": "The page frame, menus, contact form and footer that several portfolios share.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "@onekit/licenses",
+        "@onekit/button",
+        "@onekit/contact",
+        "@onekit/portfolio-shared",
+        "@onekit/theme",
+        "@onekit/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/portfolios/shared/foot.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/shared/foot.tsx"
+        },
+        {
+          "path": "registry/portfolios/shared/frame.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/shared/frame.tsx"
+        },
+        {
+          "path": "registry/portfolios/shared/hello.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/shared/hello.tsx"
+        },
+        {
+          "path": "registry/portfolios/shared/history.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/shared/history.tsx"
+        },
+        {
+          "path": "registry/portfolios/shared/missing.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/shared/missing.tsx"
+        },
+        {
+          "path": "registry/portfolios/shared/mix.ts",
+          "type": "registry:component",
+          "target": "components/portfolios/shared/mix.ts"
+        },
+        {
+          "path": "registry/portfolios/shared/paths.ts",
+          "type": "registry:component",
+          "target": "components/portfolios/shared/paths.ts"
+        },
+        {
+          "path": "registry/portfolios/shared/phone-menu.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/shared/phone-menu.tsx"
+        },
+        {
+          "path": "registry/portfolios/shared/words.ts",
+          "type": "registry:component",
+          "target": "components/portfolios/shared/words.ts"
+        },
+        {
+          "path": "registry/portfolios/shared/drop.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/shared/drop.tsx"
+        },
+        {
+          "path": "registry/portfolios/shared/turned.ts",
+          "type": "registry:component",
+          "target": "components/portfolios/shared/turned.ts"
+        }
+      ]
+    },
+    {
+      "name": "portfolio-details",
+      "type": "registry:block",
+      "title": "Portfolio project pages",
+      "description": "The phone and computer screens, moving rows and scroll steps that the portfolio project pages share.",
+      "dependencies": ["lucide-react", "motion"],
+      "registryDependencies": [
+        "@onekit/licenses",
+        "@onekit/theme",
+        "@onekit/utils",
+        "@onekit/portfolio-shared"
+      ],
+      "files": [
+        {
+          "path": "registry/portfolios/shared/detail.ts",
+          "type": "registry:component",
+          "target": "components/portfolios/shared/detail.ts"
+        },
+        {
+          "path": "registry/portfolios/shared/endless.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/shared/endless.tsx"
+        },
+        {
+          "path": "registry/portfolios/shared/overview.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/shared/overview.tsx"
+        },
+        {
+          "path": "registry/portfolios/shared/screens.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/shared/screens.tsx"
+        },
+        {
+          "path": "registry/portfolios/shared/stage.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/shared/stage.tsx"
+        },
+        {
+          "path": "registry/portfolios/shared/swell.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/shared/swell.tsx"
+        }
+      ]
+    },
+    {
+      "name": "daybreak",
+      "type": "registry:block",
+      "title": "Daybreak",
+      "description": "A product designer's portfolio with a full-screen photo that changes with the time of day.",
+      "dependencies": ["lucide-react", "motion"],
+      "registryDependencies": [
+        "@onekit/licenses",
+        "@onekit/button",
+        "@onekit/faq",
+        "@onekit/portfolio-pages",
+        "@onekit/portfolio-shared",
+        "@onekit/theme",
+        "@onekit/utils",
+        "@onekit/portfolio-details"
+      ],
+      "files": [
+        {
+          "path": "registry/portfolios/daybreak/about.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/daybreak/about.tsx"
+        },
+        {
+          "path": "registry/portfolios/daybreak/card.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/daybreak/card.tsx"
+        },
+        {
+          "path": "registry/portfolios/daybreak/content.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/daybreak/content.tsx"
+        },
+        {
+          "path": "registry/portfolios/daybreak/day.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/daybreak/day.tsx"
+        },
+        {
+          "path": "registry/portfolios/daybreak/details.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/daybreak/details.tsx"
+        },
+        {
+          "path": "registry/portfolios/daybreak/end.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/daybreak/end.tsx"
+        },
+        {
+          "path": "registry/portfolios/daybreak/header.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/daybreak/header.tsx"
+        },
+        {
+          "path": "registry/portfolios/daybreak/hero.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/daybreak/hero.tsx"
+        },
+        {
+          "path": "registry/portfolios/daybreak/home.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/daybreak/home.tsx"
+        },
+        {
+          "path": "registry/portfolios/daybreak/index.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/daybreak/index.tsx"
+        },
+        {
+          "path": "registry/portfolios/daybreak/menu.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/daybreak/menu.tsx"
+        },
+        {
+          "path": "registry/portfolios/daybreak/offers.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/daybreak/offers.tsx"
+        },
+        {
+          "path": "registry/portfolios/daybreak/project-page.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/daybreak/project-page.tsx"
+        },
+        {
+          "path": "registry/portfolios/daybreak/screens.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/daybreak/screens.tsx"
+        },
+        {
+          "path": "registry/portfolios/daybreak/stack.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/daybreak/stack.tsx"
+        },
+        {
+          "path": "registry/portfolios/daybreak/sun.ts",
+          "type": "registry:component",
+          "target": "components/portfolios/daybreak/sun.ts"
+        },
+        {
+          "path": "registry/portfolios/daybreak/sunrise.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/daybreak/sunrise.tsx"
+        },
+        {
+          "path": "registry/portfolios/daybreak/types.ts",
+          "type": "registry:component",
+          "target": "components/portfolios/daybreak/types.ts"
+        },
+        {
+          "path": "registry/portfolios/daybreak/work.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/daybreak/work.tsx"
+        }
+      ]
+    },
+    {
+      "name": "daybreak-next",
+      "type": "registry:block",
+      "title": "Daybreak for Next.js",
+      "description": "The Daybreak portfolio as pages in a Next.js app.",
+      "registryDependencies": ["@onekit/daybreak", "@onekit/licenses", "@onekit/portfolio-next"],
+      "docs": "Your words go in components/portfolios/daybreak/content.tsx.",
+      "files": [
+        {
+          "path": "registry/portfolios/daybreak/next/layout.tsx",
+          "type": "registry:page",
+          "target": "app/layout.tsx"
+        },
+        {
+          "path": "registry/portfolios/daybreak/next/page.tsx",
+          "type": "registry:page",
+          "target": "app/page.tsx"
+        },
+        {
+          "path": "registry/portfolios/daybreak/next/about.tsx",
+          "type": "registry:page",
+          "target": "app/about/page.tsx"
+        },
+        {
+          "path": "registry/portfolios/daybreak/next/work.tsx",
+          "type": "registry:page",
+          "target": "app/work/page.tsx"
+        },
+        {
+          "path": "registry/portfolios/daybreak/next/project.tsx",
+          "type": "registry:page",
+          "target": "app/work/[slug]/page.tsx"
+        },
+        {
+          "path": "registry/portfolios/daybreak/next/not-found.tsx",
+          "type": "registry:page",
+          "target": "app/not-found.tsx"
+        }
+      ]
+    },
+    {
+      "name": "daybreak-vite",
+      "type": "registry:block",
+      "title": "Daybreak for Vite",
+      "description": "The Daybreak portfolio as a Vite app.",
+      "registryDependencies": ["@onekit/daybreak", "@onekit/licenses", "@onekit/portfolio-vite"],
+      "docs": "Your words go in src/components/portfolios/daybreak/content.tsx.",
+      "files": [
+        {
+          "path": "registry/portfolios/daybreak/vite/app.tsx",
+          "type": "registry:file",
+          "target": "~/src/App.tsx"
+        }
+      ]
+    },
+    {
+      "name": "pixel-yard",
+      "type": "registry:block",
+      "title": "Pixel Yard",
+      "description": "A full-stack developer's portfolio where photos sharpen out of pixels, with real app screens and a live globe.",
+      "dependencies": ["lucide-react", "motion"],
+      "registryDependencies": [
+        "@onekit/licenses",
+        "@onekit/bouncy-accordion",
+        "@onekit/button",
+        "@onekit/faq",
+        "@onekit/live-globe",
+        "@onekit/portfolio-pages",
+        "@onekit/portfolio-ripples",
+        "@onekit/portfolio-shared",
+        "@onekit/theme",
+        "@onekit/utils",
+        "@onekit/portfolio-details",
+        "@onekit/wave-grid"
+      ],
+      "files": [
+        {
+          "path": "registry/portfolios/pixel-yard/about.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/pixel-yard/about.tsx"
+        },
+        {
+          "path": "registry/portfolios/pixel-yard/bar.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/pixel-yard/bar.tsx"
+        },
+        {
+          "path": "registry/portfolios/pixel-yard/cards.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/pixel-yard/cards.tsx"
+        },
+        {
+          "path": "registry/portfolios/pixel-yard/content.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/pixel-yard/content.tsx"
+        },
+        {
+          "path": "registry/portfolios/pixel-yard/details.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/pixel-yard/details.tsx"
+        },
+        {
+          "path": "registry/portfolios/pixel-yard/edge.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/pixel-yard/edge.tsx"
+        },
+        {
+          "path": "registry/portfolios/pixel-yard/faces.ts",
+          "type": "registry:component",
+          "target": "components/portfolios/pixel-yard/faces.ts"
+        },
+        {
+          "path": "registry/portfolios/pixel-yard/header.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/pixel-yard/header.tsx"
+        },
+        {
+          "path": "registry/portfolios/pixel-yard/home.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/pixel-yard/home.tsx"
+        },
+        {
+          "path": "registry/portfolios/pixel-yard/index.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/pixel-yard/index.tsx"
+        },
+        {
+          "path": "registry/portfolios/pixel-yard/large.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/pixel-yard/large.tsx"
+        },
+        {
+          "path": "registry/portfolios/pixel-yard/paint.ts",
+          "type": "registry:component",
+          "target": "components/portfolios/pixel-yard/paint.ts"
+        },
+        {
+          "path": "registry/portfolios/pixel-yard/project-page.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/pixel-yard/project-page.tsx"
+        },
+        {
+          "path": "registry/portfolios/pixel-yard/projects-page.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/pixel-yard/projects-page.tsx"
+        },
+        {
+          "path": "registry/portfolios/pixel-yard/screens.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/pixel-yard/screens.tsx"
+        },
+        {
+          "path": "registry/portfolios/pixel-yard/sprite.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/pixel-yard/sprite.tsx"
+        },
+        {
+          "path": "registry/portfolios/pixel-yard/square.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/pixel-yard/square.tsx"
+        },
+        {
+          "path": "registry/portfolios/pixel-yard/squares.ts",
+          "type": "registry:component",
+          "target": "components/portfolios/pixel-yard/squares.ts"
+        },
+        {
+          "path": "registry/portfolios/pixel-yard/steps.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/pixel-yard/steps.tsx"
+        },
+        {
+          "path": "registry/portfolios/pixel-yard/types.ts",
+          "type": "registry:component",
+          "target": "components/portfolios/pixel-yard/types.ts"
+        },
+        {
+          "path": "registry/portfolios/pixel-yard/wave-photo.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/pixel-yard/wave-photo.tsx"
+        },
+        {
+          "path": "registry/portfolios/pixel-yard/world.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/pixel-yard/world.tsx"
+        }
+      ]
+    },
+    {
+      "name": "pixel-yard-next",
+      "type": "registry:block",
+      "title": "Pixel Yard for Next.js",
+      "description": "The Pixel Yard portfolio as pages in a Next.js app.",
+      "registryDependencies": ["@onekit/pixel-yard", "@onekit/licenses", "@onekit/portfolio-next"],
+      "docs": "Your words go in components/portfolios/pixel-yard/content.tsx.",
+      "files": [
+        {
+          "path": "registry/portfolios/pixel-yard/next/layout.tsx",
+          "type": "registry:page",
+          "target": "app/layout.tsx"
+        },
+        {
+          "path": "registry/portfolios/pixel-yard/next/page.tsx",
+          "type": "registry:page",
+          "target": "app/page.tsx"
+        },
+        {
+          "path": "registry/portfolios/pixel-yard/next/projects.tsx",
+          "type": "registry:page",
+          "target": "app/projects/page.tsx"
+        },
+        {
+          "path": "registry/portfolios/pixel-yard/next/project.tsx",
+          "type": "registry:page",
+          "target": "app/projects/[slug]/page.tsx"
+        },
+        {
+          "path": "registry/portfolios/pixel-yard/next/about.tsx",
+          "type": "registry:page",
+          "target": "app/about/page.tsx"
+        },
+        {
+          "path": "registry/portfolios/pixel-yard/next/not-found.tsx",
+          "type": "registry:page",
+          "target": "app/not-found.tsx"
+        }
+      ]
+    },
+    {
+      "name": "pixel-yard-vite",
+      "type": "registry:block",
+      "title": "Pixel Yard for Vite",
+      "description": "The Pixel Yard portfolio as a Vite app.",
+      "registryDependencies": ["@onekit/pixel-yard", "@onekit/licenses", "@onekit/portfolio-vite"],
+      "docs": "Your words go in src/components/portfolios/pixel-yard/content.tsx.",
+      "files": [
+        {
+          "path": "registry/portfolios/pixel-yard/vite/app.tsx",
+          "type": "registry:file",
+          "target": "~/src/App.tsx"
+        }
+      ]
+    },
+    {
+      "name": "fifty-two",
+      "type": "registry:block",
+      "title": "Fifty-two",
+      "description": "An app developer's portfolio with one release for every week of the year, over full-screen photos.",
+      "dependencies": ["lucide-react", "motion"],
+      "registryDependencies": [
+        "@onekit/licenses",
+        "@onekit/button",
+        "@onekit/faq",
+        "@onekit/portfolio-pages",
+        "@onekit/portfolio-ripples",
+        "@onekit/portfolio-shared",
+        "@onekit/theme",
+        "@onekit/utils",
+        "@onekit/portfolio-details"
+      ],
+      "files": [
+        {
+          "path": "registry/portfolios/fifty-two/about.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/fifty-two/about.tsx"
+        },
+        {
+          "path": "registry/portfolios/fifty-two/app-list.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/fifty-two/app-list.tsx"
+        },
+        {
+          "path": "registry/portfolios/fifty-two/app-page.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/fifty-two/app-page.tsx"
+        },
+        {
+          "path": "registry/portfolios/fifty-two/apps.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/fifty-two/apps.tsx"
+        },
+        {
+          "path": "registry/portfolios/fifty-two/calendar.ts",
+          "type": "registry:component",
+          "target": "components/portfolios/fifty-two/calendar.ts"
+        },
+        {
+          "path": "registry/portfolios/fifty-two/content.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/fifty-two/content.tsx"
+        },
+        {
+          "path": "registry/portfolios/fifty-two/details.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/fifty-two/details.tsx"
+        },
+        {
+          "path": "registry/portfolios/fifty-two/header.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/fifty-two/header.tsx"
+        },
+        {
+          "path": "registry/portfolios/fifty-two/hero.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/fifty-two/hero.tsx"
+        },
+        {
+          "path": "registry/portfolios/fifty-two/home.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/fifty-two/home.tsx"
+        },
+        {
+          "path": "registry/portfolios/fifty-two/index.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/fifty-two/index.tsx"
+        },
+        {
+          "path": "registry/portfolios/fifty-two/log.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/fifty-two/log.tsx"
+        },
+        {
+          "path": "registry/portfolios/fifty-two/offers.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/fifty-two/offers.tsx"
+        },
+        {
+          "path": "registry/portfolios/fifty-two/pair.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/fifty-two/pair.tsx"
+        },
+        {
+          "path": "registry/portfolios/fifty-two/pick.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/fifty-two/pick.tsx"
+        },
+        {
+          "path": "registry/portfolios/fifty-two/releases-page.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/fifty-two/releases-page.tsx"
+        },
+        {
+          "path": "registry/portfolios/fifty-two/releases.ts",
+          "type": "registry:component",
+          "target": "components/portfolios/fifty-two/releases.ts"
+        },
+        {
+          "path": "registry/portfolios/fifty-two/screens.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/fifty-two/screens.tsx"
+        },
+        {
+          "path": "registry/portfolios/fifty-two/types.ts",
+          "type": "registry:component",
+          "target": "components/portfolios/fifty-two/types.ts"
+        },
+        {
+          "path": "registry/portfolios/fifty-two/year.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/fifty-two/year.tsx"
+        }
+      ]
+    },
+    {
+      "name": "fifty-two-next",
+      "type": "registry:block",
+      "title": "Fifty-two for Next.js",
+      "description": "The Fifty-two portfolio as pages in a Next.js app.",
+      "registryDependencies": ["@onekit/fifty-two", "@onekit/licenses", "@onekit/portfolio-next"],
+      "docs": "Your words go in components/portfolios/fifty-two/content.tsx.",
+      "files": [
+        {
+          "path": "registry/portfolios/fifty-two/next/layout.tsx",
+          "type": "registry:page",
+          "target": "app/layout.tsx"
+        },
+        {
+          "path": "registry/portfolios/fifty-two/next/page.tsx",
+          "type": "registry:page",
+          "target": "app/page.tsx"
+        },
+        {
+          "path": "registry/portfolios/fifty-two/next/apps.tsx",
+          "type": "registry:page",
+          "target": "app/apps/page.tsx"
+        },
+        {
+          "path": "registry/portfolios/fifty-two/next/app.tsx",
+          "type": "registry:page",
+          "target": "app/apps/[slug]/page.tsx"
+        },
+        {
+          "path": "registry/portfolios/fifty-two/next/releases.tsx",
+          "type": "registry:page",
+          "target": "app/releases/page.tsx"
+        },
+        {
+          "path": "registry/portfolios/fifty-two/next/about.tsx",
+          "type": "registry:page",
+          "target": "app/about/page.tsx"
+        },
+        {
+          "path": "registry/portfolios/fifty-two/next/not-found.tsx",
+          "type": "registry:page",
+          "target": "app/not-found.tsx"
+        }
+      ]
+    },
+    {
+      "name": "fifty-two-vite",
+      "type": "registry:block",
+      "title": "Fifty-two for Vite",
+      "description": "The Fifty-two portfolio as a Vite app.",
+      "registryDependencies": ["@onekit/fifty-two", "@onekit/licenses", "@onekit/portfolio-vite"],
+      "docs": "Your words go in src/components/portfolios/fifty-two/content.tsx.",
+      "files": [
+        {
+          "path": "registry/portfolios/fifty-two/vite/app.tsx",
+          "type": "registry:file",
+          "target": "~/src/App.tsx"
+        }
+      ]
+    },
+    {
+      "name": "contact-sheet",
+      "type": "registry:block",
+      "title": "Contact Sheet",
+      "description": "A photography studio's portfolio with a large print and a strip of film, where the frame you pick opens to fill the screen.",
+      "dependencies": ["lucide-react", "motion"],
+      "registryDependencies": [
+        "@onekit/licenses",
+        "@onekit/button",
+        "@onekit/faq",
+        "@onekit/portfolio-pages",
+        "@onekit/portfolio-shared",
+        "@onekit/theme",
+        "@onekit/utils",
+        "@onekit/portfolio-details"
+      ],
+      "files": [
+        {
+          "path": "registry/portfolios/contact-sheet/about.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/contact-sheet/about.tsx"
+        },
+        {
+          "path": "registry/portfolios/contact-sheet/content.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/contact-sheet/content.tsx"
+        },
+        {
+          "path": "registry/portfolios/contact-sheet/counter.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/contact-sheet/counter.tsx"
+        },
+        {
+          "path": "registry/portfolios/contact-sheet/end.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/contact-sheet/end.tsx"
+        },
+        {
+          "path": "registry/portfolios/contact-sheet/film.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/contact-sheet/film.tsx"
+        },
+        {
+          "path": "registry/portfolios/contact-sheet/frames.ts",
+          "type": "registry:component",
+          "target": "components/portfolios/contact-sheet/frames.ts"
+        },
+        {
+          "path": "registry/portfolios/contact-sheet/galleries.ts",
+          "type": "registry:component",
+          "target": "components/portfolios/contact-sheet/galleries.ts"
+        },
+        {
+          "path": "registry/portfolios/contact-sheet/gallery.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/contact-sheet/gallery.tsx"
+        },
+        {
+          "path": "registry/portfolios/contact-sheet/header.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/contact-sheet/header.tsx"
+        },
+        {
+          "path": "registry/portfolios/contact-sheet/hero.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/contact-sheet/hero.tsx"
+        },
+        {
+          "path": "registry/portfolios/contact-sheet/home.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/contact-sheet/home.tsx"
+        },
+        {
+          "path": "registry/portfolios/contact-sheet/index.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/contact-sheet/index.tsx"
+        },
+        {
+          "path": "registry/portfolios/contact-sheet/print.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/contact-sheet/print.tsx"
+        },
+        {
+          "path": "registry/portfolios/contact-sheet/roll-page.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/contact-sheet/roll-page.tsx"
+        },
+        {
+          "path": "registry/portfolios/contact-sheet/scrub.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/contact-sheet/scrub.tsx"
+        },
+        {
+          "path": "registry/portfolios/contact-sheet/services.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/contact-sheet/services.tsx"
+        },
+        {
+          "path": "registry/portfolios/contact-sheet/stand.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/contact-sheet/stand.tsx"
+        },
+        {
+          "path": "registry/portfolios/contact-sheet/table.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/contact-sheet/table.tsx"
+        },
+        {
+          "path": "registry/portfolios/contact-sheet/types.ts",
+          "type": "registry:component",
+          "target": "components/portfolios/contact-sheet/types.ts"
+        },
+        {
+          "path": "registry/portfolios/contact-sheet/work.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/contact-sheet/work.tsx"
+        }
+      ]
+    },
+    {
+      "name": "contact-sheet-next",
+      "type": "registry:block",
+      "title": "Contact Sheet for Next.js",
+      "description": "The Contact Sheet portfolio as pages in a Next.js app.",
+      "registryDependencies": [
+        "@onekit/contact-sheet",
+        "@onekit/licenses",
+        "@onekit/portfolio-next"
+      ],
+      "docs": "Your words go in components/portfolios/contact-sheet/content.tsx.",
+      "files": [
+        {
+          "path": "registry/portfolios/contact-sheet/next/layout.tsx",
+          "type": "registry:page",
+          "target": "app/layout.tsx"
+        },
+        {
+          "path": "registry/portfolios/contact-sheet/next/page.tsx",
+          "type": "registry:page",
+          "target": "app/page.tsx"
+        },
+        {
+          "path": "registry/portfolios/contact-sheet/next/work.tsx",
+          "type": "registry:page",
+          "target": "app/work/page.tsx"
+        },
+        {
+          "path": "registry/portfolios/contact-sheet/next/roll.tsx",
+          "type": "registry:page",
+          "target": "app/work/[slug]/page.tsx"
+        },
+        {
+          "path": "registry/portfolios/contact-sheet/next/about.tsx",
+          "type": "registry:page",
+          "target": "app/about/page.tsx"
+        },
+        {
+          "path": "registry/portfolios/contact-sheet/next/not-found.tsx",
+          "type": "registry:page",
+          "target": "app/not-found.tsx"
+        }
+      ]
+    },
+    {
+      "name": "contact-sheet-vite",
+      "type": "registry:block",
+      "title": "Contact Sheet for Vite",
+      "description": "The Contact Sheet portfolio as a Vite app.",
+      "registryDependencies": [
+        "@onekit/contact-sheet",
+        "@onekit/licenses",
+        "@onekit/portfolio-vite"
+      ],
+      "docs": "Your words go in src/components/portfolios/contact-sheet/content.tsx.",
+      "files": [
+        {
+          "path": "registry/portfolios/contact-sheet/vite/app.tsx",
+          "type": "registry:file",
+          "target": "~/src/App.tsx"
+        }
+      ]
+    },
+    {
+      "name": "round-trip",
+      "type": "registry:block",
+      "title": "Round Trip",
+      "description": "A full stack developer's portfolio that follows one press of a button from the phone to the database and back.",
+      "dependencies": ["lucide-react", "motion"],
+      "registryDependencies": [
+        "@onekit/licenses",
+        "@onekit/button",
+        "@onekit/faq",
+        "@onekit/iphone-17-pro",
+        "@onekit/portfolio-pages",
+        "@onekit/portfolio-shared",
+        "@onekit/switch",
+        "@onekit/theme",
+        "@onekit/utils",
+        "@onekit/portfolio-details"
+      ],
+      "files": [
+        {
+          "path": "registry/portfolios/round-trip/about.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/round-trip/about.tsx"
+        },
+        {
+          "path": "registry/portfolios/round-trip/board.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/round-trip/board.tsx"
+        },
+        {
+          "path": "registry/portfolios/round-trip/code.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/round-trip/code.tsx"
+        },
+        {
+          "path": "registry/portfolios/round-trip/content.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/round-trip/content.tsx"
+        },
+        {
+          "path": "registry/portfolios/round-trip/crafts.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/round-trip/crafts.tsx"
+        },
+        {
+          "path": "registry/portfolios/round-trip/details.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/round-trip/details.tsx"
+        },
+        {
+          "path": "registry/portfolios/round-trip/end.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/round-trip/end.tsx"
+        },
+        {
+          "path": "registry/portfolios/round-trip/grow.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/round-trip/grow.tsx"
+        },
+        {
+          "path": "registry/portfolios/round-trip/header.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/round-trip/header.tsx"
+        },
+        {
+          "path": "registry/portfolios/round-trip/home.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/round-trip/home.tsx"
+        },
+        {
+          "path": "registry/portfolios/round-trip/index.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/round-trip/index.tsx"
+        },
+        {
+          "path": "registry/portfolios/round-trip/jobs.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/round-trip/jobs.tsx"
+        },
+        {
+          "path": "registry/portfolios/round-trip/project-page.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/round-trip/project-page.tsx"
+        },
+        {
+          "path": "registry/portfolios/round-trip/screens.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/round-trip/screens.tsx"
+        },
+        {
+          "path": "registry/portfolios/round-trip/ship.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/round-trip/ship.tsx"
+        },
+        {
+          "path": "registry/portfolios/round-trip/trip.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/round-trip/trip.tsx"
+        },
+        {
+          "path": "registry/portfolios/round-trip/types.ts",
+          "type": "registry:component",
+          "target": "components/portfolios/round-trip/types.ts"
+        },
+        {
+          "path": "registry/portfolios/round-trip/wall.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/round-trip/wall.tsx"
+        },
+        {
+          "path": "registry/portfolios/round-trip/work.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/round-trip/work.tsx"
+        }
+      ]
+    },
+    {
+      "name": "round-trip-next",
+      "type": "registry:block",
+      "title": "Round Trip for Next.js",
+      "description": "The Round Trip portfolio as pages in a Next.js app.",
+      "registryDependencies": ["@onekit/round-trip", "@onekit/licenses", "@onekit/portfolio-next"],
+      "docs": "Your words go in components/portfolios/round-trip/content.tsx.",
+      "files": [
+        {
+          "path": "registry/portfolios/round-trip/next/layout.tsx",
+          "type": "registry:page",
+          "target": "app/layout.tsx"
+        },
+        {
+          "path": "registry/portfolios/round-trip/next/page.tsx",
+          "type": "registry:page",
+          "target": "app/page.tsx"
+        },
+        {
+          "path": "registry/portfolios/round-trip/next/about.tsx",
+          "type": "registry:page",
+          "target": "app/about/page.tsx"
+        },
+        {
+          "path": "registry/portfolios/round-trip/next/work.tsx",
+          "type": "registry:page",
+          "target": "app/work/page.tsx"
+        },
+        {
+          "path": "registry/portfolios/round-trip/next/project.tsx",
+          "type": "registry:page",
+          "target": "app/work/[slug]/page.tsx"
+        },
+        {
+          "path": "registry/portfolios/round-trip/next/not-found.tsx",
+          "type": "registry:page",
+          "target": "app/not-found.tsx"
+        }
+      ]
+    },
+    {
+      "name": "round-trip-vite",
+      "type": "registry:block",
+      "title": "Round Trip for Vite",
+      "description": "The Round Trip portfolio as a Vite app.",
+      "registryDependencies": ["@onekit/round-trip", "@onekit/licenses", "@onekit/portfolio-vite"],
+      "docs": "Your words go in src/components/portfolios/round-trip/content.tsx.",
+      "files": [
+        {
+          "path": "registry/portfolios/round-trip/vite/app.tsx",
+          "type": "registry:file",
+          "target": "~/src/App.tsx"
+        }
+      ]
+    },
+    {
+      "name": "night-shift",
+      "type": "registry:block",
+      "title": "Night Shift",
+      "description": "A portfolio for people who make AI products, with northern lights and a laptop that opens as you scroll.",
+      "dependencies": ["lucide-react", "motion"],
+      "registryDependencies": [
+        "@onekit/licenses",
+        "@onekit/aurora-hero",
+        "@onekit/button",
+        "@onekit/dock",
+        "@onekit/integration-hub",
+        "@onekit/macbook",
+        "@onekit/message-bubble",
+        "@onekit/portfolio-pages",
+        "@onekit/portfolio-shared",
+        "@onekit/theme",
+        "@onekit/thinking-orb",
+        "@onekit/utils",
+        "@onekit/portfolio-details"
+      ],
+      "files": [
+        {
+          "path": "registry/portfolios/night-shift/about.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/night-shift/about.tsx"
+        },
+        {
+          "path": "registry/portfolios/night-shift/answers.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/night-shift/answers.tsx"
+        },
+        {
+          "path": "registry/portfolios/night-shift/content.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/night-shift/content.tsx"
+        },
+        {
+          "path": "registry/portfolios/night-shift/details.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/night-shift/details.tsx"
+        },
+        {
+          "path": "registry/portfolios/night-shift/end.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/night-shift/end.tsx"
+        },
+        {
+          "path": "registry/portfolios/night-shift/header.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/night-shift/header.tsx"
+        },
+        {
+          "path": "registry/portfolios/night-shift/hero.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/night-shift/hero.tsx"
+        },
+        {
+          "path": "registry/portfolios/night-shift/home.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/night-shift/home.tsx"
+        },
+        {
+          "path": "registry/portfolios/night-shift/index.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/night-shift/index.tsx"
+        },
+        {
+          "path": "registry/portfolios/night-shift/laptop.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/night-shift/laptop.tsx"
+        },
+        {
+          "path": "registry/portfolios/night-shift/layers.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/night-shift/layers.tsx"
+        },
+        {
+          "path": "registry/portfolios/night-shift/open.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/night-shift/open.tsx"
+        },
+        {
+          "path": "registry/portfolios/night-shift/project-page.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/night-shift/project-page.tsx"
+        },
+        {
+          "path": "registry/portfolios/night-shift/promises.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/night-shift/promises.tsx"
+        },
+        {
+          "path": "registry/portfolios/night-shift/reel.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/night-shift/reel.tsx"
+        },
+        {
+          "path": "registry/portfolios/night-shift/screens.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/night-shift/screens.tsx"
+        },
+        {
+          "path": "registry/portfolios/night-shift/types.ts",
+          "type": "registry:component",
+          "target": "components/portfolios/night-shift/types.ts"
+        },
+        {
+          "path": "registry/portfolios/night-shift/work.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/night-shift/work.tsx"
+        }
+      ]
+    },
+    {
+      "name": "night-shift-next",
+      "type": "registry:block",
+      "title": "Night Shift for Next.js",
+      "description": "The Night Shift portfolio as pages in a Next.js app.",
+      "registryDependencies": ["@onekit/night-shift", "@onekit/licenses", "@onekit/portfolio-next"],
+      "docs": "Your words go in components/portfolios/night-shift/content.tsx.",
+      "files": [
+        {
+          "path": "registry/portfolios/night-shift/next/layout.tsx",
+          "type": "registry:page",
+          "target": "app/layout.tsx"
+        },
+        {
+          "path": "registry/portfolios/night-shift/next/page.tsx",
+          "type": "registry:page",
+          "target": "app/page.tsx"
+        },
+        {
+          "path": "registry/portfolios/night-shift/next/about.tsx",
+          "type": "registry:page",
+          "target": "app/about/page.tsx"
+        },
+        {
+          "path": "registry/portfolios/night-shift/next/work.tsx",
+          "type": "registry:page",
+          "target": "app/work/page.tsx"
+        },
+        {
+          "path": "registry/portfolios/night-shift/next/project.tsx",
+          "type": "registry:page",
+          "target": "app/work/[slug]/page.tsx"
+        },
+        {
+          "path": "registry/portfolios/night-shift/next/not-found.tsx",
+          "type": "registry:page",
+          "target": "app/not-found.tsx"
+        }
+      ]
+    },
+    {
+      "name": "night-shift-vite",
+      "type": "registry:block",
+      "title": "Night Shift for Vite",
+      "description": "The Night Shift portfolio as a Vite app.",
+      "registryDependencies": ["@onekit/night-shift", "@onekit/licenses", "@onekit/portfolio-vite"],
+      "docs": "Your words go in src/components/portfolios/night-shift/content.tsx.",
+      "files": [
+        {
+          "path": "registry/portfolios/night-shift/vite/app.tsx",
           "type": "registry:file",
           "target": "~/src/App.tsx"
         }

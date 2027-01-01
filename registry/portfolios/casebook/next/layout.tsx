@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { Geist, Geist_Mono } from 'next/font/google';
 import type { ReactNode } from 'react';
 import { casebook, casebookTitle } from '@/components/portfolios/casebook';
+import { Glide } from '@/components/portfolios/shared/glide';
 import { themeScript } from '@/components/portfolios/shared/theme-script';
 import './globals.css';
 
@@ -25,7 +26,10 @@ export default function Layout({ children }: { children: ReactNode }) {
         {/* biome-ignore lint/security/noDangerouslySetInnerHtml: sets the theme before the first paint */}
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body>{children}</body>
+      <body className="font-sans!">
+        <Glide />
+        {children}
+      </body>
     </html>
   );
 }
