@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { Casebook, casebook, casebookTitle } from '@/components/portfolios/casebook';
-import { CasebookLink } from '@/components/portfolios/casebook/next-link';
+import { PageLink } from '@/components/portfolios/shared/next-link';
 
 export const metadata: Metadata = {
   title: casebookTitle('/work'),
@@ -8,5 +8,5 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return <Casebook path="/work" link={CasebookLink} />;
+  return <Casebook path="/work" link={PageLink} />;
 }

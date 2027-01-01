@@ -3,6 +3,8 @@
 import { type RefObject, useCallback, useEffect, useRef, useState } from 'react';
 import type { Camera, Color, Material, Mesh, Scene, Texture, WebGLRenderer } from 'three';
 
+declare const process: { env: { NODE_ENV?: string } };
+
 type Kit = typeof import('three');
 
 export interface StageView {

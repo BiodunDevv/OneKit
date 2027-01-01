@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { Geist, Geist_Mono } from 'next/font/google';
 import type { ReactNode } from 'react';
 import { casebook, casebookTitle } from '@/components/portfolios/casebook';
-import { themeScript } from '@/components/portfolios/casebook/theme-script';
+import { themeScript } from '@/components/portfolios/shared/theme-script';
 import './globals.css';
 
 const sans = Geist({ variable: '--font-geist-sans', subsets: ['latin'] });

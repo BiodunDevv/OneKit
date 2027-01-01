@@ -1,7 +1,7 @@
 import { ArrowUp, ArrowUpRight } from 'lucide-react';
 import type { ElementType, ReactNode } from 'react';
 import { NotchNavbar } from '@/registry/ui/notch-navbar';
-import { ThemeButton } from './theme-button';
+import { ThemeButton } from '../shared/theme-button';
 import type { CasebookContent } from './types';
 
 export const focus =

@@ -1,8 +1,8 @@
 import { Faq } from '@/registry/blocks/faq';
+import { Elsewhere } from '../shared/elsewhere';
+import { Rise } from '../shared/rise';
 import { Cutout } from './cutout';
-import { Elsewhere } from './elsewhere';
 import { Hello } from './hello';
-import { Rise } from './rise';
 import { page } from './shell';
 import type { CasebookContent } from './types';
 

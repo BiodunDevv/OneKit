@@ -1,6 +1,12 @@
 import { ArrowUpRight } from 'lucide-react';
-import { focus } from './shell';
-import type { CasebookLink } from './types';
+
+export interface OutsideLink {
+  label: string;
+  href: string;
+}
+
+const focus =
+  'rounded-sm focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-offset-4';
 
 export const hostOf = (href: string) => {
   try {
@@ -11,7 +17,7 @@ export const hostOf = (href: string) => {
 };
 
 export interface ElsewhereProps {
-  links: CasebookLink[];
+  links: OutsideLink[];
   opens: string;
 }
 

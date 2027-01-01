@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { Casebook, casebook, casebookTitle, findCase } from '@/components/portfolios/casebook';
-import { CasebookLink } from '@/components/portfolios/casebook/next-link';
+import { PageLink } from '@/components/portfolios/shared/next-link';
 
 interface CaseProps {
   params: Promise<{ slug: string }>;
@@ -17,5 +17,5 @@ export async function generateMetadata({ params }: CaseProps): Promise<Metadata>
 export default async function Page({ params }: CaseProps) {
   const path = `/work/${(await params).slug}`;
   if (!findCase(path)) notFound();
-  return <Casebook path={path} link={CasebookLink} />;
+  return <Casebook path={path} link={PageLink} />;
 }

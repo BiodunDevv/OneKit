@@ -1,7 +1,7 @@
 'use client';
 
 import { useLayoutEffect } from 'react';
-import { themeKey } from '@/components/portfolios/casebook/theme-script';
+import { themeKey } from '@/components/portfolios/shared/theme-script';
 
 export function KeepTheme() {
   useLayoutEffect(() => {

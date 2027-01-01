@@ -1,9 +1,9 @@
 import { ArrowRight } from 'lucide-react';
 import type { ElementType } from 'react';
 import { Button } from '@/registry/ui/button';
+import { Rise } from '../shared/rise';
 import { CaseIndex } from './case-index';
 import { Hello } from './hello';
-import { Rise } from './rise';
 import { at, page } from './shell';
 import type { CasebookContent } from './types';
 import { Weekly } from './weekly';

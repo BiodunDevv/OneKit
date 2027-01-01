@@ -2,8 +2,8 @@
 
 import { ArrowUpRight, Mail } from 'lucide-react';
 import { Contact } from '@/registry/blocks/contact';
-import { hostOf } from './elsewhere';
-import { Rise } from './rise';
+import { hostOf } from '../shared/elsewhere';
+import { Rise } from '../shared/rise';
 import { page } from './shell';
 import type { CasebookContent } from './types';
 

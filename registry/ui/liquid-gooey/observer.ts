@@ -330,8 +330,11 @@ export class ObserveEngine {
   private mo: MutationObserver | null = null;
   private interval: ReturnType<typeof setInterval> | null = null;
   private removeListeners: Array<() => void> = [];
+  private getGroup: () => HTMLElement | null;
 
-  constructor(private getGroup: () => HTMLElement | null) {}
+  constructor(getGroup: () => HTMLElement | null) {
+    this.getGroup = getGroup;
+  }
 
   add(t: ObservedTarget): () => void {
     const item: Item = {

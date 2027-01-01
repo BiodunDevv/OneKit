@@ -6,6 +6,8 @@ import { IMAGE_MELT_DEFAULTS, ImageMeltItem, type ImageMeltOptions } from './ima
 import { EVOLVE_DEFAULTS, type EvolveOptions, MOVE_DEFAULTS, type MoveOptions } from './observer';
 import type { Transition } from './spring';
 
+declare const process: { env: { NODE_ENV?: string } };
+
 export type LiquidEffect = 'morph' | 'move' | 'melt' | 'bend';
 
 export interface BendTuning {

@@ -2,9 +2,9 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, Check, X } from 'lucide-react';
 import type { ElementType, ReactNode } from 'react';
 import { cn } from '@/lib/utils';
 import { BeforeAfterSlider } from '@/registry/ui/before-after-slider';
+import { Rise } from '../shared/rise';
 import { Contents } from './contents';
 import { Cutout } from './cutout';
-import { Rise } from './rise';
 import { at, caseOf, focus, page } from './shell';
 import type { CasebookCase, CasebookContent } from './types';
 

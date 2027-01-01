@@ -14040,6 +14040,82 @@
       ]
     },
     {
+      "name": "portfolio-shared",
+      "type": "registry:block",
+      "title": "Portfolio parts",
+      "description": "The parts every portfolio uses: the theme button, outside links and sections that rise into view.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "@onekit/licenses",
+        "@onekit/theme",
+        "@onekit/theme-toggle",
+        "@onekit/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/portfolios/shared/elsewhere.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/shared/elsewhere.tsx"
+        },
+        {
+          "path": "registry/portfolios/shared/rise.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/shared/rise.tsx"
+        },
+        {
+          "path": "registry/portfolios/shared/theme-button.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/shared/theme-button.tsx"
+        },
+        {
+          "path": "registry/portfolios/shared/theme-script.ts",
+          "type": "registry:component",
+          "target": "components/portfolios/shared/theme-script.ts"
+        }
+      ],
+      "css": {
+        "@layer base": {
+          "body": {
+            "background-color": "var(--background)",
+            "color": "var(--foreground)"
+          }
+        }
+      }
+    },
+    {
+      "name": "portfolio-next",
+      "type": "registry:block",
+      "title": "Portfolio parts for Next.js",
+      "description": "Links and the saved theme for a portfolio in a Next.js app.",
+      "registryDependencies": ["@onekit/licenses", "@onekit/portfolio-shared"],
+      "files": [
+        {
+          "path": "registry/portfolios/shared/next-link.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/shared/next-link.tsx"
+        },
+        {
+          "path": "registry/portfolios/shared/next-theme.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/shared/next-theme.tsx"
+        }
+      ]
+    },
+    {
+      "name": "portfolio-vite",
+      "type": "registry:block",
+      "title": "Portfolio parts for Vite",
+      "description": "Page addresses and the saved theme for a portfolio in a Vite app.",
+      "registryDependencies": ["@onekit/licenses", "@onekit/portfolio-shared"],
+      "files": [
+        {
+          "path": "registry/portfolios/shared/page-router.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/shared/page-router.tsx"
+        }
+      ]
+    },
+    {
       "name": "casebook",
       "type": "registry:block",
       "title": "Casebook",
@@ -14052,10 +14128,10 @@
         "@onekit/faq",
         "@onekit/licenses",
         "@onekit/notch-navbar",
+        "@onekit/portfolio-shared",
         "@onekit/theme",
-        "@onekit/theme-toggle",
-        "@onekit/utils",
-        "@onekit/use-radius"
+        "@onekit/use-radius",
+        "@onekit/utils"
       ],
       "files": [
         {
@@ -14094,11 +14170,6 @@
           "target": "components/portfolios/casebook/drawings.tsx"
         },
         {
-          "path": "registry/portfolios/casebook/elsewhere.tsx",
-          "type": "registry:component",
-          "target": "components/portfolios/casebook/elsewhere.tsx"
-        },
-        {
           "path": "registry/portfolios/casebook/hello.tsx",
           "type": "registry:component",
           "target": "components/portfolios/casebook/hello.tsx"
@@ -14114,11 +14185,6 @@
           "target": "components/portfolios/casebook/index.tsx"
         },
         {
-          "path": "registry/portfolios/casebook/rise.tsx",
-          "type": "registry:component",
-          "target": "components/portfolios/casebook/rise.tsx"
-        },
-        {
           "path": "registry/portfolios/casebook/shell.tsx",
           "type": "registry:component",
           "target": "components/portfolios/casebook/shell.tsx"
@@ -14127,16 +14193,6 @@
           "path": "registry/portfolios/casebook/sketches.tsx",
           "type": "registry:component",
           "target": "components/portfolios/casebook/sketches.tsx"
-        },
-        {
-          "path": "registry/portfolios/casebook/theme-button.tsx",
-          "type": "registry:component",
-          "target": "components/portfolios/casebook/theme-button.tsx"
-        },
-        {
-          "path": "registry/portfolios/casebook/theme-script.ts",
-          "type": "registry:component",
-          "target": "components/portfolios/casebook/theme-script.ts"
         },
         {
           "path": "registry/portfolios/casebook/types.ts",
@@ -14153,22 +14209,14 @@
           "type": "registry:component",
           "target": "components/portfolios/casebook/work.tsx"
         }
-      ],
-      "css": {
-        "@layer base": {
-          "body": {
-            "background-color": "var(--background)",
-            "color": "var(--foreground)"
-          }
-        }
-      }
+      ]
     },
     {
       "name": "casebook-next",
       "type": "registry:block",
       "title": "Casebook for Next.js",
       "description": "The Casebook portfolio as pages in a Next.js app.",
-      "registryDependencies": ["@onekit/casebook", "@onekit/licenses"],
+      "registryDependencies": ["@onekit/casebook", "@onekit/licenses", "@onekit/portfolio-next"],
       "docs": "Your words go in components/portfolios/casebook/content.tsx.",
       "files": [
         {
@@ -14200,16 +14248,6 @@
           "path": "registry/portfolios/casebook/next/not-found.tsx",
           "type": "registry:page",
           "target": "app/not-found.tsx"
-        },
-        {
-          "path": "registry/portfolios/casebook/next/link.tsx",
-          "type": "registry:component",
-          "target": "components/portfolios/casebook/next-link.tsx"
-        },
-        {
-          "path": "registry/portfolios/casebook/next/theme.tsx",
-          "type": "registry:component",
-          "target": "components/portfolios/casebook/next-theme.tsx"
         }
       ]
     },
@@ -14218,13 +14256,380 @@
       "type": "registry:block",
       "title": "Casebook for Vite",
       "description": "The Casebook portfolio as a Vite app.",
-      "registryDependencies": ["@onekit/casebook", "@onekit/licenses"],
+      "registryDependencies": ["@onekit/casebook", "@onekit/licenses", "@onekit/portfolio-vite"],
       "docs": "Your words go in src/components/portfolios/casebook/content.tsx.",
       "files": [
         {
           "path": "registry/portfolios/casebook/vite/app.tsx",
           "type": "registry:file",
           "target": "~/src/App.tsx"
+        }
+      ]
+    },
+    {
+      "name": "console",
+      "type": "registry:block",
+      "title": "Console",
+      "description": "A developer's portfolio that answers commands, with projects that run on the page.",
+      "dependencies": ["lucide-react", "motion"],
+      "registryDependencies": [
+        "@onekit/licenses",
+        "@onekit/button",
+        "@onekit/contact",
+        "@onekit/copy-button",
+        "@onekit/faq",
+        "@onekit/portfolio-shared",
+        "@onekit/theme",
+        "@onekit/theme-toggle",
+        "@onekit/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/portfolios/console/about.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/console/about.tsx"
+        },
+        {
+          "path": "registry/portfolios/console/command-line.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/console/command-line.tsx"
+        },
+        {
+          "path": "registry/portfolios/console/command.ts",
+          "type": "registry:component",
+          "target": "components/portfolios/console/command.ts"
+        },
+        {
+          "path": "registry/portfolios/console/content.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/console/content.tsx"
+        },
+        {
+          "path": "registry/portfolios/console/demos.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/console/demos.tsx"
+        },
+        {
+          "path": "registry/portfolios/console/go.ts",
+          "type": "registry:component",
+          "target": "components/portfolios/console/go.ts"
+        },
+        {
+          "path": "registry/portfolios/console/header.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/console/header.tsx"
+        },
+        {
+          "path": "registry/portfolios/console/hello.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/console/hello.tsx"
+        },
+        {
+          "path": "registry/portfolios/console/home.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/console/home.tsx"
+        },
+        {
+          "path": "registry/portfolios/console/index.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/console/index.tsx"
+        },
+        {
+          "path": "registry/portfolios/console/lights.ts",
+          "type": "registry:component",
+          "target": "components/portfolios/console/lights.ts"
+        },
+        {
+          "path": "registry/portfolios/console/logic.ts",
+          "type": "registry:component",
+          "target": "components/portfolios/console/logic.ts"
+        },
+        {
+          "path": "registry/portfolios/console/paths.ts",
+          "type": "registry:component",
+          "target": "components/portfolios/console/paths.ts"
+        },
+        {
+          "path": "registry/portfolios/console/pictures.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/console/pictures.tsx"
+        },
+        {
+          "path": "registry/portfolios/console/project-page.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/console/project-page.tsx"
+        },
+        {
+          "path": "registry/portfolios/console/projects.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/console/projects.tsx"
+        },
+        {
+          "path": "registry/portfolios/console/screen.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/console/screen.tsx"
+        },
+        {
+          "path": "registry/portfolios/console/shell.tsx",
+          "type": "registry:component",
+          "target": "components/portfolios/console/shell.tsx"
+        },
+        {
+          "path": "registry/portfolios/console/types.ts",
+          "type": "registry:component",
+          "target": "components/portfolios/console/types.ts"
+        }
+      ]
+    },
+    {
+      "name": "console-next",
+      "type": "registry:block",
+      "title": "Console for Next.js",
+      "description": "The Console portfolio as pages in a Next.js app.",
+      "registryDependencies": ["@onekit/console", "@onekit/licenses", "@onekit/portfolio-next"],
+      "docs": "Your words go in components/portfolios/console/content.tsx.",
+      "files": [
+        {
+          "path": "registry/portfolios/console/next/layout.tsx",
+          "type": "registry:page",
+          "target": "app/layout.tsx"
+        },
+        {
+          "path": "registry/portfolios/console/next/page.tsx",
+          "type": "registry:page",
+          "target": "app/page.tsx"
+        },
+        {
+          "path": "registry/portfolios/console/next/about.tsx",
+          "type": "registry:page",
+          "target": "app/about/page.tsx"
+        },
+        {
+          "path": "registry/portfolios/console/next/projects.tsx",
+          "type": "registry:page",
+          "target": "app/projects/page.tsx"
+        },
+        {
+          "path": "registry/portfolios/console/next/project.tsx",
+          "type": "registry:page",
+          "target": "app/projects/[slug]/page.tsx"
+        },
+        {
+          "path": "registry/portfolios/console/next/not-found.tsx",
+          "type": "registry:page",
+          "target": "app/not-found.tsx"
+        }
+      ]
+    },
+    {
+      "name": "console-vite",
+      "type": "registry:block",
+      "title": "Console for Vite",
+      "description": "The Console portfolio as a Vite app.",
+      "registryDependencies": ["@onekit/console", "@onekit/licenses", "@onekit/portfolio-vite"],
+      "docs": "Your words go in src/components/portfolios/console/content.tsx.",
+      "files": [
+        {
+          "path": "registry/portfolios/console/vite/app.tsx",
+          "type": "registry:file",
+          "target": "~/src/App.tsx"
+        }
+      ]
+    },
+    {
+      "name": "agent-stage",
+      "type": "registry:lib",
+      "title": "Agent stage",
+      "description": "The drawing engine behind the AI characters.",
+      "dependencies": ["motion"],
+      "registryDependencies": ["@onekit/theme", "@onekit/licenses"],
+      "files": [
+        {
+          "path": "registry/lib/agent-stage.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "agent-character",
+      "type": "registry:lib",
+      "title": "Agent character",
+      "description": "The shared shading for AI characters.",
+      "dependencies": [],
+      "registryDependencies": ["@onekit/agent-stage", "@onekit/licenses"],
+      "files": [
+        {
+          "path": "registry/lib/agent-character.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "two-eyes",
+      "type": "registry:ui",
+      "title": "Two eyes",
+      "description": "A dark pebble with glowing eyes.",
+      "dependencies": ["motion"],
+      "registryDependencies": [
+        "@onekit/theme",
+        "@onekit/utils",
+        "@onekit/licenses",
+        "@onekit/agent-stage",
+        "@onekit/agent-character"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/two-eyes.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "face-slices",
+      "type": "registry:ui",
+      "title": "Face slices",
+      "description": "A face cut into moving slices.",
+      "dependencies": ["motion"],
+      "registryDependencies": [
+        "@onekit/theme",
+        "@onekit/utils",
+        "@onekit/licenses",
+        "@onekit/agent-stage",
+        "@onekit/agent-character"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/face-slices.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "fur-ball",
+      "type": "registry:ui",
+      "title": "Fur ball",
+      "description": "A soft ball of hair that reacts.",
+      "dependencies": ["motion"],
+      "registryDependencies": [
+        "@onekit/theme",
+        "@onekit/utils",
+        "@onekit/licenses",
+        "@onekit/agent-stage"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/fur-ball.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "jellyfish",
+      "type": "registry:ui",
+      "title": "Jellyfish",
+      "description": "A drifting bell with long arms.",
+      "dependencies": ["motion"],
+      "registryDependencies": [
+        "@onekit/theme",
+        "@onekit/utils",
+        "@onekit/licenses",
+        "@onekit/agent-stage"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/jellyfish.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "nebula-sphere",
+      "type": "registry:ui",
+      "title": "Nebula sphere",
+      "description": "A glass orb with light inside.",
+      "dependencies": ["motion"],
+      "registryDependencies": [
+        "@onekit/theme",
+        "@onekit/utils",
+        "@onekit/licenses",
+        "@onekit/agent-stage"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/nebula-sphere.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "thought-morph",
+      "type": "registry:ui",
+      "title": "Thought morph",
+      "description": "Dots that reshape as it works.",
+      "dependencies": ["motion"],
+      "registryDependencies": ["@onekit/theme", "@onekit/utils", "@onekit/licenses"],
+      "files": [
+        {
+          "path": "registry/ui/thought-morph.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "liquid-tiles",
+      "type": "registry:ui",
+      "title": "Liquid tiles",
+      "description": "Liquid behind thick glass tiles.",
+      "dependencies": ["motion"],
+      "registryDependencies": [
+        "@onekit/theme",
+        "@onekit/utils",
+        "@onekit/licenses",
+        "@onekit/agent-stage"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/liquid-tiles.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "context-paths",
+      "type": "registry:ui",
+      "title": "Context paths",
+      "description": "Dotted paths that run to your prompt.",
+      "dependencies": ["motion"],
+      "registryDependencies": [
+        "@onekit/theme",
+        "@onekit/utils",
+        "@onekit/licenses",
+        "@onekit/agent-stage"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/context-paths.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "compare-card",
+      "type": "registry:ui",
+      "title": "Compare card",
+      "description": "Options side by side, with one picked.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "@onekit/theme",
+        "@onekit/utils",
+        "@onekit/licenses",
+        "@onekit/animated-number",
+        "@onekit/button"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/compare-card.tsx",
+          "type": "registry:ui"
         }
       ]
     }

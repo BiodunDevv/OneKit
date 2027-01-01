@@ -1,7 +1,7 @@
 import { ArrowRight } from 'lucide-react';
 import type { ElementType } from 'react';
+import { Rise } from '../shared/rise';
 import { Cutout } from './cutout';
-import { Rise } from './rise';
 import { caseOf, focus, page } from './shell';
 import type { CasebookContent } from './types';
 

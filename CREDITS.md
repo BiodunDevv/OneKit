@@ -212,3 +212,9 @@ The web, mobile and Node pictures on the installation page are from
 
 The kit pictures on the home page were modelled and rendered for OneKit in
 Blender.
+
+## OrbUI
+
+Two eyes, face slices, fur ball, jellyfish, nebula orb, thought morph, liquid tiles, context paths
+and the compare card are adapted from [OrbUI](https://github.com/designeraashish/orbui)
+(MIT, OrbUI). Their colours come from the OneKit theme.

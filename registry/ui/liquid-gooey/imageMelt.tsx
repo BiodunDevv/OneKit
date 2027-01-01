@@ -1,6 +1,8 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { useGooeyContext } from './context';
 
+declare const process: { env: { NODE_ENV?: string } };
+
 export interface ImageMeltOptions {
   blur?: number;
   contrast?: number;

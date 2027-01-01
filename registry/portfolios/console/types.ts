@@ -1,0 +1,90 @@
+import type { ReactNode } from 'react';
+import type { OutsideLink } from '../shared/elsewhere';
+
+export interface ConsoleProject {
+  slug: string;
+  name: string;
+  year: string;
+  language: string;
+  line: string;
+  about: string;
+  picture: ReactNode;
+  demo?: ReactNode;
+  why: string[];
+  code?: { file: string; text: string; about: string };
+  choices: { chose: string; over: string; because: string }[];
+  limits: string[];
+  source?: OutsideLink;
+}
+
+export interface ConsoleContent {
+  name: string;
+  role: string;
+  headline: string;
+  intro: string;
+  email: string;
+  start: string;
+  projects: ConsoleProject[];
+  today: { title: string; text: string }[];
+  about: {
+    headline: string;
+    place: string;
+    portrait?: ReactNode;
+    story: string[];
+    rules: { title: string; text: string }[];
+    questions: { id: string; question: string; answer: string }[];
+  };
+  history: { years: string; role: string; place: string; about: string }[];
+  links: OutsideLink[];
+  note?: string;
+  words: {
+    skip: string;
+    home: string;
+    main: string;
+    projects: string;
+    projectsAbout: string;
+    about: string;
+    contact: string;
+    command: string;
+    commandAbout: string;
+    close: string;
+    press: string;
+    try: string;
+    unknown: string;
+    didYouMean: string;
+    help: { command: string; about: string }[];
+    helpTitle: string;
+    allProjects: string;
+    read: string;
+    moreAbout: string;
+    today: string;
+    todayAbout: string;
+    light: string;
+    dark: string;
+    why: string;
+    code: string;
+    choices: string;
+    over: string;
+    limits: string;
+    facts: { language: string; year: string };
+    next: string;
+    rules: string;
+    history: string;
+    elsewhere: string;
+    opens: string;
+    newTab: string;
+    questions: string;
+    questionsAbout: string;
+    email: string;
+    top: string;
+    ask: string;
+    askAbout: string;
+    write: string;
+    subject: string;
+    opened: string;
+    openedAbout: string;
+    again: string;
+    missing: string;
+    missingAbout: string;
+  };
+}

@@ -86,7 +86,10 @@ export class Spring {
   private w = 20;
   private z = 1;
   private wait = 0;
-  constructor(public x: number) {
+  public x: number;
+
+  constructor(x: number) {
+    this.x = x;
     this.goal = x;
   }
   to(goal: number, time = 0.3, damp = 1, wait = 0) {
