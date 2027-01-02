@@ -65,8 +65,8 @@ The component's source goes into your project, so it is yours to read and change
 
 | Part            | What it includes                                         |
 | --------------- | -------------------------------------------------------- |
-| Web components  | 147 components in 15 families                            |
-| Blocks          | 47 larger pieces in 12 families, from sign in to pricing |
+| Web components  | 151 components in 15 families                            |
+| Blocks          | 48 larger pieces in 12 families, from sign in to pricing |
 | Liquid glass    | 23 controls that bend what is behind them                |
 | React Native    | 184 components and variations in 12 groups               |
 | Colour palettes | 12, plus any colour you choose                           |

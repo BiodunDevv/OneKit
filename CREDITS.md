@@ -96,6 +96,12 @@ The iPhone frame is adapted from [Magic UI](https://magicui.design) (MIT).
 - Message, Message bubble, Message scroller, Prompt input, Center morph modal, Adaptive stepper, Arc picker, Color picker, Date range picker, Animated sidebar, Bounce sidebar, Breadcrumb, File tree, Preview rail, Context menu, Toast stack, Aspect ratio, Bookshelf, Marquee, Pull to refresh, Shared highlight, Timeline, DialMenu, Particle morph, Split flap, Wave reveal and their helpers in `registry/` are copied from
   [beUI](https://github.com/starc007/ui-components) (MIT, Saurabh Chauhan) with
   import paths and colours changed. Their demos are the examples.
+- Ribbon dock, Arc dock (both by Shashank), Receipt printer and QR code are
+  adapted from [beUI](https://github.com/starc007/ui-components) (MIT, Saurabh
+  Chauhan): theme colours in place of fixed ones and gradients, strict types and
+  our own examples. QR code uses `qrcode-generator` to make the code.
+- Power table follows the table in the same library. The code is our own, with
+  rows drawn only while they are on screen.
 
 ## Vengeance UI
 

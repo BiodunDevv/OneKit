@@ -18798,6 +18798,188 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "ribbon-dock",
+      "type": "registry:ui",
+      "title": "Ribbon dock",
+      "description": "A dock whose sections unfold three filters.",
+      "dependencies": ["lucide-react", "motion"],
+      "registryDependencies": [
+        "@onekit/ease",
+        "@onekit/i18n",
+        "@onekit/licenses",
+        "@onekit/theme",
+        "@onekit/use-dismiss",
+        "@onekit/use-hover-capable",
+        "@onekit/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/ribbon-dock/geometry.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ui/ribbon-dock/index.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ui/ribbon-dock/styles.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ui/ribbon-dock/surface.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "arc-dock",
+      "type": "registry:ui",
+      "title": "Arc dock",
+      "description": "A dock whose middle button fans out three tools.",
+      "dependencies": ["motion"],
+      "registryDependencies": [
+        "@onekit/ease",
+        "@onekit/i18n",
+        "@onekit/licenses",
+        "@onekit/theme",
+        "@onekit/use-dismiss",
+        "@onekit/use-hover-capable",
+        "@onekit/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/arc-dock/geometry.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ui/arc-dock/icons.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ui/arc-dock/index.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ui/arc-dock/math.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ui/arc-dock/motion.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ui/arc-dock/spring.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ui/arc-dock/styles.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ui/arc-dock/surface.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "receipt-printer",
+      "type": "registry:ui",
+      "title": "Receipt printer",
+      "description": "A receipt that prints, sways and tears off.",
+      "dependencies": ["motion"],
+      "registryDependencies": [
+        "@onekit/audio-context",
+        "@onekit/ease",
+        "@onekit/i18n",
+        "@onekit/licenses",
+        "@onekit/theme",
+        "@onekit/touch",
+        "@onekit/use-hydrated",
+        "@onekit/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/receipt-printer/index.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ui/receipt-printer/paper-strip.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/lib/sound.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "registry/lib/sounds/engine.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "qr-code",
+      "type": "registry:ui",
+      "title": "QR code",
+      "description": "A QR code that builds itself in four ways.",
+      "dependencies": ["motion", "qrcode-generator"],
+      "registryDependencies": [
+        "@onekit/i18n",
+        "@onekit/licenses",
+        "@onekit/theme",
+        "@onekit/theme-watch",
+        "@onekit/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/qr-code.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "power-table",
+      "type": "registry:ui",
+      "title": "Power table",
+      "description": "A fast table for thousands of rows you can edit.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "@onekit/checkbox",
+        "@onekit/dropdown-menu",
+        "@onekit/i18n",
+        "@onekit/licenses",
+        "@onekit/skeleton",
+        "@onekit/theme",
+        "@onekit/touch",
+        "@onekit/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/power-table/head.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ui/power-table/index.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ui/power-table/row.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ui/power-table/types.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ui/power-table/use-columns.ts",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/ui/power-table/use-rows.ts",
+          "type": "registry:ui"
+        }
+      ]
     }
   ]
 }

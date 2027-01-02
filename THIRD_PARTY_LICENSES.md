@@ -68,7 +68,8 @@ Terms: https://icons8.com/license
 ## beUI
 
 Files in `registry/` that carry a beUI header note are adapted from
-https://github.com/starc007/ui-components.
+https://github.com/starc007/ui-components. So are `registry/ui/ribbon-dock`,
+`arc-dock`, `receipt-printer`, `power-table` and `qr-code.tsx`.
 
 ```
 MIT License
