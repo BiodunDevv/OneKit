@@ -230,3 +230,27 @@ export function similar(name: string, items: Item[]): string[] {
     .sort((a, b) => score(b) - score(a) || a.length - b.length)
     .slice(0, 3);
 }
+
+/** Today's names for the ones asked for. Stops with a suggestion when one is not OneKit's. */
+export async function today(
+  names: string[],
+  items: Item[],
+  ask: (name: string) => Promise<{ name: string }>,
+): Promise<string[]> {
+  const known = new Set(items.map((item) => item.name));
+  const found: string[] = [];
+  for (const name of names) {
+    // The website sends an old name on to the new one.
+    const now = known.has(name) ? name : (await ask(name).catch(() => undefined))?.name;
+    if (!now || !known.has(now)) {
+      const near = similar(name, items);
+      throw new Error(
+        `There is nothing called "${name}".\n${
+          near.length ? `Did you mean ${near.join(', ')}?` : 'See every name: npx onekit-ui list'
+        }`,
+      );
+    }
+    found.push(now);
+  }
+  return found;
+}

@@ -119,24 +119,26 @@ packages and theme variables. It asks before replacing a file.
 npx onekit-ui add button
 npx onekit-ui add button switch input
 npx onekit-ui add auth
-npx onekit-ui add casebook-next
+npx onekit-ui add case-study-next
 npx onekit-ui add button --look clay-cobalt
 ```
 
 A name is the last part of a page's address on the website. A portfolio is a
-whole website, so its name also says where it goes: `casebook-next` for Next.js,
-`casebook-vite` for Vite. It replaces your home page, and asks first.
+whole website, so its name also says where it goes: `case-study-next` for Next.js,
+`case-study-vite` for Vite. It replaces your home page, and asks first.
 
-| Portfolio     | Made for              | Next.js              | Vite                 |
-| ------------- | --------------------- | -------------------- | -------------------- |
-| Casebook      | Product designers     | `casebook-next`      | `casebook-vite`      |
-| Console       | Developers            | `console-next`       | `console-vite`       |
-| Daybreak      | Product designers     | `daybreak-next`      | `daybreak-vite`      |
-| Pixel Yard    | Full-stack developers | `pixel-yard-next`    | `pixel-yard-vite`    |
-| Fifty-two     | App developers        | `fifty-two-next`     | `fifty-two-vite`     |
-| Contact Sheet | Photo studios         | `contact-sheet-next` | `contact-sheet-vite` |
-| Round Trip    | Full stack developers | `round-trip-next`    | `round-trip-vite`    |
-| Night Shift   | AI designers          | `night-shift-next`   | `night-shift-vite`   |
+| Portfolio     | Made for                                  | Next.js              | Vite                 |
+| ------------- | ----------------------------------------- | -------------------- | -------------------- |
+| Case Study    | Designers, writers and researchers        | `case-study-next`    | `case-study-vite`    |
+| Dev Terminal  | Engineers of every kind                   | `dev-terminal-next`  | `dev-terminal-vite`  |
+| Design Studio | Designers, architects and makers          | `design-studio-next` | `design-studio-vite` |
+| Web Builder   | Web designers and developers              | `web-builder-next`   | `web-builder-vite`   |
+| App Maker     | App makers and founders                   | `app-maker-next`     | `app-maker-vite`     |
+| Photo Studio  | Photographers and film makers             | `photo-studio-next`  | `photo-studio-vite`  |
+| Full Stack    | Front end, back end and mobile developers | `full-stack-next`    | `full-stack-vite`    |
+| Secure Dev    | Developers and security people            | `secure-dev-next`    | `secure-dev-vite`    |
+| Dual Skill    | People with two jobs                      | `dual-skill-next`    | `dual-skill-vite`    |
+| AI Lab        | AI engineers and designers                | `ai-lab-next`        | `ai-lab-vite`        |
 
 ### `list`
 

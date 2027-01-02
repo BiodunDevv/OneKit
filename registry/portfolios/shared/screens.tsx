@@ -192,7 +192,7 @@ export function Box({
     <div
       className={cn(
         'flex min-h-0 min-w-0 flex-col gap-4 overflow-hidden rounded-[24px] p-6',
-        strong ? main : quiet,
+        strong ? cn(main, '[&_.text-muted-foreground]:text-current') : quiet,
       )}
     >
       {title ? <div className="font-semibold text-[20px] tracking-tight">{title}</div> : null}

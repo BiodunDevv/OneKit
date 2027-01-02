@@ -617,3 +617,10 @@ The portfolios in `registry/portfolios` link to photos on Unsplash. The photogra
 `CREDITS.md`. The [Unsplash License](https://unsplash.com/license) lets people download, copy, change and
 use the photos for free, for paid work too, without asking. They may not be sold without real changes, or
 collected to build a similar service.
+
+## Simple Icons
+
+`registry/portfolios/ai-lab/apple.tsx` uses one outline from
+[Simple Icons](https://github.com/simple-icons/simple-icons), released under
+[CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/). CC0 does not cover trademarks. The Apple logo
+is a trademark of Apple Inc.

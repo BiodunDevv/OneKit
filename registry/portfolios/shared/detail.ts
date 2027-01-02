@@ -9,5 +9,5 @@ export interface Detail {
     view: ReactNode;
     notes: { title: string; text: string; at: [x: number, y: number] }[];
   };
-  phones: { title: string; text: string; views: ReactNode[] };
+  phones: { title: string; text: string; views: ReactNode[]; names?: string[] };
 }

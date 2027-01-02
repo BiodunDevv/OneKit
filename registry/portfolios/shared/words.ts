@@ -19,8 +19,9 @@ export const basicWords = {
   next: 'Next',
   missing: 'This page is not here',
   missingAbout: 'The link may be old, or there may be a small mistake in the address.',
-  pauseScreens: 'Stop the moving screens',
-  playScreens: 'Let the screens move',
+  beforeScreen: 'Previous screen',
+  afterScreen: 'Next screen',
+  screen: 'Screen {at} of {count}',
   backHome: 'Go to the home page',
 };
 

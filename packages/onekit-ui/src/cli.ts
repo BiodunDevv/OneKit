@@ -17,6 +17,7 @@ import {
   runner,
   similar,
   site,
+  today,
   tree,
   webConfig,
 } from './cli-core.ts';
@@ -114,28 +115,14 @@ async function versionsOf(name: string): Promise<Record<string, string>> {
   return Object.fromEntries([...parts].map(([key, value]) => [key, hash(contents(value))]));
 }
 
-/** Stops with a suggestion when a name is not one of OneKit's. */
-async function check(names: string[], items: Item[]): Promise<void> {
-  const known = new Set(items.map((item) => item.name));
-  for (const name of names) {
-    if (known.has(name)) continue;
-    // The website sends an old name on to the new one.
-    const moved = await part(name).catch(() => undefined);
-    if (moved && known.has(moved.name))
-      throw new Error(`"${name}" is now called "${moved.name}".\nUse that name instead.`);
-    const near = similar(name, items);
-    throw new Error(
-      `There is nothing called "${name}".\n${
-        near.length ? `Did you mean ${near.join(', ')}?` : 'See every name: npx onekit-ui list'
-      }`,
-    );
-  }
-}
-
 async function add(folder: string, options: Options): Promise<void> {
   const items = await catalogue();
   const known = new Map(items.map((item) => [item.name, item]));
-  await check(options.names, items);
+  const names = await today(options.names, items, part);
+  for (const [index, name] of names.entries())
+    if (name !== options.names[index])
+      mark(paint.amber('!'), `${options.names[index]} is now called ${name}.\n`);
+  options.names = names;
   const config = join(folder, 'components.json');
   if (existsSync(config) && /"style"\s*:\s*"base-/.test(readFileSync(config, 'utf8'))) {
     mark(paint.amber('!'), `OneKit is made for the "new-york" style in components.json.\n`);
@@ -257,7 +244,8 @@ async function update(folder: string, options: Options): Promise<void> {
     throw new Error('OneKit is not set up here.\nRun this first: npx onekit-ui init');
   }
   const items = await catalogue();
-  await check(options.names, items);
+  // Stops at a name that was never OneKit's. An old name keeps its copy, and is told so below.
+  await today(options.names, items, part);
   const titles = new Map(items.map((item) => [item.name, item.title ?? item.name]));
   const { items: added } = load(folder);
   const names = options.names.length ? options.names : Object.keys(added);

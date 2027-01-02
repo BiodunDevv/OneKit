@@ -63,7 +63,7 @@ export function PhoneMenu({
         ref={sheet}
         aria-label={label}
         data-lenis-prevent=""
-        className="m-0 h-dvh max-h-none w-full max-w-none overscroll-contain bg-background text-foreground opacity-0 transition-[opacity,translate,display,overlay] transition-discrete duration-300 ease-out -translate-y-3 open:flex open:translate-y-0 open:flex-col open:opacity-100 motion-reduce:transition-none starting:open:-translate-y-3 starting:open:opacity-0"
+        className="m-0 h-dvh max-h-none w-full max-w-none flex-col overscroll-contain bg-background text-foreground opacity-0 transition-[opacity,translate,display,overlay] transition-discrete duration-300 ease-out -translate-y-3 open:flex open:translate-y-0 open:opacity-100 motion-reduce:transition-none starting:open:-translate-y-3 starting:open:opacity-0"
       >
         <div className="flex h-16 shrink-0 items-center justify-between px-5">
           <div className="flex items-center gap-2.5 font-semibold text-lg tracking-tight">
@@ -101,7 +101,10 @@ export function PhoneMenu({
                           className="flex min-h-11 items-center gap-3 text-muted-foreground focus-visible:outline-2 focus-visible:outline-ring aria-[current=page]:text-foreground"
                         >
                           {inner.picture ? (
-                            <span className="my-1.5 size-10 shrink-0 overflow-hidden rounded-xl bg-muted">
+                            <span
+                              aria-hidden="true"
+                              className="my-1.5 size-10 shrink-0 overflow-hidden rounded-xl bg-muted"
+                            >
                               {inner.picture}
                             </span>
                           ) : null}

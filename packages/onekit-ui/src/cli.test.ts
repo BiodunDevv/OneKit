@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest';
 import { banner, fullColour, ink } from './cli-banner.ts';
-import { addArgs, installer, managerFrom, parse, similar, webConfig } from './cli-core.ts';
+import { addArgs, installer, managerFrom, parse, similar, today, webConfig } from './cli-core.ts';
 import { failure, help, listing, sentence } from './cli-text.ts';
 
 describe('parse', () => {
@@ -84,6 +84,25 @@ test('finds a name with a typing slip', () => {
   expect(similar('buton', items)[0]).toBe('button');
   expect(similar('swich', items)).toEqual(['switch']);
   expect(similar('zzzz', items)).toEqual([]);
+});
+
+describe('names that changed', () => {
+  const items = [{ name: 'button' }, { name: 'dev-terminal-next' }];
+  const ask = async (name: string) => {
+    if (name === 'console-next') return { name: 'dev-terminal-next' };
+    throw new Error('Not found');
+  };
+
+  test('follows an old name to the new one', async () => {
+    expect(await today(['button', 'console-next'], items, ask)).toEqual([
+      'button',
+      'dev-terminal-next',
+    ]);
+  });
+
+  test('stops at a name that was never used, with a suggestion', async () => {
+    await expect(today(['buton'], items, ask)).rejects.toThrow('Did you mean button?');
+  });
 });
 
 describe('what the command prints', () => {
