@@ -34,7 +34,6 @@ export const LogoWall = ({
     containerRef.current.style.setProperty('--mouse-y', `${y}px`);
   }, []);
 
-  const borderWidth = parseInt(logoWidth) || 200;
   const cellHeight = 128;
 
   return (

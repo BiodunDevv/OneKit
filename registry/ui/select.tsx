@@ -68,13 +68,13 @@ type Placement = 'bottom' | 'top';
 interface SelectContextValue {
   value: string | undefined;
   open: boolean;
-  setOpen: (open: boolean, quiet?: boolean, instant?: boolean) => void;
+  setOpen: (open: boolean, instant?: boolean) => void;
   select: (value: string, instant?: boolean) => void;
   register: (value: string, label: string, disabled: boolean) => void;
   unregister: (value: string) => void;
   labelFor: (value: string | undefined) => string | undefined;
   rows: ListboxRow[];
-  close: (quiet?: boolean, instant?: boolean) => void;
+  close: (instant?: boolean) => void;
   instant: boolean;
   reduce: boolean;
   progress: MotionValue<number>;
@@ -148,7 +148,7 @@ export function Select({
   const progress = useMotionValue(open ? 1 : 0);
 
   const setOpen = useCallback(
-    (next: boolean, quiet = false, now = false) => {
+    (next: boolean, now = false) => {
       if (next !== open) {
         setInstant(now);
       }
@@ -171,7 +171,7 @@ export function Select({
   }, [baseId, pointerFocusTarget]);
 
   const close = useCallback(
-    (quiet = false, now = false, pointerPick = false) => {
+    (now = false, pointerPick = false) => {
       const trigger = document.getElementById(`${baseId}-trigger`);
       const panel = document.getElementById(`${baseId}-list`);
       const active = document.activeElement;
@@ -183,7 +183,7 @@ export function Select({
         if (pointerPick) setPointerFocusTarget(trigger);
         else trigger.focus();
       }
-      setOpen(false, quiet, now);
+      setOpen(false, now);
     },
     [baseId, setOpen],
   );
@@ -192,7 +192,7 @@ export function Select({
     (next: string, fromKeyboard = false) => {
       if (!controlled) setInternal(next);
       onValueChange?.(next);
-      close(true, fromKeyboard, !fromKeyboard);
+      close(fromKeyboard, !fromKeyboard);
     },
     [controlled, onValueChange, close],
   );
@@ -307,11 +307,11 @@ export function SelectTrigger({ className, children }: SelectTriggerProps) {
       aria-haspopup="listbox"
       aria-expanded={ctx.open}
       aria-controls={ctx.listId}
-      onClick={(event) => ctx.setOpen(!ctx.open, false, event.detail === 0)}
+      onClick={(event) => ctx.setOpen(!ctx.open, event.detail === 0)}
       onKeyDown={(event) => {
         if (!ctx.open && (event.key === 'ArrowDown' || event.key === 'ArrowUp')) {
           event.preventDefault();
-          ctx.setOpen(true, false, true);
+          ctx.setOpen(true, true);
         }
       }}
       style={{
@@ -393,7 +393,7 @@ export function SelectContent({ className, children }: SelectContentProps) {
   const { open, setOpen, close, progress, reduce, setPlacement } = ctx;
 
   const dismiss = useCallback(
-    (reason: DismissReason) => (reason === 'escape' ? close(false, true) : setOpen(false)),
+    (reason: DismissReason) => (reason === 'escape' ? close(true) : setOpen(false)),
     [close, setOpen],
   );
   useDismiss(open, dismiss, ctx.rootRef, {
@@ -528,7 +528,7 @@ export function SelectContent({ className, children }: SelectContentProps) {
       data-side={placed?.side ?? ctx.placement}
       onKeyDown={(event) => {
         setGlide(false);
-        if (event.key === 'Tab') ctx.close(false, true);
+        if (event.key === 'Tab') ctx.close(true);
         else onKeyDown(event);
       }}
       onPointerMove={(event) => {

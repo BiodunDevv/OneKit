@@ -50,6 +50,7 @@ export class PaperStrip {
   private swingSpeed = 0;
   private hingeSpeed = 0;
   freed = 0;
+  readonly width: number;
   private grab: { slice: number; dx: number; dy: number; from: number; side: number } | null = null;
   private carry = 0;
   private px = 0;
@@ -62,10 +63,8 @@ export class PaperStrip {
   private clock = 0;
   private left = 0;
 
-  constructor(
-    count: number,
-    readonly width: number,
-  ) {
+  constructor(count: number, width: number) {
+    this.width = width;
     this.count = count;
     this.x = new Float32Array(count);
     this.y = new Float32Array(count);

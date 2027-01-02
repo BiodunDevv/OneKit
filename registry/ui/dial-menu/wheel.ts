@@ -79,12 +79,16 @@ const print = ({ items, t }: Pick<WheelOptions, 'items' | 't'>) =>
 class Wash {
   lo = new Spring(0.5);
   hi = new Spring(0.5);
-  constructor(
-    readonly base: SVGPathElement,
-    readonly tint: SVGPathElement,
-    readonly clip: SVGPathElement,
-    private clipRef: string,
-  ) {}
+  readonly base: SVGPathElement;
+  readonly tint: SVGPathElement;
+  readonly clip: SVGPathElement;
+  private clipRef: string;
+  constructor(base: SVGPathElement, tint: SVGPathElement, clip: SVGPathElement, clipRef: string) {
+    this.base = base;
+    this.tint = tint;
+    this.clip = clip;
+    this.clipRef = clipRef;
+  }
   in(dir: number) {
     if (this.hi.x - this.lo.x < 0.02) {
       const from = dir > 0 ? 0 : dir < 0 ? 1 : 0.5;
@@ -184,10 +188,12 @@ export class Wheel {
     ring: new Spring(0),
   };
 
-  constructor(
-    readonly root: HTMLElement,
-    readonly opts: WheelOptions,
-  ) {
+  readonly root: HTMLElement;
+  readonly opts: WheelOptions;
+
+  constructor(root: HTMLElement, opts: WheelOptions) {
+    this.root = root;
+    this.opts = opts;
     const { id } = this;
     this.value = opts.value;
     this.print = print(opts);

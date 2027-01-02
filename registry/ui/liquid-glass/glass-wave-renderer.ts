@@ -459,11 +459,10 @@ export class WaveRenderer {
   private behind = new Float32Array(3);
   private alpha: boolean;
   readonly ok: boolean;
+  private canvas: HTMLCanvasElement;
 
-  constructor(
-    private canvas: HTMLCanvasElement,
-    options: RendererOptions = {},
-  ) {
+  constructor(canvas: HTMLCanvasElement, options: RendererOptions = {}) {
+    this.canvas = canvas;
     this.alpha = !!options.alpha;
     const gl = softwareGl()
       ? null
